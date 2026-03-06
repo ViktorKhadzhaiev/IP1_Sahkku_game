@@ -50,4 +50,14 @@ public class Speler {
     public void setMoeillikheidsgraad(Moeilijkheidsgraad moeillikheidsgraad) {
         this.moeillikheidsgraad = moeillikheidsgraad;
     }
+
+    //public Beurt doeBeurt(){}
+
+    /*public int berekenTotaleScore(){
+        return
+    }*/
+
+    public void updateStatistieken(){}
+
+    public void voegPionToe(Pion pion){}
 }
