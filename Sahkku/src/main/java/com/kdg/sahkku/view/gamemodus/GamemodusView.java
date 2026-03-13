@@ -30,11 +30,11 @@ public class GamemodusView extends BorderPane{
         btnTerug = new Button ("Terug");
         lblGamemodus = new Label("Gamemodussen:");
         lblVerovering = new Label("Verovering");
-        lblVeroveringUitleg = new Label("");
+        lblVeroveringUitleg = new Label("In deze modus wint de persoon die het volledige leger van zijn tegenstander uitmoordt.");
         lblKing = new Label("King's quest");
-        lblKingUitleg = new Label("");
+        lblKingUitleg = new Label("In deze modus wint de persoon die de koning bezit wanneer de timer afgaat.");
         lblTime = new Label("Time run");
-        lblTimeUitleg = new Label("");
+        lblTimeUitleg = new Label("In deze modus wint de persoon die de hoogste score heeft wanneer de timer afgaat.");
     }
 
     private void layoutNodes() {
