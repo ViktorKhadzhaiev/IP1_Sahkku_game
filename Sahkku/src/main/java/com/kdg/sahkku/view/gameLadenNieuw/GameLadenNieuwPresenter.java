@@ -21,16 +21,16 @@ public class GameLadenNieuwPresenter {
         gameLadenNieuwView.getBtnTerug().setOnAction(event ->
         {
             StartView startView = new StartView();
-            StartPresenter startPresenter = new StartPresenter(sahkkuModel, startView);
+            new StartPresenter(sahkkuModel, startView);
             gameLadenNieuwView.getScene().setRoot(startView);
         });
 
-        // klasse GameInstellingenPresenter nog niet volledig uitgewerkt -> voor nu in commentaar
-//        gameLadenNieuwView.getBtnNieuwSpel().setOnAction(event -> {
-//                GameInstellingenView gameInstellingenView = new GameInstellingenView();
-//                GameInstellingenPresenter gameInstellingenPresenter = new GameInstellingenPresenter(sahkkuModel, GameInstellingenView);
-//                gameLadenNieuwView.getScene().setRoot(gameInstellingenView);
-//        });
+
+        gameLadenNieuwView.getBtnNieuwSpel().setOnAction(event -> {
+                GameInstellingenView gameInstellingenView = new GameInstellingenView();
+                new GameInstellingenPresenter(sahkkuModel, gameInstellingenView);
+                gameLadenNieuwView.getScene().setRoot(gameInstellingenView);
+        });
 
         // MOET NOG GELINKT WORDEN MET SPEL_LADEN KLASSE (BESTAAT NU NOG NIET)
 //        gameLadenNieuwView.getBtnLadenSpel().setOnAction(event -> {
