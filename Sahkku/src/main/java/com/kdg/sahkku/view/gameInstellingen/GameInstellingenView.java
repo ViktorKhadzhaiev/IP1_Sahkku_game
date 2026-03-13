@@ -135,10 +135,10 @@ public class GameInstellingenView extends BorderPane {
         hboxBottomDingen.setPadding(new Insets(10));
         this.setBottom(hboxBottomDingen);
 
-        // CSS ID's voor styling.
-        vboxSpelers.setId("spelers-sectie");
-        btnStartSpel.setId("start-button");
-        topDingen.setId("header");
+        // CSS toepassen voor styling.
+        vboxSpelers.getStyleClass().add("spelers-sectie");
+        btnStartSpel.getStyleClass().add("start-button");
+        topDingen.getStyleClass().add("header");
 
     }
 
