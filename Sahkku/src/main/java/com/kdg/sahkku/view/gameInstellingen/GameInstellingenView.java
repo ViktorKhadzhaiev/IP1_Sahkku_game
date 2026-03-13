@@ -10,7 +10,7 @@ import javafx.scene.layout.VBox;
 
 // De view klassen erven over van een Pane (kies zelf welke er het beste past)
 // Voorlopig gebruiken we Pane
-public class gameInstellingenView extends BorderPane {
+public class GameInstellingenView extends BorderPane {
     // attibuten, deze private!
     private Label lblGameInstellingen;
     private Button btnTerug;
@@ -42,7 +42,7 @@ public class gameInstellingenView extends BorderPane {
     private Button btnUitlegGameModus;
     private Button btnStartSpel;
 
-    public gameInstellingenView() {
+    public GameInstellingenView() {
         initialiseNodes();
         layoutNodes();
     }

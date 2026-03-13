@@ -2,13 +2,13 @@ package com.kdg.sahkku.view.startScherm;
 
 import com.kdg.sahkku.model.SahkkuModel;
 
-public class startPresenter {
+public class StartPresenter {
     // attributen zijn altijd model en view
     private SahkkuModel model;
-    private startView view;
+    private StartView view;
 
     // constructor
-    public startPresenter(SahkkuModel model, startView view) {
+    public StartPresenter(SahkkuModel model, StartView view) {
         this.model = model;
         this.view = view;
         addEventHandlers();

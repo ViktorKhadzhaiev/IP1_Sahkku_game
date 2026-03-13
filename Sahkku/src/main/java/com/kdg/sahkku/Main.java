@@ -1,8 +1,8 @@
 package com.kdg.sahkku;
 
 import com.kdg.sahkku.model.SahkkuModel;
-import com.kdg.sahkku.view.startScherm.startPresenter;
-import com.kdg.sahkku.view.startScherm.startView;
+import com.kdg.sahkku.view.startScherm.StartPresenter;
+import com.kdg.sahkku.view.startScherm.StartView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -16,11 +16,11 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) {
         //view klasse aanmaken
-        startView view = new startView();
+        StartView view = new StartView();
         //model klasse aanmaken
         SahkkuModel model = new SahkkuModel();
         //presenter klasse aanmaken die beide verbindt
-        startPresenter presenter = new startPresenter(model, view);
+        StartPresenter presenter = new StartPresenter(model, view);
         Scene scene = new Scene(view); // We maken een scene object van de Scene klasse en we geven daarvoor de view mee
         stage.setScene(scene); // We koppelen de scene aan een stage (onze eerste stage)
         stage.setTitle("Sáhkku");
