@@ -1,15 +1,13 @@
 package com.kdg.sahkku.view.startScherm;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 
-// De view klassen erven over van een Pane (kies zelf welke er het beste past)
-// Voorlopig gebruiken we Pane
-public class StartView extends Pane {
-    // attibuten, deze private!
+public class StartView extends BorderPane {
     private Button btnStart;
     private Button btnSpelregels;
     private Button btnRecentSpel;
@@ -23,9 +21,8 @@ public class StartView extends Pane {
     }
 
     private void initialiseNodes() {
-        // aanmaken van nodige nodes
         btnStart = new Button("Start");
-        btnSpelregels = new Button ("Spelregels");
+        btnSpelregels = new Button ("spelregels");
         btnRecentSpel = new Button("Recente spellen");
         btnStatistiek = new Button("Statistieken");
         btnAfsluiten = new Button("Afsluiten");
@@ -33,12 +30,24 @@ public class StartView extends Pane {
     }
 
     private void layoutNodes() {
-        // positioneren in je Pane met juiste margin, padding, spacing,...
         VBox start = new VBox();
         start.setAlignment(Pos.CENTER);
+        start.getChildren().addAll(lblSahkku,btnStart, btnSpelregels, btnRecentSpel, btnStatistiek, btnAfsluiten);
+        this.setCenter(start);
 
+        btnStart.setMaxWidth(Double.MAX_VALUE);
+        btnSpelregels.setMaxWidth(Double.MAX_VALUE);
+        btnRecentSpel.setMaxWidth(Double.MAX_VALUE);
+        btnStatistiek.setMaxWidth(Double.MAX_VALUE);
+        btnAfsluiten.setMaxWidth(Double.MAX_VALUE);
+
+        BorderPane.setMargin(start,new Insets(20));
     }
 
-    //getters!! => package private
-    //bv:  Button getBtnOk(){return btnOk;}
+    Button getBtnStart(){return btnStart;}
+    Button getBtnSpelregels(){return btnSpelregels;}
+    Button getBtnRecentSpel(){return btnRecentSpel;}
+    Button getBtnStatistiek(){return btnStatistiek;}
+    Button getBtnAfsluiten(){return btnAfsluiten;}
+
 }

@@ -4,6 +4,7 @@ module com.kdg.sahkku {
 
     requires org.controlsfx.controls;
     requires org.kordamp.bootstrapfx.core;
+    requires java.desktop;
 
     opens com.kdg.sahkku to javafx.fxml;
     exports com.kdg.sahkku;
