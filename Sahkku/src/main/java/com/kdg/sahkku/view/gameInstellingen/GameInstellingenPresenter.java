@@ -1,6 +1,9 @@
 package com.kdg.sahkku.view.gameInstellingen;
 
+import com.kdg.sahkku.dao.SpelerDAO;
 import com.kdg.sahkku.model.*;
+import com.kdg.sahkku.view.bord.BordPresenter;
+import com.kdg.sahkku.view.bord.BordView;
 import com.kdg.sahkku.view.startScherm.StartPresenter;
 import com.kdg.sahkku.view.startScherm.StartView;
 import javafx.event.ActionEvent;
@@ -67,17 +70,24 @@ public class GameInstellingenPresenter {
                 Speler speler1 = maakSpeler1();
                 Speler speler2 = maakSpeler2();
 
+                // naam van spelers opslagen in een databank
+                SpelerDAO spelerDAO = new SpelerDAO();
+                spelerDAO.create(speler1);
+                spelerDAO.create(speler2);
+
 
                 Speler startSpeler = bepaalStartSpeler(speler1, speler2);
                 Grootte bordGrootte = bepaalBordGrootte();
                 Modus modus = bepaalModus();
                 Moeilijkheidsgraad moeilijkheid = bepaalMoeilijkheid();
 
+                model.startNieuwSpel(speler1, speler2, startSpeler, bordGrootte, modus, moeilijkheid);
 
-//                BordView bordView = new BordView();
-//                new BordPresenter(model, bordView);
-//                view.getScene().setRoot(bordView);
-//                bordView.getScene().getWindow().sizeToScene();
+
+                BordView bordView = new BordView();
+                new BordPresenter(model, bordView);
+                view.getScene().setRoot(bordView);
+                bordView.getScene().getWindow().sizeToScene();
             }
         });
         }
