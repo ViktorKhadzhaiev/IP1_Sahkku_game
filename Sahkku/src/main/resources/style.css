@@ -8,7 +8,7 @@
     -fx-font-weight: bold;
 }
 
-.button {
+.buttons {
     -fx-background-color: #27ae60;
     -fx-text-fill: white;
     -fx-font-size: 16px;
@@ -17,6 +17,6 @@
     -fx-pref-width: 500px;
 }
 
-.button:hover {
+.buttons:hover {
     -fx-background-color: #2ecc71;
 }

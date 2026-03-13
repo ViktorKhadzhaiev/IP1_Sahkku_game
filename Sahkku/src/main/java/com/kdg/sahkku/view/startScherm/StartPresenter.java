@@ -33,7 +33,6 @@ public class StartPresenter {
                 new GameLadenNieuwPresenter(model, gameLadenNieuwView);
 
                 view.getScene().setRoot(gameLadenNieuwView);
-                gameLadenNieuwView.getScene().getWindow().sizeToScene();
             }});
 
         view.getBtnSpelregels().setOnAction(new EventHandler<ActionEvent>() {

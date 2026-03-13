@@ -51,11 +51,11 @@ public class StartView extends BorderPane {
         btnAfsluiten.setMaxWidth(Double.MAX_VALUE);
 
         // styling
-        btnStart.getStyleClass().add("button");
-        btnSpelregels.getStyleClass().add("button");
-        btnRecentSpel.getStyleClass().add("button");
-        btnStatistiek.getStyleClass().add("button");
-        btnAfsluiten.getStyleClass().add("button");
+        btnStart.getStyleClass().add("buttons");
+        btnSpelregels.getStyleClass().add("buttons");
+        btnRecentSpel.getStyleClass().add("buttons");
+        btnStatistiek.getStyleClass().add("buttons");
+        btnAfsluiten.getStyleClass().add("buttons");
 
 
         BorderPane.setMargin(start,new Insets(20));

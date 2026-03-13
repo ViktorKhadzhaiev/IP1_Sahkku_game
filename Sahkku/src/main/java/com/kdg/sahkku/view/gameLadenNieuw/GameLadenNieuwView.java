@@ -41,7 +41,11 @@ public class GameLadenNieuwView extends BorderPane {
         gameLadenNieuwVbox.setSpacing(10);
         gameLadenNieuwVbox.setAlignment(Pos.CENTER);
         this.setCenter(gameLadenNieuwVbox);
+
+        // styling
         gameLadenNieuwStack.getStyleClass().add("header");
+        btnNieuwSpel.getStyleClass().add("buttons");
+        btnLadenSpel.getStyleClass().add("buttons");
     }
 
 
