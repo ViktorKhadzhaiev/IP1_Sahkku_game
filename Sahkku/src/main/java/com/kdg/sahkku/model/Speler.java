@@ -4,6 +4,7 @@ public class Speler {
     private int spelerId;
     private String spelerNaam;
     private SpelerType spelerType;
+    private Gender spelerGender;
     private Moeilijkheidsgraad moeillikheidsgraad;
 
 
@@ -38,6 +39,10 @@ public class Speler {
     public SpelerType getSpelerType() {
         return spelerType;
     }
+
+    public Gender getSpelerGender() {return spelerGender;}
+
+    public void setSpelerGender(Gender spelerGender) {this.spelerGender = spelerGender;}
 
     public Moeilijkheidsgraad getMoeillikheidsgraad() {
         return moeillikheidsgraad;
