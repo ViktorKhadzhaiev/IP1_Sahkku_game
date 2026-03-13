@@ -38,9 +38,10 @@ public class StartPresenter {
         view.getBtnSpelregels().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                /*SpelregelsView spelregelsView = new SpelregelsView();
+                SpelregelsView spelregelsView = new SpelregelsView();
                 new SpelregelsPresenter(model, spelregelsView);
-                Stage spelregelStage = new Stage();*/
+                Stage spelregelStage = new Stage();
+                spelregelStage.setTitle("Spelregels");
 
             }});
 
