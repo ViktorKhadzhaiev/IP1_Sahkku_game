@@ -36,10 +36,11 @@ public class StartView extends BorderPane {
         header.setAlignment(Pos.CENTER);
         header.setPadding(new Insets(10));
         header.getStyleClass().add("header");
+        this.setTop(header);
 
         VBox start = new VBox();
         start.setAlignment(Pos.CENTER);
-        start.getChildren().addAll(header, btnStart, btnSpelregels, btnRecentSpel, btnStatistiek, btnAfsluiten);
+        start.getChildren().addAll(btnStart, btnSpelregels, btnRecentSpel, btnStatistiek, btnAfsluiten);
         start.setSpacing(10);
         this.setCenter(start);
 
