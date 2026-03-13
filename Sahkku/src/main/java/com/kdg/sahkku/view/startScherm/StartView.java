@@ -41,6 +41,9 @@ public class StartView extends BorderPane {
         btnStatistiek.setMaxWidth(Double.MAX_VALUE);
         btnAfsluiten.setMaxWidth(Double.MAX_VALUE);
 
+        // styling
+        lblSahkku.getStylesheets().add("header");
+
         BorderPane.setMargin(start,new Insets(20));
     }
 
