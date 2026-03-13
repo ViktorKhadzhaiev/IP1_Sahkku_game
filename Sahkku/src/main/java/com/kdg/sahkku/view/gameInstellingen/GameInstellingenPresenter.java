@@ -137,6 +137,7 @@ public class GameInstellingenPresenter {
     private Speler maakSpeler1() {
         Speler speler = new Speler(view.getTfSpeler1().getText().trim());
         speler.setSpelerType(SpelerType.MENS);
+        speler.setSpelerGender(Gender.MANNEN);
         return speler;
     }
 
@@ -144,6 +145,7 @@ public class GameInstellingenPresenter {
     private Speler maakSpeler2() {
         Speler speler = new Speler(view.getTfSpeler2().getText().trim());
         speler.setSpelerType(SpelerType.MENS);
+        speler.setSpelerGender(Gender.VROUWEN);
         return speler;
     }
 

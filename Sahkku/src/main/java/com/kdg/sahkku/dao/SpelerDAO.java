@@ -14,7 +14,7 @@ public class SpelerDAO {
     }
 
     public void create(Speler speler) {
-        String sql = "INSERT INTO speler (speler_naam) VALUES (?)";
+        String sql = "INSERT INTO speler (speler_naam, speler_gender, type_speler) VALUES (?, ?, ?)";
 
         try (Connection connection = databaseConnection.getConnection()) {
             if (connection == null) {
@@ -23,11 +23,16 @@ public class SpelerDAO {
             }
 
             try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setString(1, speler.getSpelerNaam());
-                statement.executeUpdate();
-                System.out.println("Speler opgeslagen: " + speler.getSpelerNaam());
 
+                statement.setString(1, speler.getSpelerNaam());
+                statement.setString(2, speler.getSpelerGender().name());
+                statement.setString(3, speler.getSpelerType().name());
+
+                statement.executeUpdate();
+
+                System.out.println("Speler opgeslagen: " + speler.getSpelerNaam());
             }
+
         } catch (SQLException e) {
             System.err.println("Speler opslaan mislukt");
             System.err.println(e.getMessage());
