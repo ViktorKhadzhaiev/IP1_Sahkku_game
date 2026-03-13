@@ -5,6 +5,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class StartView extends BorderPane {
@@ -30,9 +31,15 @@ public class StartView extends BorderPane {
     }
 
     private void layoutNodes() {
+        // label Sahkku
+        HBox header = new HBox(lblSahkku);
+        header.setAlignment(Pos.CENTER);
+        header.setPadding(new Insets(10));
+        header.getStyleClass().add("header");
+
         VBox start = new VBox();
         start.setAlignment(Pos.CENTER);
-        start.getChildren().addAll(lblSahkku,btnStart, btnSpelregels, btnRecentSpel, btnStatistiek, btnAfsluiten);
+        start.getChildren().addAll(header, btnStart, btnSpelregels, btnRecentSpel, btnStatistiek, btnAfsluiten);
         start.setSpacing(10);
         this.setCenter(start);
 
@@ -43,7 +50,6 @@ public class StartView extends BorderPane {
         btnAfsluiten.setMaxWidth(Double.MAX_VALUE);
 
         // styling
-        lblSahkku.getStyleClass().add("header");
         btnStart.getStyleClass().add("button");
         btnSpelregels.getStyleClass().add("button");
         btnRecentSpel.getStyleClass().add("button");
