@@ -25,6 +25,7 @@ public class Main extends Application {
         stage.setScene(scene); // We koppelen de scene aan een stage (onze eerste stage)
         stage.setTitle("Sáhkku");
         stage.getIcons().add(new Image("/IconGame.png")); // Icon voor een game
+        scene.getStylesheets().add("/style.css"); //css styling toevoegen
         stage.setResizable(false);
         stage.show(); // We tonen de stage (er verschijnt een window)
     }
