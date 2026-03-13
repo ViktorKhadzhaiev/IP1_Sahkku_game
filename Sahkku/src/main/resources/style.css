@@ -1,3 +1,22 @@
 .header {
     -fx-background-color: linear-gradient(to bottom, #34495e, #3d2f4e);
 }
+
+.header .label {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-padding: 15px;
+    -fx-cursor: hand;
+    -fx-pref-width: 500px;
+}
+
+.button:hover {
+    -fx-background-color: #2ecc71;
+}

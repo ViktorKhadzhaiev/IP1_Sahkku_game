@@ -33,6 +33,7 @@ public class StartView extends BorderPane {
         VBox start = new VBox();
         start.setAlignment(Pos.CENTER);
         start.getChildren().addAll(lblSahkku,btnStart, btnSpelregels, btnRecentSpel, btnStatistiek, btnAfsluiten);
+        start.setSpacing(10);
         this.setCenter(start);
 
         btnStart.setMaxWidth(Double.MAX_VALUE);
@@ -42,7 +43,13 @@ public class StartView extends BorderPane {
         btnAfsluiten.setMaxWidth(Double.MAX_VALUE);
 
         // styling
-        lblSahkku.getStylesheets().add("header");
+        lblSahkku.getStyleClass().add("header");
+        btnStart.getStyleClass().add("button");
+        btnSpelregels.getStyleClass().add("button");
+        btnRecentSpel.getStyleClass().add("button");
+        btnStatistiek.getStyleClass().add("button");
+        btnAfsluiten.getStyleClass().add("button");
+
 
         BorderPane.setMargin(start,new Insets(20));
     }
