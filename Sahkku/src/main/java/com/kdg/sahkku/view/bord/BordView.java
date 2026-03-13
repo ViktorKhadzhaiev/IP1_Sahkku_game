@@ -15,6 +15,7 @@ public class BordView extends BorderPane {
     private ImageView imgSpelbord;
     //speler1
     private Label lblSpeler1;
+    private ImageView imgKoningP1;
     private Label lblScoreP1;
     private Label lblTjdP1;
     private ImageView imgDobbelsteenP1_1;
@@ -38,6 +39,7 @@ public class BordView extends BorderPane {
     private ImageView imgPionP1_15;
     //speler2
     private Label lblSpeler2;
+    private ImageView imgKoningP2;
     private Label lblScoreP2;
     private Label lblTjdP2;
     private ImageView imgDobbelsteenP2_1;
@@ -75,6 +77,7 @@ public class BordView extends BorderPane {
         //speler1
         lblSpeler1 = new Label("speler2");
         lblScoreP1 = new Label("Score: ");
+        imgKoningP1 = new ImageView(new Image("File: /koning.png"));
         lblTjdP1 = new Label("Tijd: ");
         imgDobbelsteenP1_1 = new ImageView();
         imgDobbelsteenP1_2 = new ImageView();
@@ -97,6 +100,7 @@ public class BordView extends BorderPane {
         imgPionP1_15 = new ImageView();
         //speler2
         lblSpeler2 = new Label("speler1");
+        imgKoningP2 = new ImageView(new Image("File: /koning.png"));
         lblScoreP2 = new Label("Score: ");
         lblTjdP2 = new Label("Tijd: ");
         imgDobbelsteenP2_1 = new ImageView();
@@ -123,8 +127,10 @@ public class BordView extends BorderPane {
     }
     private void layoutNodes(){
         HBox hbBoven = new HBox(btnSpelregels,lblSahkku,btnStoppen);
-        VBox vbSpeler1 = new VBox(lblSpeler1,lblScoreP1,lblTjdP1,imgDobbelsteenP1_1,imgDobbelsteenP1_2,btnDobbelP1);
-        VBox vbSpeler2 = new VBox(lblSpeler2,lblScoreP2,lblTjdP2,imgDobbelsteenP2_1,imgDobbelsteenP2_2,btnDobbelP2);
+        HBox hbtitelSpeler1 = new HBox(lblSpeler1,imgKoningP1);
+        HBox hbtitelSpeler2 = new HBox(lblSpeler2,imgKoningP2);
+        VBox vbSpeler1 = new VBox(hbtitelSpeler1,lblScoreP1,lblTjdP1,imgDobbelsteenP1_1,imgDobbelsteenP1_2,btnDobbelP1);
+        VBox vbSpeler2 = new VBox(hbtitelSpeler2,lblScoreP2,lblTjdP2,imgDobbelsteenP2_1,imgDobbelsteenP2_2,btnDobbelP2);
         GridPane gpPionnen = new GridPane();
         //speler1
         gpPionnen.add(imgPionP1_1,1,1);
@@ -171,4 +177,58 @@ public class BordView extends BorderPane {
 
         //kleur
     }
+    //bovenkant+midden
+    Button getBtnSpelregels(){ return btnSpelregels;}
+    Button getBtnStoppen(){ return btnStoppen; }
+    ImageView getImgSpelbord(){return imgSpelbord;}
+    //speler1
+    Label getLblSpeler1(){return lblSpeler1;}
+    ImageView getImgKoningP1(){return imgKoningP1;}
+    Label getLblScoreP1(){return lblScoreP1;}
+    Label getLblTjdP1(){return lblTjdP1;}
+    ImageView getImgDobbelsteenP1_1(){return imgDobbelsteenP1_1;}
+    ImageView getImgDobbelsteenP1_2(){return imgDobbelsteenP1_2;}
+    Button getBtnDobbelP1(){return btnDobbelP1;}
+    //speler2
+    Label getLblSpeler2(){return lblSpeler2;}
+    ImageView getImgKoningP2(){return imgKoningP2;}
+    Label getLblScoreP2(){return lblScoreP2;}
+    Label getLblTjdP2(){return lblTjdP2;}
+    ImageView getImgDobbelsteenP2_1(){return imgDobbelsteenP2_1;}
+    ImageView getImgDobbelsteenP2_2(){return imgDobbelsteenP2_2;}
+    Button getBtnDobbelP2(){return btnDobbelP2;}
+    //pionnen speler1
+    ImageView getImgPionP1_1(){return imgPionP1_1;}
+    ImageView getImgPionP1_2(){return imgPionP1_2;}
+    ImageView getImgPionP1_3(){return imgPionP1_3;}
+    ImageView getImgPionP1_4(){return imgPionP1_4;}
+    ImageView getImgPionP1_5(){return imgPionP1_5;}
+    ImageView getImgPionP1_6(){return imgPionP1_6;}
+    ImageView getImgPionP1_7(){return imgPionP1_7;}
+    ImageView getImgPionP1_8(){return imgPionP1_8;}
+    ImageView getImgPionP1_9(){return imgPionP1_9;}
+    ImageView getImgPionP1_10(){return imgPionP1_10;}
+    ImageView getImgPionP1_11(){return imgPionP1_11;}
+    ImageView getImgPionP1_12(){return imgPionP1_12;}
+    ImageView getImgPionP1_13(){return imgPionP1_13;}
+    ImageView getImgPionP1_14(){return imgPionP1_14;}
+    ImageView getImgPionP1_15(){return imgPionP1_15;}
+    //pionnen speler2
+    ImageView getImgPionP2_1(){return imgPionP2_1;}
+    ImageView getImgPionP2_2(){return imgPionP2_2;}
+    ImageView getImgPionP2_3(){return imgPionP2_3;}
+    ImageView getImgPionP2_4(){return imgPionP2_4;}
+    ImageView getImgPionP2_5(){return imgPionP2_5;}
+    ImageView getImgPionP2_6(){return imgPionP2_6;}
+    ImageView getImgPionP2_7(){return imgPionP2_7;}
+    ImageView getImgPionP2_8(){return imgPionP2_8;}
+    ImageView getImgPionP2_9(){return imgPionP2_9;}
+    ImageView getImgPionP2_10(){return imgPionP2_10;}
+    ImageView getImgPionP2_11(){return imgPionP2_11;}
+    ImageView getImgPionP2_12(){return imgPionP2_12;}
+    ImageView getImgPionP2_13(){return imgPionP2_13;}
+    ImageView getImgPionP2_14(){return imgPionP2_14;}
+    ImageView getImgPionP2_15(){return imgPionP2_15;}
+    //koning
+    ImageView getImgKoning(){return imgKoning;}
 }
