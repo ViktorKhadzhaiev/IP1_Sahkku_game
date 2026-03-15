@@ -20,3 +20,27 @@
 .buttons:hover {
     -fx-background-color: #2ecc71;
 }
+
+.spelers-sectie .label {
+    -fx-min-width: 100; /* labels uitlijnen */
+    -fx-font-weight: bold;
+}
+
+.spelers-sectie .toggle-button {
+    -fx-padding: 5px;
+    -fx-background-color: #ac8a62;
+    -fx-text-fill: white;
+}
+
+.spelers-sectie .toggle-button:hover {
+    -fx-cursor: hand;
+    -fx-background-color: #83693b;
+}
+
+.spelers-sectie .toggle-button:selected { /* 1 geselecteerde knop */
+    -fx-background-color: #735a16;
+}
+
+#validatie-label {
+    -fx-text-fill: red;
+}
