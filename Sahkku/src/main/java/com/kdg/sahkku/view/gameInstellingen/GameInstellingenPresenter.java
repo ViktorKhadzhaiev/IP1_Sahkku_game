@@ -4,8 +4,8 @@ import com.kdg.sahkku.dao.SpelerDAO;
 import com.kdg.sahkku.model.*;
 import com.kdg.sahkku.view.bord.BordPresenter;
 import com.kdg.sahkku.view.bord.BordView;
-import com.kdg.sahkku.view.startScherm.StartPresenter;
-import com.kdg.sahkku.view.startScherm.StartView;
+import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwPresenter;
+import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwView;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 
@@ -31,9 +31,9 @@ public class GameInstellingenPresenter {
         view.getBtnTerug().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
-                StartView startGameView = new StartView();
-                new StartPresenter(model, startGameView);
-                view.getScene().setRoot(startGameView);
+                GameLadenNieuwView gameLadenView = new GameLadenNieuwView();
+                new GameLadenNieuwPresenter(model, gameLadenView);
+                view.getScene().setRoot(gameLadenView);
             }
         });
 
