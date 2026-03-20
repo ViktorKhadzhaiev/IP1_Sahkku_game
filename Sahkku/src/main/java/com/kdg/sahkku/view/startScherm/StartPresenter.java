@@ -69,11 +69,9 @@ public class StartPresenter {
         view.getBtnStatistiek().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                /*StatistiekView statistiekView = new StatistiekView();
+                StatistiekView statistiekView = new StatistiekView();
                 new StatistiekPresenter(model, statistiekView);
-
                 view.getScene().setRoot(statistiekView);
-                statistiekView.getScene().getWindow().sizeToScene();*/
             }
         });
 

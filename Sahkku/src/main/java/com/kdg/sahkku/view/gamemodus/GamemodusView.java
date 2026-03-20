@@ -70,7 +70,7 @@ public class GamemodusView extends BorderPane{
         HBox modus = new HBox();
         modus.getChildren().addAll(verovering, king, time);
         modus.setSpacing(10);
-        modus.setPadding(new Insets(10));
+        modus.setPadding(new Insets(20));
         this.setCenter(modus);
 
         // styling
