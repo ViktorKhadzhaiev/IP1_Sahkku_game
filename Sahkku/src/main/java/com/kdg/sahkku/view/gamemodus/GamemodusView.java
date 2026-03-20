@@ -7,10 +7,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class GamemodusView extends BorderPane{
-    private Label lblSahkku;
+    private Label lblSpelModussen;
     private Button btnTerug;
     private Label lblGamemodus;
     private Label lblVerovering;
@@ -26,7 +27,7 @@ public class GamemodusView extends BorderPane{
     }
 
     private void initialiseNodes() {
-        lblSahkku = new Label("Sáhkku");
+        lblSpelModussen = new Label("Sáhkku");
         btnTerug = new Button ("Terug");
         lblGamemodus = new Label("Gamemodussen:");
         lblVerovering = new Label("Verovering");
@@ -38,28 +39,48 @@ public class GamemodusView extends BorderPane{
     }
 
     private void layoutNodes() {
-        HBox sahkku = new HBox();
-        sahkku.getChildren().addAll(lblSahkku, btnTerug);
-        this.setTop(sahkku);
+        StackPane spelModussen = new StackPane();
+        spelModussen.getChildren().addAll(this.lblSpelModussen, this.btnTerug);
+        spelModussen.setPadding(new Insets(10));
+        StackPane.setAlignment(this.lblSpelModussen, Pos.CENTER);
+        StackPane.setAlignment(this.btnTerug, Pos.TOP_RIGHT);
+        this.setTop(spelModussen);
 
         VBox verovering = new VBox();
         verovering.getChildren().addAll(lblVerovering, lblVeroveringUitleg);
-        //verovering.setStyle();
+        verovering.setAlignment(Pos.TOP_CENTER);
+        verovering.setSpacing(5);
+        verovering.setPadding(new Insets(10));
+        lblVeroveringUitleg.setWrapText(true);
 
         VBox king = new VBox();
         king.getChildren().addAll(lblKing, lblKingUitleg);
+        king.setAlignment(Pos.TOP_CENTER);
+        king.setSpacing(5);
+        king.setPadding(new Insets(10));
+        lblKingUitleg.setWrapText(true);
 
         VBox time = new VBox();
         time.getChildren().addAll(lblTime, lblTimeUitleg);
+        time.setAlignment(Pos.TOP_CENTER);
+        time.setSpacing(5);
+        time.setPadding(new Insets(10));
+        lblTimeUitleg.setWrapText(true);
 
         HBox modus = new HBox();
         modus.getChildren().addAll(verovering, king, time);
+        modus.setSpacing(10);
+        modus.setPadding(new Insets(10));
         this.setCenter(modus);
+
+        // styling
+        spelModussen.getStyleClass().add("header");
+        verovering.getStyleClass().add("game-modussen");
+        king.getStyleClass().add("game-modussen");
+        time.getStyleClass().add("game-modussen");
     }
 
     Button getBtnTerug() {
         return btnTerug;
     }
-
-    Button getBtnTerug() {return btnTerug;}
 }
