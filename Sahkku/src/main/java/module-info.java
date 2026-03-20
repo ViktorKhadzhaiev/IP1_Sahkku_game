@@ -8,6 +8,7 @@ module com.kdg.sahkku {
     requires javafx.graphics;
     requires javafx.graphics;
     requires javafx.base;
+    requires java.sql;
 
     opens com.kdg.sahkku to javafx.fxml;
     exports com.kdg.sahkku;

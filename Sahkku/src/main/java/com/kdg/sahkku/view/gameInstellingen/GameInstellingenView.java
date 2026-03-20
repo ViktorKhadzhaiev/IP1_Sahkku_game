@@ -127,6 +127,8 @@ public class GameInstellingenView extends BorderPane {
         HBox hboxGameModus = new HBox(lblGameModus, btnGameModus1, btnGameModus2, btnGameModus3, btnUitlegGameModus);
         hboxGameModus.setSpacing(5);
         VBox vboxSpelers = new VBox(vboxMetValidatie, hboxSpeler1, hboxSpeler2, hboxStartSpeler, hboxBordGrootte, hboxGameModus, cbTipsSpel);
+        vboxSpelers.setSpacing(10);
+        vboxSpelers.setPadding(new Insets(20));
         this.setLeft(vboxSpelers);
 
         // Bottom: Gecentreerde startknop onderaan het scherm.
@@ -137,7 +139,7 @@ public class GameInstellingenView extends BorderPane {
 
         // CSS toepassen voor styling.
         vboxSpelers.getStyleClass().add("spelers-sectie");
-        btnStartSpel.getStyleClass().add("start-button");
+        btnStartSpel.getStyleClass().add("buttons");
         topDingen.getStyleClass().add("header");
 
     }

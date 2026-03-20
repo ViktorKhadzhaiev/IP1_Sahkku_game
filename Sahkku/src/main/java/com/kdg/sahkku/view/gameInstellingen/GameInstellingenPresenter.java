@@ -1,8 +1,13 @@
 package com.kdg.sahkku.view.gameInstellingen;
 
+import com.kdg.sahkku.dao.SpelerDAO;
 import com.kdg.sahkku.model.*;
-import com.kdg.sahkku.view.startScherm.StartPresenter;
-import com.kdg.sahkku.view.startScherm.StartView;
+import com.kdg.sahkku.view.bord.BordPresenter;
+import com.kdg.sahkku.view.bord.BordView;
+import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwPresenter;
+import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwView;
+import com.kdg.sahkku.view.gamemodus.GamemodusPresenter;
+import com.kdg.sahkku.view.gamemodus.GamemodusView;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 
@@ -28,11 +33,20 @@ public class GameInstellingenPresenter {
         view.getBtnTerug().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
-                StartView startGameView = new StartView();
-                new StartPresenter(model, startGameView);
-                view.getScene().setRoot(startGameView);
+                GameLadenNieuwView gameLadenView = new GameLadenNieuwView();
+                new GameLadenNieuwPresenter(model, gameLadenView);
+                view.getScene().setRoot(gameLadenView);
             }
         });
+
+        view.getBtnUitlegGameModus().setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                GamemodusView gamemodusView = new GamemodusView();
+                new GamemodusPresenter(model, gamemodusView);
+
+                view.getScene().setRoot(gamemodusView);
+            }});
 
         view.getBtnStartSpel().setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -67,17 +81,24 @@ public class GameInstellingenPresenter {
                 Speler speler1 = maakSpeler1();
                 Speler speler2 = maakSpeler2();
 
+                // naam van spelers opslagen in een databank
+                SpelerDAO spelerDAO = new SpelerDAO();
+                spelerDAO.create(speler1);
+                spelerDAO.create(speler2);
+
 
                 Speler startSpeler = bepaalStartSpeler(speler1, speler2);
                 Grootte bordGrootte = bepaalBordGrootte();
                 Modus modus = bepaalModus();
                 Moeilijkheidsgraad moeilijkheid = bepaalMoeilijkheid();
 
+                model.startNieuwSpel(speler1, speler2, startSpeler, bordGrootte, modus, moeilijkheid);
 
-//                BordView bordView = new BordView();
-//                new BordPresenter(model, bordView);
-//                view.getScene().setRoot(bordView);
-//                bordView.getScene().getWindow().sizeToScene();
+
+                BordView bordView = new BordView();
+                new BordPresenter(model, bordView);
+                view.getScene().setRoot(bordView);
+                bordView.getScene().getWindow().sizeToScene();
             }
         });
         }
@@ -127,6 +148,7 @@ public class GameInstellingenPresenter {
     private Speler maakSpeler1() {
         Speler speler = new Speler(view.getTfSpeler1().getText().trim());
         speler.setSpelerType(SpelerType.MENS);
+        speler.setSpelerGender(Gender.MANNEN);
         return speler;
     }
 
@@ -134,6 +156,7 @@ public class GameInstellingenPresenter {
     private Speler maakSpeler2() {
         Speler speler = new Speler(view.getTfSpeler2().getText().trim());
         speler.setSpelerType(SpelerType.MENS);
+        speler.setSpelerGender(Gender.VROUWEN);
         return speler;
     }
 
