@@ -6,6 +6,8 @@ import com.kdg.sahkku.view.bord.BordPresenter;
 import com.kdg.sahkku.view.bord.BordView;
 import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwPresenter;
 import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwView;
+import com.kdg.sahkku.view.gamemodus.GamemodusPresenter;
+import com.kdg.sahkku.view.gamemodus.GamemodusView;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 
@@ -36,6 +38,15 @@ public class GameInstellingenPresenter {
                 view.getScene().setRoot(gameLadenView);
             }
         });
+
+        view.getBtnUitlegGameModus().setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                GamemodusView gamemodusView = new GamemodusView();
+                new GamemodusPresenter(model, gamemodusView);
+
+                view.getScene().setRoot(gamemodusView);
+            }});
 
         view.getBtnStartSpel().setOnAction(new EventHandler<ActionEvent>() {
             @Override
