@@ -141,6 +141,7 @@ public class GameInstellingenView extends BorderPane {
         vboxSpelers.getStyleClass().add("spelers-sectie");
         btnStartSpel.getStyleClass().add("buttons");
         topDingen.getStyleClass().add("header");
+        lblValidatieMelding.setId("validatie-label");
 
     }
 
@@ -236,10 +237,6 @@ public class GameInstellingenView extends BorderPane {
         return lblSpeler2;
     }
 
-    // validatieMelding
-    public void toonValidatieMelding(String validatieMelding) {
-        lblValidatieMelding.setText(validatieMelding);
-        lblValidatieMelding.setId("validatie-label");
-        lblValidatieMelding.setVisible(true);
-    }
+    Label getLblValidatieMelding() {return lblValidatieMelding;}
+
 }

@@ -53,28 +53,33 @@ public class GameInstellingenPresenter {
             public void handle(ActionEvent actionEvent) {
 
                 if (view.getTfSpeler1().getText().trim().isEmpty()) {
-                    view.toonValidatieMelding("Naam van speler 1 mag niet leeg zijn!");
+                    view.getLblValidatieMelding().setText("Naam van speler 1 mag niet leeg zijn!");
+                    return;
+                }
+
+                if (view.getTfSpeler2().getText().trim().isEmpty()) {
+                    view.getLblValidatieMelding().setText("Naam van speler 2 mag niet leeg zijn!");
                     return;
                 }
 
 
                 if (view.getGroupStartSpeler().getSelectedToggle() == null) {
-                    view.toonValidatieMelding("Kies een startspeler!");
+                    view.getLblValidatieMelding().setText("Kies een startspeler!");
                     return;
                 }
 
                 if (view.getGroupBordGrootte().getSelectedToggle() == null) {
-                    view.toonValidatieMelding("Kies een bordgrootte!");
+                    view.getLblValidatieMelding().setText("Kies een bordgrootte!");
                     return;
                 }
 
                 if (view.getGroupGameModus().getSelectedToggle() == null) {
-                    view.toonValidatieMelding("Kies een gamemodus!");
+                    view.getLblValidatieMelding().setText("Kies een gamemodus!");
                     return;
                 }
 
                 if (view.getGroupMoeilijkheid().getSelectedToggle() == null) {
-                    view.toonValidatieMelding("Kies een moeilijkheid!");
+                    view.getLblValidatieMelding().setText("Kies een moeilijkheid!");
                     return;
                 }
 
@@ -166,6 +171,4 @@ public class GameInstellingenPresenter {
         }
         return speler2;
     }
-
-
 }
