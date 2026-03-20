@@ -27,7 +27,7 @@ public class GamemodusView extends BorderPane{
     }
 
     private void initialiseNodes() {
-        lblSpelModussen = new Label("Sáhkku");
+        lblSpelModussen = new Label("Spelmodussen");
         btnTerug = new Button ("Terug");
         lblGamemodus = new Label("Gamemodussen:");
         lblVerovering = new Label("Verovering");
