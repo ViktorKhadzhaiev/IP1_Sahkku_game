@@ -13,6 +13,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class StartPresenter {
@@ -43,6 +44,7 @@ public class StartPresenter {
                 SpelregelsView spelregelsView = new SpelregelsView();
                 SpelregelsPresenter spelregelsPresenter = new SpelregelsPresenter(model, spelregelsView);
                 Stage spelregelStage = new Stage();
+                spelregelStage.getIcons().add(new Image("/SpelregelsFoto.png"));
                 spelregelStage.setTitle("Spelregels");
 
                 Scene scene = new Scene(spelregelsView);
