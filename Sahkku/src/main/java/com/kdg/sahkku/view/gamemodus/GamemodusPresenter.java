@@ -3,6 +3,8 @@ package com.kdg.sahkku.view.gamemodus;
 import com.kdg.sahkku.model.SahkkuModel;
 import com.kdg.sahkku.view.gameInstellingen.GameInstellingenPresenter;
 import com.kdg.sahkku.view.gameInstellingen.GameInstellingenView;
+import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwPresenter;
+import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwView;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 

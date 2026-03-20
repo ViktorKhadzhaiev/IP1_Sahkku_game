@@ -55,11 +55,10 @@ public class GamemodusView extends BorderPane{
         HBox modus = new HBox();
         modus.getChildren().addAll(verovering, king, time);
         this.setCenter(modus);
+    }
 
-
-        //start.setAlignment(Pos.CENTER);
-
-        //BorderPane.setMargin(start,new Insets(20));
+    Button getBtnTerug() {
+        return btnTerug;
     }
 
     Button getBtnTerug() {return btnTerug;}
