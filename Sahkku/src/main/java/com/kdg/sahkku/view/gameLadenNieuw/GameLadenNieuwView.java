@@ -9,9 +9,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class GameLadenNieuwView extends BorderPane {
-    private Label lblGame;
-    private Button btnTerug;
     private Label lblLadenSpel;
+    private Button btnTerug;
     private Button btnNieuwSpel;
     private Button btnLadenSpel;
 
@@ -21,22 +20,21 @@ public class GameLadenNieuwView extends BorderPane {
     }
 
     private void initialiseNodes() {
-        lblGame = new Label("Sáhkku");
-        btnTerug = new Button("Terug");
         lblLadenSpel = new Label("Spel Laden");
+        btnTerug = new Button("Terug");
         btnNieuwSpel = new Button("Nieuw Spel");
         btnLadenSpel = new Button("Spel laden");
     }
 
     private void layoutNodes() {
         StackPane gameLadenNieuwStack = new StackPane();
-        gameLadenNieuwStack.getChildren().addAll(lblGame, btnTerug);
+        gameLadenNieuwStack.getChildren().addAll(lblLadenSpel, btnTerug);
         gameLadenNieuwStack.setPadding(new Insets(10));
-        StackPane.setAlignment(this.lblGame, Pos.CENTER);
+        StackPane.setAlignment(this.lblLadenSpel, Pos.CENTER);
         StackPane.setAlignment(this.btnTerug, Pos.CENTER_RIGHT);
         this.setTop(gameLadenNieuwStack);
         VBox gameLadenNieuwVbox = new VBox();
-        gameLadenNieuwVbox.getChildren().addAll(lblLadenSpel, btnNieuwSpel, btnLadenSpel);
+        gameLadenNieuwVbox.getChildren().addAll(btnNieuwSpel, btnLadenSpel);
         gameLadenNieuwVbox.setPadding(new Insets(20));
         gameLadenNieuwVbox.setSpacing(10);
         gameLadenNieuwVbox.setAlignment(Pos.CENTER);
