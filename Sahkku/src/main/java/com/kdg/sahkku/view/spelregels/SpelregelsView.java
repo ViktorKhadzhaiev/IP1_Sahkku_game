@@ -36,9 +36,8 @@ public class SpelregelsView extends BorderPane {
     }
 
     private void initialiseNodes() {
-        lblGame = new Label("Sáhkku");
-        btnTerug = new Button("terug");
         lblSpelregels = new Label("Spelregels");
+        btnTerug = new Button("terug");
         // spelregels nog niet klaar
         txtSpelAttributen = new Text("Spel Attributen: \n");
         txtSpelAttributenText = new Text("""
@@ -112,9 +111,9 @@ public class SpelregelsView extends BorderPane {
 
     private void layoutNodes() {
         StackPane spelregelsStack = new StackPane();
-        spelregelsStack.getChildren().addAll(lblGame, btnTerug);
+        spelregelsStack.getChildren().addAll(lblSpelregels, btnTerug);
         spelregelsStack.setPadding(new Insets(10));
-        StackPane.setAlignment(this.lblGame, Pos.CENTER);
+        StackPane.setAlignment(this.lblSpelregels, Pos.CENTER);
         StackPane.setAlignment(this.btnTerug, Pos.CENTER_RIGHT);
         this.setTop(spelregelsStack);
         spelregelsStack.getStyleClass().add("header");
@@ -126,10 +125,11 @@ public class SpelregelsView extends BorderPane {
         scrollSpelregels.setPrefWidth(500);
         scrollSpelregels.setPadding(new Insets(10));
 
-        VBox spelregelsVBox = new VBox(lblSpelregels, scrollSpelregels);
+        VBox spelregelsVBox = new VBox(scrollSpelregels);
         spelregelsVBox.setAlignment(Pos.CENTER);
         spelregelsVBox.setPadding(new Insets(10));
         this.setCenter(spelregelsVBox);
+
     }
 
     Button getBtnTerug() {
