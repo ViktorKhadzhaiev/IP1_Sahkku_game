@@ -13,7 +13,6 @@ import javafx.scene.text.TextFlow;
 
 
 public class SpelregelsView extends BorderPane {
-    private Label lblGame;
     private Button btnTerug;
     private Label lblSpelregels;
     private Text txtSpelAttributen;

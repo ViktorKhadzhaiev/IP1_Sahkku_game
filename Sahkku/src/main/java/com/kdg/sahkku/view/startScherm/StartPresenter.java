@@ -46,6 +46,7 @@ public class StartPresenter {
                 spelregelStage.setTitle("Spelregels");
 
                 Scene scene = new Scene(spelregelsView);
+                scene.getStylesheets().add("/style.css");
 
                 spelregelStage.setScene(scene);
                 spelregelStage.showAndWait();
