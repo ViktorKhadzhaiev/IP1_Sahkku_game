@@ -78,7 +78,7 @@ public class GameInstellingenPresenter {
                     return;
                 }
 
-                if (view.getGroupMoeilijkheid().getSelectedToggle() == null) {
+                if (view.getCbTegenComputer().isSelected() == true && view.getGroupMoeilijkheid().getSelectedToggle() == null) {
                     view.getLblValidatieMelding().setText("Kies een moeilijkheid!");
                     return;
                 }
