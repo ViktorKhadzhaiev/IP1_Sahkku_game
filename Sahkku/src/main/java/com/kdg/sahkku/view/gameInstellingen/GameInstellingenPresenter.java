@@ -62,12 +62,6 @@ public class GameInstellingenPresenter {
                     return;
                 }
 
-                // validatie als er geen tegen computer aangevinkt
-                if (!view.getCbTegenComputer().isSelected() && view.getTfSpeler2().getText().trim().isEmpty()) {
-                    view.getLblValidatieMelding().setText("Naam van speler 2 mag niet leeg zijn!");
-                    return;
-                }
-
 
                 if (view.getGroupStartSpeler().getSelectedToggle() == null) {
                     view.getLblValidatieMelding().setText("Kies een startspeler!");
