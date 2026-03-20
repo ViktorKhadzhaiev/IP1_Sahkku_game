@@ -121,7 +121,8 @@ public class SpelregelsView extends BorderPane {
         vbox.getChildren().addAll(textFlowAttributen, textFlowStartSpel, textFlowLoopSpel, textFlowGamemodussen);
 
         scrollSpelregels.setContent(vbox);
-        scrollSpelregels.setPrefWidth(500);
+        scrollSpelregels.setPrefWidth(1000);
+        scrollSpelregels.setPrefHeight(750);
         scrollSpelregels.setPadding(new Insets(10));
 
         VBox spelregelsVBox = new VBox(scrollSpelregels);
