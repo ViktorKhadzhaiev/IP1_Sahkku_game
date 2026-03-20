@@ -61,4 +61,6 @@ public class GamemodusView extends BorderPane{
 
         //BorderPane.setMargin(start,new Insets(20));
     }
+
+    Button getBtnTerug() {return btnTerug;}
 }
