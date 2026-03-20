@@ -62,6 +62,12 @@ public class GameInstellingenPresenter {
                     return;
                 }
 
+                // validatie als er geen tegen computer aangevinkt
+                if (!view.getCbTegenComputer().isSelected() && view.getTfSpeler2().getText().trim().isEmpty()) {
+                    view.getLblValidatieMelding().setText("Naam van speler 2 mag niet leeg zijn!");
+                    return;
+                }
+
 
                 if (view.getGroupStartSpeler().getSelectedToggle() == null) {
                     view.getLblValidatieMelding().setText("Kies een startspeler!");
@@ -104,6 +110,21 @@ public class GameInstellingenPresenter {
                 new BordPresenter(model, bordView);
                 view.getScene().setRoot(bordView);
                 bordView.getScene().getWindow().sizeToScene();
+            }
+        });
+
+        view.getCbTegenComputer().setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                boolean tegenComputer = view.getCbTegenComputer().isSelected();
+
+                view.getTfSpeler2().setDisable(tegenComputer);
+
+                if (tegenComputer) {
+                    view.getTfSpeler2().setText("Computer");
+                } else {
+                    view.getTfSpeler2().clear();
+                }
             }
         });
         }
@@ -159,9 +180,17 @@ public class GameInstellingenPresenter {
 
 
     private Speler maakSpeler2() {
-        Speler speler = new Speler(view.getTfSpeler2().getText().trim());
-        speler.setSpelerType(SpelerType.MENS);
-        speler.setSpelerGender(Gender.VROUWEN);
+        Speler speler;
+
+        if (view.getCbTegenComputer().isSelected()) {
+            speler = new Speler("Computer");
+            speler.setSpelerType(SpelerType.COMPUTER);
+            speler.setMoeillikheidsgraad(bepaalMoeilijkheid());
+        } else { // tegen Mens
+            speler = new Speler(view.getTfSpeler2().getText().trim());
+            speler.setSpelerType(SpelerType.MENS);
+        }
+
         return speler;
     }
 
