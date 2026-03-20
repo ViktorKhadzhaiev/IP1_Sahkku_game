@@ -51,3 +51,7 @@
     -fx-border-radius: 5px;
     -fx-background-color: white;
 }
+
+.vetgedrukte-letters {
+    -fx-font-weight: bold;
+}

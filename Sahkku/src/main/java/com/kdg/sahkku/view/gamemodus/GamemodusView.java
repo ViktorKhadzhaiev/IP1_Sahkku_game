@@ -78,6 +78,9 @@ public class GamemodusView extends BorderPane{
         verovering.getStyleClass().add("game-modussen");
         king.getStyleClass().add("game-modussen");
         time.getStyleClass().add("game-modussen");
+        lblVerovering.getStyleClass().add("vetgedrukte-letters");
+        lblKing.getStyleClass().add("vetgedrukte-letters");
+        lblTime.getStyleClass().add("vetgedrukte-letters");
     }
 
     Button getBtnTerug() {
