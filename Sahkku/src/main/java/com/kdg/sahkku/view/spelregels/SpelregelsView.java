@@ -36,7 +36,7 @@ public class SpelregelsView extends BorderPane {
 
     private void initialiseNodes() {
         lblSpelregels = new Label("Spelregels");
-        btnTerug = new Button("terug");
+        btnTerug = new Button("Terug");
         // spelregels nog niet klaar
         txtSpelAttributen = new Text("Spel Attributen: \n");
         txtSpelAttributenText = new Text("""
