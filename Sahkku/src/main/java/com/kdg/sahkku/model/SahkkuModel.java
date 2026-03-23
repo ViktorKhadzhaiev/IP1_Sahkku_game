@@ -31,4 +31,22 @@ public class SahkkuModel {
         this.huidigSpel.setMoeilijkheid(moeilijkheidsgraad);
         this.huidigSpel.startSpel();
     }
+    public Spel getHuidigSpel(){return this.huidigSpel;}
+    public String getBordgrootteImg(){
+        Grootte grootte = this.bordGrootte;
+
+        return String.format("Spelbord_%s.png",grootte.toString());
+    }
+    public String getBordGrootte(){
+        return this.bordGrootte.toString();
+    }
+    public int[] dobbel(){
+        return huidigSpel.voegBeurtToe();
+    }
+    public void maakZet(int rij, int kolom) throws SahkkuExeption, NullPointerException{
+        huidigSpel.maakZet(speler1,speler2,rij,kolom);
+    }
+    public String getFotoPion(int rij, int kolom){
+        return huidigSpel.getFotoPion(rij,kolom);
+    }
 }

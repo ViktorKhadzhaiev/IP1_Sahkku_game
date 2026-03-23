@@ -1,8 +1,19 @@
 package com.kdg.sahkku.model;
 
+import java.util.Random;
+
 public class Dobbelsteenworp {
     private int dobbelsteenworp;
-    private int willekeurigGetal;
+    private Random willekeurigGetal;
 
-    public Dobbelsteenworp(){}
+    public Dobbelsteenworp(){
+        willekeurigGetal = new Random();
+    }
+    public int werp(){
+        dobbelsteenworp = willekeurigGetal.nextInt(4);
+        return dobbelsteenworp;
+    }
+    public int getWorp(){
+        return dobbelsteenworp;
+    }
 }
