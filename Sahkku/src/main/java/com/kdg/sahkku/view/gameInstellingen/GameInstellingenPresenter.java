@@ -52,16 +52,20 @@ public class GameInstellingenPresenter {
             @Override
             public void handle(ActionEvent actionEvent) {
 
-                if (view.getTfSpeler1().getText().trim().isEmpty()) {
+                view.getLblValidatieMelding().setText("");
+
+                String naamSpeler1 = view.getTfSpeler1().getText().trim();
+                String naamSpeler2 = view.getTfSpeler2().getText().trim();
+
+                if (naamSpeler1.isEmpty()) {
                     view.getLblValidatieMelding().setText("Naam van speler 1 mag niet leeg zijn!");
                     return;
                 }
 
-                if (view.getTfSpeler2().getText().trim().isEmpty()) {
+                if (!view.getCbTegenComputer().isSelected() && naamSpeler2.isEmpty()) {
                     view.getLblValidatieMelding().setText("Naam van speler 2 mag niet leeg zijn!");
                     return;
                 }
-
 
                 if (view.getGroupStartSpeler().getSelectedToggle() == null) {
                     view.getLblValidatieMelding().setText("Kies een startspeler!");
@@ -78,19 +82,37 @@ public class GameInstellingenPresenter {
                     return;
                 }
 
-                if (view.getGroupMoeilijkheid().getSelectedToggle() == null) {
+                if (view.getCbTegenComputer().isSelected()
+                        && view.getGroupMoeilijkheid().getSelectedToggle() == null) {
                     view.getLblValidatieMelding().setText("Kies een moeilijkheid!");
+                    return;
+                }
+
+                if (!view.getCbTegenComputer().isSelected()
+                        && naamSpeler1.equalsIgnoreCase(naamSpeler2)) {
+                    view.getLblValidatieMelding().setText("Speler 1 en speler 2 mogen niet dezelfde naam hebben!");
+                    return;
+                }
+
+                SpelerDAO spelerDAO = new SpelerDAO();
+
+                if (spelerDAO.controleerUniekeNamen(naamSpeler1)) {
+                    view.getLblValidatieMelding().setText("Naam van speler 1 bestaat al in de databank! Kies een andere!");
+                    return;
+                }
+
+                if (!naamSpeler2.equalsIgnoreCase("Computer")
+                        && !view.getCbTegenComputer().isSelected()
+                        && spelerDAO.controleerUniekeNamen(naamSpeler2)) {
+                    view.getLblValidatieMelding().setText("Naam van speler 2 bestaat al in de databank! Kies een andere!");
                     return;
                 }
 
                 Speler speler1 = maakSpeler1();
                 Speler speler2 = maakSpeler2();
 
-                // naam van spelers opslagen in een databank
-                SpelerDAO spelerDAO = new SpelerDAO();
                 spelerDAO.create(speler1);
                 spelerDAO.create(speler2);
-
 
                 Speler startSpeler = bepaalStartSpeler(speler1, speler2);
                 Grootte bordGrootte = bepaalBordGrootte();
@@ -99,11 +121,25 @@ public class GameInstellingenPresenter {
 
                 model.startNieuwSpel(speler1, speler2, startSpeler, bordGrootte, modus, moeilijkheid);
 
-
                 BordView bordView = new BordView();
                 new BordPresenter(model, bordView);
                 view.getScene().setRoot(bordView);
                 bordView.getScene().getWindow().sizeToScene();
+            }
+        });
+
+        view.getCbTegenComputer().setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                boolean tegenComputer = view.getCbTegenComputer().isSelected();
+
+                view.getTfSpeler2().setDisable(tegenComputer);
+
+                if (tegenComputer) {
+                    view.getTfSpeler2().setText("Computer");
+                } else {
+                    view.getTfSpeler2().clear();
+                }
             }
         });
         }
@@ -151,7 +187,10 @@ public class GameInstellingenPresenter {
 
 
     private Speler maakSpeler1() {
-        Speler speler = new Speler(view.getTfSpeler1().getText().trim());
+        String spelerNaam1 = view.getTfSpeler1().getText().trim();
+        spelerNaam1 = spelerNaam1.substring(0, 1).toUpperCase() + spelerNaam1.substring(1).toLowerCase();
+
+        Speler speler = new Speler(spelerNaam1);
         speler.setSpelerType(SpelerType.MENS);
         speler.setSpelerGender(Gender.MANNEN);
         return speler;
@@ -159,9 +198,20 @@ public class GameInstellingenPresenter {
 
 
     private Speler maakSpeler2() {
-        Speler speler = new Speler(view.getTfSpeler2().getText().trim());
-        speler.setSpelerType(SpelerType.MENS);
-        speler.setSpelerGender(Gender.VROUWEN);
+        Speler speler;
+
+        if (view.getCbTegenComputer().isSelected()) {
+            speler = new Speler("Computer");
+            speler.setSpelerType(SpelerType.COMPUTER);
+            speler.setMoeillikheidsgraad(bepaalMoeilijkheid());
+        } else { // tegen Mens
+            String spelerNaam2 = view.getTfSpeler2().getText().trim();
+            spelerNaam2 = spelerNaam2.substring(0, 1).toUpperCase() + spelerNaam2.substring(1).toLowerCase();
+
+            speler = new Speler(spelerNaam2);
+            speler.setSpelerType(SpelerType.MENS);
+        }
+
         return speler;
     }
 

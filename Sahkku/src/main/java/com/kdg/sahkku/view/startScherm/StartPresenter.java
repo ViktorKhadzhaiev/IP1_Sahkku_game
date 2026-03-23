@@ -12,6 +12,8 @@ import com.kdg.sahkku.view.statistiek.StatistiekView;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class StartPresenter {
@@ -33,17 +35,25 @@ public class StartPresenter {
                 new GameLadenNieuwPresenter(model, gameLadenNieuwView);
 
                 view.getScene().setRoot(gameLadenNieuwView);
-            }});
+            }
+        });
 
         view.getBtnSpelregels().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
                 SpelregelsView spelregelsView = new SpelregelsView();
-                new SpelregelsPresenter(model, spelregelsView);
+                SpelregelsPresenter spelregelsPresenter = new SpelregelsPresenter(model, spelregelsView);
                 Stage spelregelStage = new Stage();
+                spelregelStage.getIcons().add(new Image("/SpelregelsFoto.png"));
                 spelregelStage.setTitle("Spelregels");
 
-            }});
+                Scene scene = new Scene(spelregelsView);
+                scene.getStylesheets().add("/style.css");
+
+                spelregelStage.setScene(scene);
+                spelregelStage.showAndWait();
+            }
+        });
 
         view.getBtnRecentSpel().setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -53,23 +63,24 @@ public class StartPresenter {
 
                 view.getScene().setRoot(recentSpelView);
                 recentSpelView.getScene().getWindow().sizeToScene();*/
-            }});
+            }
+        });
 
         view.getBtnStatistiek().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                /*StatistiekView statistiekView = new StatistiekView();
+                StatistiekView statistiekView = new StatistiekView();
                 new StatistiekPresenter(model, statistiekView);
-
                 view.getScene().setRoot(statistiekView);
-                statistiekView.getScene().getWindow().sizeToScene();*/
-            }});
+            }
+        });
 
         view.getBtnAfsluiten().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
                 Platform.exit();
-            }});
+            }
+        });
     }
 
 }

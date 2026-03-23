@@ -239,4 +239,5 @@ public class GameInstellingenView extends BorderPane {
 
     Label getLblValidatieMelding() {return lblValidatieMelding;}
 
+    CheckBox getCbTegenComputer() {return cbTegenComputer;}
 }
