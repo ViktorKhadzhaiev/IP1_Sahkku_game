@@ -241,7 +241,7 @@ public class BordPresenter {
                 ImageView img = bordView.getPionnen()[i][j];
                 switch (model.getFotoPion(i,j)){
                     case "man-links" -> img.setImage(imgManLinks);
-                    case "man-rechts" -> img.setImage(imgManLinks);
+                    case "man-rechts" -> img.setImage(imgManRechts);
                     case "man-koning" -> img.setImage(imgManKoning);
                     case "vrouw-rechts" -> img.setImage(imgVrouwRechts);
                     case "vrouw-links" -> img.setImage(imgVrouwLinks);
