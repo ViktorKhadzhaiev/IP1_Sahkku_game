@@ -3,8 +3,6 @@ package com.kdg.sahkku.view.startScherm;
 import com.kdg.sahkku.model.SahkkuModel;
 import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwPresenter;
 import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwView;
-import com.kdg.sahkku.view.recentSpel.RecentSpelPresenter;
-import com.kdg.sahkku.view.recentSpel.RecentSpelView;
 import com.kdg.sahkku.view.spelregels.SpelregelsPresenter;
 import com.kdg.sahkku.view.spelregels.SpelregelsView;
 import com.kdg.sahkku.view.statistiek.StatistiekPresenter;
@@ -13,6 +11,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
@@ -25,6 +24,7 @@ public class StartPresenter {
         this.model = model;
         this.view = view;
         addEventHandlers();
+        updateView();
     }
 
     private void addEventHandlers() {
@@ -81,6 +81,16 @@ public class StartPresenter {
                 Platform.exit();
             }
         });
+    }
+
+    private void updateView() {
+        if (!model.isDatabankBeschikbaar()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Databank waarschuwing");
+            alert.setHeaderText("Databank is niet verbonden");
+            alert.setContentText("De databank is momenteel niet bereikbaar. Je kan wel verder spelen.");
+            alert.showAndWait();
+        }
     }
 
 }
