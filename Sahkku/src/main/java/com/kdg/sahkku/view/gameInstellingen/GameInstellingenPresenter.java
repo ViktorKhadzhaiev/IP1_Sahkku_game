@@ -137,8 +137,14 @@ public class GameInstellingenPresenter {
 
                 if (tegenComputer) {
                     view.getTfSpeler2().setText("Computer");
+                    view.getBtnMakkelijk().setDisable(false);
+                    view.getBtnNormaal().setDisable(false);
+                    view.getBtnMoeilijk().setDisable(false);
                 } else {
                     view.getTfSpeler2().clear();
+                    view.getBtnMakkelijk().setDisable(true);
+                    view.getBtnNormaal().setDisable(true);
+                    view.getBtnMoeilijk().setDisable(true);
                 }
             }
         });
