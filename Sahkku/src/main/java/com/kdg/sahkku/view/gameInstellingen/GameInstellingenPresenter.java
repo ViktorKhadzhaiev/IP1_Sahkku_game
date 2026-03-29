@@ -152,6 +152,11 @@ public class GameInstellingenPresenter {
 
     private void updateView() {
 // Vult de view met data uit model
+        if (!view.getCbTegenComputer().isSelected()) {
+            view.getBtnMakkelijk().setDisable(true);
+            view.getBtnNormaal().setDisable(true);
+            view.getBtnMoeilijk().setDisable(true);
+        }
     }
 
     public void addWindowEventHandlers() {
