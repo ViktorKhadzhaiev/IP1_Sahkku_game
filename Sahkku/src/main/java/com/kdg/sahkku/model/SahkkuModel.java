@@ -1,5 +1,7 @@
 package com.kdg.sahkku.model;
 
+import com.kdg.sahkku.dao.DatabaseConnection;
+
 public class SahkkuModel {
     private Speler speler1;
     private Speler speler2;
@@ -8,6 +10,12 @@ public class SahkkuModel {
     private Moeilijkheidsgraad moeilijkheidsgraad;
     private Spel huidigSpel;
     private Dobbelsteenworp dobbelsteenworp;
+    private boolean databankBeschikbaar;
+
+    public SahkkuModel() {
+        DatabaseConnection connection = new DatabaseConnection();
+        this.databankBeschikbaar = connection.isDatabaseBeschikbaar();
+    }
 
     public void startNieuwSpel(Speler speler1,
                                Speler speler2,
@@ -48,5 +56,13 @@ public class SahkkuModel {
     }
     public String getFotoPion(int rij, int kolom){
         return huidigSpel.getFotoPion(rij,kolom);
+    }
+
+    public boolean isDatabankBeschikbaar() {
+        return databankBeschikbaar;
+    }
+
+    public void setDatabankBeschikbaar(boolean databankBeschikbaar) {
+        this.databankBeschikbaar = databankBeschikbaar;
     }
 }
