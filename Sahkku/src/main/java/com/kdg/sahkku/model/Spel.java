@@ -9,17 +9,17 @@ public class Spel {
     private int spelId;
     private Speler gewonnenSpeler;
     private Speler startSpeler;
-    private LocalTime speeltijd;
+    private Speler huidigeSpeler;
+    private LocalTime speelTijd;
     private LocalDate datum;
     private Modus modus;
     private Grootte bordGrootte;
     private Moeilijkheidsgraad moeilijkheid;
+    private boolean gestart;
     private List<Beurt> beurten;
 
     private Speler speler1;
     private Speler speler2;
-
-    public Spel(int spelId, Speler gewonnenSpeler, Speler startSpeler, LocalTime speeltijd, LocalDate datum, Modus modus, Grootte bordGrootte){}
 
     public Spel(int spelId, Speler gewonnenSpeler, Speler startSpeler, LocalDate datum, Modus modus, Grootte bordGrootte){
         this.spelId = spelId;
@@ -29,6 +29,12 @@ public class Spel {
         this.modus = modus;
         this.bordGrootte = bordGrootte;
     }
+
+//    public Spel() {
+//        this.datum = LocalDate.now();
+//        this.speelTijd = LocalTime.now();
+//        this.gestart = false;
+//    }
 
     public Spel() {
         beurten = new ArrayList<>();
@@ -111,11 +117,15 @@ public class Spel {
         return b.getSpelerNaam();
     }
     public void startSpel() {
-        this.speeltijd = LocalTime.now();
+        this.gestart = true;
+        this.speelTijd = LocalTime.now();
         this.datum = LocalDate.now();
+        this.huidigeSpeler = this.startSpeler;
     }
 
-    public void beeindigSpel(){}
+    public void beeindigSpel(){
+        this.gestart = true;
+    }
 
     public Speler bepaalWinnaar(){
         return gewonnenSpeler;
@@ -123,9 +133,6 @@ public class Spel {
 
     public void wisselVanSpeler(){}
 
-    public void EindeBeurt(boolean PionGeactiveert){
-
-    }
     public int[] voegBeurtToe(){
         int grootte = switch (bordGrootte){
             case GROOT -> 18;

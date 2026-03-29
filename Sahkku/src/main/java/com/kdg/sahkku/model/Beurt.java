@@ -15,10 +15,6 @@ public class Beurt {
     private List<Pion> pionnen;
     private Pion geselecteerdePion;
 
-    public Beurt(int beurtId, ZetKeuze zetKeuze, Speler huidigeSpeler) {
-
-    }
-
     public Beurt(int beurtId, Speler huidigeSpeler, int aantalPionnen) {
         this.beurtId = beurtId;
         this.huidigeSpeler = huidigeSpeler;

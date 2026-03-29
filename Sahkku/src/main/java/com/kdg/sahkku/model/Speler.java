@@ -1,11 +1,15 @@
 package com.kdg.sahkku.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Speler {
     private int spelerId;
     private String spelerNaam;
     private SpelerType spelerType;
     private Gender spelerGender;
     private Moeilijkheidsgraad moeillikheidsgraad;
+    private List<Pion> pionnen;
 
 
     public Speler(String spelerNaam) {
@@ -14,6 +18,7 @@ public class Speler {
         }
 
         this.spelerNaam = spelerNaam;
+        this.pionnen = new ArrayList<>();
     }
 
     public int getSpelerId() {
@@ -64,5 +69,7 @@ public class Speler {
 
     public void updateStatistieken(){}
 
-    public void voegPionToe(Pion pion){}
+    public void voegPionToe(Pion pion){
+        pionnen.add(pion);
+    }
 }

@@ -8,6 +8,7 @@ public class Pion {
     private Gender gender;
     private boolean isActief;
     private Vak vak;
+    private boolean bestuurtKoning;
 
     public Pion(int pionId, Speler eigenaar, PionType pionType, char looprichting, Gender gender, int rij, int kolom, boolean isActief) {
         this.pionId = pionId;
@@ -132,5 +133,17 @@ public class Pion {
             looprichting = origineleRichting;
         }
         return "ongeldige zet";
+    }
+
+    public void activeerPion() {
+        this.isActief = true;
+    }
+
+    public void deactiveerPion() {
+        this.isActief = false;
+    }
+
+    public void claimKoning() {
+        this.bestuurtKoning = true;
     }
 }
