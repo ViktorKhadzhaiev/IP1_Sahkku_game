@@ -22,7 +22,7 @@ public class SpelDAO {
             }
 
             PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
-            statement.setTime(1, Time.valueOf(spel.getSpeelTijd()));
+            statement.setTime(1, Time.valueOf(spel.getSpelTijd()));
             statement.setDate(2, Date.valueOf(spel.getDatum()));
             statement.setInt(3, spel.getBordGrootte().ordinal());
             statement.setInt(4, spel.getMoeilijkheid().ordinal());
