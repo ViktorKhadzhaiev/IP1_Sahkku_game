@@ -23,20 +23,19 @@ public class SpelerDAO {
                 return;
             }
 
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
 
-                statement.setString(1, speler.getSpelerNaam());
+            statement.setString(1, speler.getSpelerNaam());
 //                statement.setString(2, speler.getSpelerGender().name());
-                statement.setString(2, speler.getSpelerType().name());
+            statement.setString(2, speler.getSpelerType().name());
 
-                statement.executeUpdate();
+            statement.executeUpdate();
 
-                ResultSet resultSet = statement.getGeneratedKeys();
-                if (resultSet.next()){
-                    speler.setSpelerId(resultSet.getInt(1));
-                }
-                System.out.println("Speler opgeslagen: " + speler.getSpelerNaam());
+            ResultSet resultSet = statement.getGeneratedKeys();
+            if (resultSet.next()) {
+                speler.setSpelerId(resultSet.getInt(1));
             }
+            System.out.println("Speler opgeslagen: " + speler.getSpelerNaam());
 
         } catch (SQLException e) {
             System.err.println("Speler opslaan mislukt");
@@ -47,17 +46,13 @@ public class SpelerDAO {
     public boolean controleerUniekeNamen(String spelerNaam) {
         String sql = "SELECT 1 FROM speler WHERE speler_naam = ?";
 
-        try (
-                Connection connection = databaseConnection.getConnection()
-        ) {
+        try (Connection connection = databaseConnection.getConnection()) {
             if (connection == null) {
                 System.err.println("Geen databankconnectie.");
                 return false;
             }
 
-            try (
-                    PreparedStatement statement = connection.prepareStatement(sql)
-            ) {
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
                 statement.setString(1, spelerNaam);
 
                 try (ResultSet resultSet = statement.executeQuery()) {

@@ -21,21 +21,20 @@ public class SpelDAO {
                 return;
             }
 
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setTime(1, Time.valueOf(spel.getSpeelTijd()));
-                statement.setDate(2, Date.valueOf(spel.getDatum()));
-                statement.setInt(3, spel.getBordGrootte().ordinal());
-                statement.setInt(4, spel.getMoeilijkheid().ordinal());
-                statement.setInt(5, spel.getModus().ordinal());
-                statement.setInt(6, spel.getGewonnenSpeler().getSpelerId());
-                statement.setInt(7, spel.getStartSpeler().getSpelerId());
+            PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
+            statement.setTime(1, Time.valueOf(spel.getSpeelTijd()));
+            statement.setDate(2, Date.valueOf(spel.getDatum()));
+            statement.setInt(3, spel.getBordGrootte().ordinal());
+            statement.setInt(4, spel.getMoeilijkheid().ordinal());
+            statement.setInt(5, spel.getModus().ordinal());
+            statement.setInt(6, spel.getGewonnenSpeler().getSpelerId());
+            statement.setInt(7, spel.getStartSpeler().getSpelerId());
 
-                statement.executeUpdate();
+            statement.executeUpdate();
 
-                ResultSet resultSet = statement.getGeneratedKeys();
-                if (resultSet.next()){
-                    spel.setSpelId(resultSet.getInt(1));
-                }
+            ResultSet resultSet = statement.getGeneratedKeys();
+            if (resultSet.next()) {
+                spel.setSpelId(resultSet.getInt(1));
             }
 
         } catch (SQLException e) {

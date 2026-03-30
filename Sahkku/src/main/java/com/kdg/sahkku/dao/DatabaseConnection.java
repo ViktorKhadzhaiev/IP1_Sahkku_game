@@ -16,8 +16,6 @@ public class DatabaseConnection {
                     "7sur7"
             );
             System.out.println("Verbinding met een databank is gelukt!");
-            InitDatabaseDAO initDatabaseDAO = new InitDatabaseDAO();
-            initDatabaseDAO.initializeDatabase(connection);
         } catch (SQLException e) {
             System.err.println("Verbinding met een databank is NIET gelukt");
             System.err.println(e.getMessage());
