@@ -1,9 +1,12 @@
 package com.kdg.sahkku.view.bord;
 
 import com.kdg.sahkku.model.SahkkuModel;
+import com.kdg.sahkku.view.spelregels.SpelregelsPresenter;
+import com.kdg.sahkku.view.spelregels.SpelregelsView;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
+import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -13,6 +16,8 @@ import com.kdg.sahkku.model.Speler;
 import com.kdg.sahkku.model.Grootte;
 import com.kdg.sahkku.model.Modus;
 import com.kdg.sahkku.model.Moeilijkheidsgraad;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 
 public class BordPresenter {
@@ -55,7 +60,7 @@ public class BordPresenter {
         bordView.getBtnSpelregels().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
-                /*
+
                 SpelregelsView srview = new SpelregelsView();
                 SpelregelsPresenter rpresenter = new SpelregelsPresenter(model,srview);
                 Stage srStage = new Stage();
@@ -66,7 +71,7 @@ public class BordPresenter {
                 srStage.setWidth(500);
                 srStage.setTitle("1- to 100-Sided Dice -- Results");
                 srStage.showAndWait();
-                */
+
             }
         });
         bordView.getBtnStoppen().setOnAction(new EventHandler<ActionEvent>() {
