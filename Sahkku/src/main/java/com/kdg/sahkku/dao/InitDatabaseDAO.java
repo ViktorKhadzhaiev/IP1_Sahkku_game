@@ -65,79 +65,79 @@ public class InitDatabaseDAO {
     private void insertSpellen() throws SQLException {
         SpelDAO spelDAO = new SpelDAO();
         Spel spel = new Spel(spelers.get(0), new Date(2026,03,30).toLocalDate(),Modus.VEROVERING,Grootte.NORMAAL, Moeilijkheidsgraad.SPELER);
-        spel.setSpeelTijd(new Time(0,30,11).toLocalTime());
+        spel.setSpelTijd(new Time(0,30,11).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(0));
         spelDAO.create(spel);
         spellen.add(spel) ;
 
         spel = new Spel(spelers.get(1),new Date(2026,03,25).toLocalDate(),Modus.VEROVERING,Grootte.NORMAAL, Moeilijkheidsgraad.SPELER);
-        spel.setSpeelTijd(new Time(00,20,50).toLocalTime());
+        spel.setSpelTijd(new Time(00,20,50).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(3));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(0),new Date(2026,03,22).toLocalDate(),Modus.VEROVERING,Grootte.KLEIN, Moeilijkheidsgraad.SPELER);
-        spel.setSpeelTijd(new Time(00,10,15).toLocalTime());
+        spel.setSpelTijd(new Time(00,10,15).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(2));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(3),new Date(2026,03,20).toLocalDate(),Modus.VEROVERING,Grootte.KLEIN, Moeilijkheidsgraad.SPELER);
-        spel.setSpeelTijd(new Time(00,15,40).toLocalTime());
+        spel.setSpelTijd(new Time(00,15,40).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(2));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(2),new Date(2026,03,31).toLocalDate(),Modus.VEROVERING,Grootte.GROOT, Moeilijkheidsgraad.SPELER);
-        spel.setSpeelTijd(new Time(01,05,20).toLocalTime());
+        spel.setSpelTijd(new Time(01,05,20).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(0));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(3),new Date(2026,03,21).toLocalDate(),Modus.VEROVERING,Grootte.GROOT, Moeilijkheidsgraad.SPELER);
-        spel.setSpeelTijd(new Time(01,02,55).toLocalTime());
+        spel.setSpelTijd(new Time(01,02,55).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(1));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(4),new Date(2026,03,23).toLocalDate(),Modus.KINGS_QUEST,Grootte.NORMAAL, Moeilijkheidsgraad.MAKKELIJK);
-        spel.setSpeelTijd(new Time(00,30,00).toLocalTime());
+        spel.setSpelTijd(new Time(00,30,00).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(1));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(0),new Date(2026,03,26).toLocalDate(),Modus.KINGS_QUEST,Grootte.GROOT, Moeilijkheidsgraad.NORMAAL);
-        spel.setSpeelTijd(new Time(00,50,00).toLocalTime());
+        spel.setSpelTijd(new Time(00,50,00).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(4));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(3),new Date(2026,03,25).toLocalDate(),Modus.KINGS_QUEST,Grootte.NORMAAL, Moeilijkheidsgraad.MOEILIJK);
-        spel.setSpeelTijd(new Time(0,30,00).toLocalTime());
+        spel.setSpelTijd(new Time(0,30,00).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(4));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(4),new Date(2026,03,23).toLocalDate(),Modus.KINGS_QUEST,Grootte.NORMAAL, Moeilijkheidsgraad.NORMAAL);
-        spel.setSpeelTijd(new Time(0,30,00).toLocalTime());
+        spel.setSpelTijd(new Time(0,30,00).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(1));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(4),new Date(2026,03,30).toLocalDate(),Modus.KINGS_QUEST,Grootte.KLEIN, Moeilijkheidsgraad.MOEILIJK);
-        spel.setSpeelTijd(new Time(0,15,00).toLocalTime());
+        spel.setSpelTijd(new Time(0,15,00).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(2));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(1),new Date(2026,03,21).toLocalDate(),Modus.TIME_RUN,Grootte.NORMAAL, Moeilijkheidsgraad.SPELER);
-        spel.setSpeelTijd(new Time(0,30,00).toLocalTime());
+        spel.setSpelTijd(new Time(0,30,00).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(3));
         spelDAO.create(spel);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(2),new Date(2026,03,21).toLocalDate(),Modus.TIME_RUN,Grootte.GROOT, Moeilijkheidsgraad.SPELER);
-        spel.setSpeelTijd(new Time(0,50,00).toLocalTime());
+        spel.setSpelTijd(new Time(0,50,00).toLocalTime());
         spel.setGewonnenSpeler(spelers.get(0));
         spelDAO.create(spel);
         spellen.add(spel);

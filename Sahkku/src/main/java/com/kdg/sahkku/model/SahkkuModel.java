@@ -11,10 +11,40 @@ public class SahkkuModel {
     private Spel huidigSpel;
     private Dobbelsteenworp dobbelsteenworp;
     private boolean databankBeschikbaar;
+    private boolean worpBeschikbaar;
+    private boolean heeftGedobbeldDezeBeurt;
+    private int geselecteerdDoelRij = -1;
+    private int geselecteerdDoelKolom = -1;
+    private Pion geselecteerdePion;
+    private Pion koning;
+    private Beurt huidigeBeurt;
+    private int laatsteBeurtTijdSpeler1;
+    private int laatsteBeurtTijdSpeler2;
+    private int scoreSpeler1;
+    private int scoreSpeler2;
+
+    private final int[][] soldaatPadSpeler1 = {
+            {0, 0}, {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}, {0, 7}, {0, 8},
+            {1, 8}, {1, 7}, {1, 6}, {1, 5}, {1, 4}, {1, 3}, {1, 2}, {1, 1}, {1, 0},
+            {2, 0}, {2, 1}, {2, 2}, {2, 3}, {2, 4}, {2, 5}, {2, 6}, {2, 7}, {2, 8}
+    };
+
+    private final int[][] soldaatPadSpeler2 = {
+            {2, 0}, {2, 1}, {2, 2}, {2, 3}, {2, 4}, {2, 5}, {2, 6}, {2, 7}, {2, 8},
+            {1, 8}, {1, 7}, {1, 6}, {1, 5}, {1, 4}, {1, 3}, {1, 2}, {1, 1}, {1, 0},
+            {0, 0}, {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}, {0, 7}, {0, 8}
+    };
 
     public SahkkuModel() {
+        this.dobbelsteenworp = new Dobbelsteenworp();
+
         DatabaseConnection connection = new DatabaseConnection();
         this.databankBeschikbaar = connection.isDatabaseBeschikbaar();
+
+        this.worpBeschikbaar = false;
+        this.heeftGedobbeldDezeBeurt = false;
+        this.scoreSpeler1 = 0;
+        this.scoreSpeler2 = 0;
     }
 
     public void startNieuwSpel(Speler speler1,
@@ -34,29 +64,35 @@ public class SahkkuModel {
         this.huidigSpel.setSpeler1(speler1);
         this.huidigSpel.setSpeler2(speler2);
         this.huidigSpel.setStartSpeler(startSpeler);
+        this.huidigSpel.setHuidigeSpeler(startSpeler);
         this.huidigSpel.setBordGrootte(bordGrootte);
         this.huidigSpel.setModus(modus);
         this.huidigSpel.setMoeilijkheid(moeilijkheidsgraad);
         this.huidigSpel.startSpel();
+        initialiseerPionnen();
+        initialiseerKoning();
+        startNieuweBeurt();
     }
-    public Spel getHuidigSpel(){return this.huidigSpel;}
-    public String getBordgrootteImg(){
-        Grootte grootte = this.bordGrootte;
 
-        return String.format("Spelbord_%s.png",grootte.toString());
-    }
-    public String getBordGrootte(){
-        return this.bordGrootte.toString();
-    }
-    public int[] dobbel(){
-        return huidigSpel.voegBeurtToe();
-    }
-    public void maakZet(int rij, int kolom) throws SahkkuExeption, NullPointerException{
-        huidigSpel.maakZet(speler1,speler2,rij,kolom);
-    }
-    public String getFotoPion(int rij, int kolom){
-        return huidigSpel.getFotoPion(rij,kolom);
-    }
+//    public String getBordgrootteImg(){
+//        Grootte grootte = this.bordGrootte;
+//
+//        return String.format("Spelbord_%s.png",grootte.toString());
+//    }
+//    public String getBordGrootte(){
+//        return this.bordGrootte.toString();
+//    }
+//    public int[] dobbel(){
+//        return huidigSpel.voegBeurtToe();
+//    }
+//    public void maakZet(int rij, int kolom) throws SahkkuExeption, NullPointerException{
+//        huidigSpel.maakZet(speler1,speler2,rij,kolom);
+//    }
+//    public String getFotoPion(int rij, int kolom){
+//        return huidigSpel.getFotoPion(rij,kolom);
+//    }
+
+    public Spel getHuidigSpel(){return this.huidigSpel;}
 
     public boolean isDatabankBeschikbaar() {
         return databankBeschikbaar;
@@ -64,5 +100,667 @@ public class SahkkuModel {
 
     public void setDatabankBeschikbaar(boolean databankBeschikbaar) {
         this.databankBeschikbaar = databankBeschikbaar;
+    }
+
+    public void initialiseerPionnen() {
+        maakStartPionnenVoorSpeler(speler1);
+        maakStartPionnenVoorSpeler(speler2);
+    }
+
+    private void maakStartPionnenVoorSpeler(Speler speler) {
+        for (int i = 0; i < 5; i++) {
+            Pion pion = new Pion();
+            pion.setEigenaar(speler);
+            pion.setPionType(PionType.SOLDAAT);
+            pion.deactiveerPion();
+            pion.setPositie(-1);
+
+            if (speler == speler2) {
+                pion.setLooprichting('L');
+            } else {
+                pion.setLooprichting('R');
+            }
+
+            speler.voegPionToe(pion);
+        }
+    }
+
+    public boolean activeerEersteBeschikbarePionVanHuidigeSpeler() {
+        Speler huidigeSpeler = huidigSpel.getHuidigeSpeler();
+
+        for (Pion pion : huidigeSpeler.getPionnen()) {
+            if (!pion.isStatus()) {
+                pion.activeerPion();
+                pion.setPositie(0);
+                updatePionVakOpBasisVanPositie(pion);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int getAantalActievePionnen(Speler speler) {
+        int aantal = 0;
+        for (Pion pion : speler.getPionnen()) {
+            if (pion.isStatus()) {
+                aantal++;
+            }
+        }
+        return aantal;
+    }
+
+    private void updatePionVakOpBasisVanPositie(Pion pion) {
+        int[][] pad = getPadVoorPion(pion);
+        int positie = pion.getPositie();
+
+        if (positie < 0) {
+            return;
+        }
+
+        if (positie >= pad.length) {
+            positie = pad.length - 1;
+            pion.setPositie(positie);
+        }
+
+        pion.setRij(pad[positie][0]);
+        pion.setKolom(pad[positie][1]);
+    }
+
+
+
+    public Speler getSpeler1() {
+        return speler1;
+    }
+
+    public Speler getSpeler2() {
+        return speler2;
+    }
+
+    public void setSpeler1(Speler speler1) {
+        this.speler1 = speler1;
+    }
+
+    public void setSpeler2(Speler speler2) {
+        this.speler2 = speler2;
+    }
+
+    public Grootte getBordGrootte() {
+        return bordGrootte;
+    }
+
+    public void setBordGrootte(Grootte bordGrootte) {
+        this.bordGrootte = bordGrootte;
+    }
+
+    public Modus getModus() {
+        return modus;
+    }
+
+    public Moeilijkheidsgraad getMoeilijkheidsgraad() {
+        return moeilijkheidsgraad;
+    }
+
+
+    public void setHuidigSpel(Spel huidigSpel) {
+        this.huidigSpel = huidigSpel;
+    }
+
+    public Dobbelsteenworp getDobbelsteenworp() {
+        return dobbelsteenworp;
+    }
+
+    public Pion getGeselecteerdePion() {
+        return geselecteerdePion;
+    }
+
+    public void setGeselecteerdePion(Pion geselecteerdePion) {
+        this.geselecteerdePion = geselecteerdePion;
+    }
+
+    public Pion getKoning() {
+        return koning;
+    }
+
+
+    //methoden
+    public void gooiDobbelsteen() {
+        dobbelsteenworp.rolDobbelstenen();
+        worpBeschikbaar = true;
+        heeftGedobbeldDezeBeurt = true;
+    }
+
+    public int getLaatsteWorp() {
+        return dobbelsteenworp.getWillekeurigeGetal();
+    }
+
+    public boolean selecteerPionVanHuidigeSpeler(Pion pion) {
+        if (pion == null || huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
+            return false;
+        }
+
+        if (pion.getEigenaar() != huidigSpel.getHuidigeSpeler()) {
+            return false;
+        }
+
+        geselecteerdePion = pion;
+        return true;
+    }
+
+    public boolean verplaatsGeselecteerdePionVanHuidigeSpeler(int aantalVakjes) {
+        if (geselecteerdePion == null) {
+            return false;
+        }
+
+        if (geselecteerdePion.getEigenaar() != huidigSpel.getHuidigeSpeler()) {
+            return false;
+        }
+
+        int[][] pad = getPadVoorPion(geselecteerdePion);
+        int nieuwePositie = geselecteerdePion.getPositie() + aantalVakjes;
+
+        if (nieuwePositie >= pad.length) {
+            nieuwePositie = pad.length - 1;
+        }
+
+        geselecteerdePion.setPositie(nieuwePositie);
+        updatePionVakOpBasisVanPositie(geselecteerdePion);
+
+        if (geselecteerdePion.getKolom() == 8 && geselecteerdePion.getLooprichting() == 'R') {
+            geselecteerdePion.wijzigRichting();
+        }
+
+        if (geselecteerdePion.getKolom() == 0 && geselecteerdePion.getLooprichting() == 'L') {
+            geselecteerdePion.wijzigRichting();
+        }
+
+        return true;
+    }
+
+    private Pion getEersteActievePionVanHuidigeSpeler() {
+        Speler huidigeSpeler = huidigSpel.getHuidigeSpeler();
+
+        for (Pion pion : huidigeSpeler.getPionnen()) {
+            if (pion.isStatus()) {
+                return pion;
+            }
+        }
+        return null;
+    }
+
+    public void selecteerEersteActievePionAlsNodig() {
+        if (geselecteerdePion == null || geselecteerdePion.getEigenaar() != huidigSpel.getHuidigeSpeler()) {
+            geselecteerdePion = getEersteActievePionVanHuidigeSpeler();
+        }
+    }
+
+
+    private void initialiseerKoning() {
+        koning = new Pion();
+        koning.setPionType(PionType.KONING);
+        koning.setStatus(true);
+        koning.setPositie(-1);
+
+        koning.setRij(1);
+        koning.setKolom(4);
+    }
+
+    public void controleerClaimKoning(Pion pion) {
+        if (pion == null || koning == null) {
+            return;
+        }
+
+        if (!pion.isStatus()) {
+            return;
+        }
+
+        if (pion.getRij() == koning.getRij() && pion.getKolom() == koning.getKolom()) {
+            verwijderKoningClaimVanAllePionnen();
+            pion.claimKoning();
+        }
+    }
+
+    private void verwijderKoningClaimVanAllePionnen() {
+        for (Pion pion : speler1.getPionnen()) {
+            pion.verliesKoning();
+        }
+
+        for (Pion pion : speler2.getPionnen()) {
+            pion.verliesKoning();
+        }
+    }
+
+    public Pion getPionMetKoningClaim() {
+        for (Pion pion : speler1.getPionnen()) {
+            if (pion.isBestuurtKoning()) {
+                return pion;
+            }
+        }
+
+        for (Pion pion : speler2.getPionnen()) {
+            if (pion.isBestuurtKoning()) {
+                return pion;
+            }
+        }
+
+        return null;
+    }
+
+    public Speler getSpelerMetKoningClaim() {
+        Pion pion = getPionMetKoningClaim();
+        if (pion == null) {
+            return null;
+        }
+        return pion.getEigenaar();
+    }
+
+
+    public Speler bepaalWinnaar() {
+        if (huidigSpel == null) {
+            return null;
+        }
+
+        for (Pion pion : speler1.getPionnen()) {
+            if (isWinnendePion(pion)) {
+                return speler1;
+            }
+        }
+
+        for (Pion pion : speler2.getPionnen()) {
+            if (isWinnendePion(pion)) {
+                return speler2;
+            }
+        }
+
+        return null;
+    }
+
+    private boolean isWinnendePion(Pion pion) {
+        if (pion == null) {
+            return false;
+        }
+
+        if (!pion.isStatus()) {
+            return false;
+        }
+
+        if (!pion.isBestuurtKoning()) {
+            return false;
+        }
+
+        int[][] pad = getPadVoorPion(pion);
+        return pion.getPositie() == pad.length - 1;
+    }
+
+    public boolean controleerEnVerwerkWinnaar() {
+        Speler winnaar = bepaalWinnaar();
+
+        if (winnaar != null) {
+            huidigSpel.setGewonnenSpeler(winnaar);
+            huidigSpel.beeindigSpel();
+            return true;
+        }
+
+        return false;
+    }
+
+    public void setGeselecteerdDoelRij(int geselecteerdDoelRij) {
+        this.geselecteerdDoelRij = geselecteerdDoelRij;
+    }
+
+    public void setGeselecteerdDoelKolom(int geselecteerdDoelKolom) {
+        this.geselecteerdDoelKolom = geselecteerdDoelKolom;
+    }
+
+    public void resetGeselecteerdDoelvak() {
+        geselecteerdDoelRij = -1;
+        geselecteerdDoelKolom = -1;
+    }
+
+    public boolean isGeldigeZet() {
+        if (!worpBeschikbaar) {
+            return false;
+        }
+
+        if (geselecteerdePion == null) {
+            return false;
+        }
+
+        if (geselecteerdDoelRij < 0 || geselecteerdDoelKolom < 0) {
+            return false;
+        }
+
+        if (geselecteerdePion.getEigenaar() != huidigSpel.getHuidigeSpeler()) {
+            return false;
+        }
+
+        if (!geselecteerdePion.isStatus()) {
+            return isGeldigeActivatieZet();
+        }
+
+        return isGeldigeVerplaatsZet();
+    }
+
+    private boolean isGeldigeActivatieZet() {
+        if (getLaatsteWorp() != 1) {
+            return false;
+        }
+
+        int[][] pad = getPadVoorPion(geselecteerdePion);
+
+        boolean juistStartVak = geselecteerdDoelRij == pad[0][0]
+                && geselecteerdDoelKolom == pad[0][1];
+
+        if (!juistStartVak) {
+            return false;
+        }
+
+        if (isVakBezetDoorEigenPion(geselecteerdDoelRij, geselecteerdDoelKolom, geselecteerdePion)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    private boolean isGeldigeVerplaatsZet() {
+        int[][] pad = getPadVoorPion(geselecteerdePion);
+
+        int huidigePositie = geselecteerdePion.getPositie();
+        int doelPositie = berekenPositieVanVak(geselecteerdePion, geselecteerdDoelRij, geselecteerdDoelKolom);
+
+        if (doelPositie == -1) {
+            return false;
+        }
+
+        int verwachtePositie = huidigePositie + getLaatsteWorp();
+
+        if (verwachtePositie >= pad.length) {
+            verwachtePositie = pad.length - 1;
+        }
+
+        if (doelPositie != verwachtePositie) {
+            return false;
+        }
+
+        if (isVakBezetDoorEigenPion(geselecteerdDoelRij, geselecteerdDoelKolom, geselecteerdePion)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    private int berekenPositieVanVak(Pion pion, int rij, int kolom) {
+        int[][] pad = getPadVoorPion(pion);
+
+        for (int i = 0; i < pad.length; i++) {
+            if (pad[i][0] == rij && pad[i][1] == kolom) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public boolean voerGeselecteerdeZetUit() {
+        if (!isGeldigeZet()) {
+            return false;
+        }
+
+        if (!geselecteerdePion.isStatus()) {
+            voerActivatieZetUit();
+        } else {
+            voerVerplaatsZetUit();
+        }
+
+        controleerClaimKoning(geselecteerdePion);
+        controleerEnVerwerkWinnaar();
+        verbruikWorp();
+
+        return true;
+    }
+
+    private void voerActivatieZetUit() {
+        int startPositie = getStartPositieVoorGeselecteerdePion();
+
+        if (startPositie == -1) {
+            return;
+        }
+
+        int[][] pad = getPadVoorPion(geselecteerdePion);
+        int doelRij = pad[startPositie][0];
+        int doelKolom = pad[startPositie][1];
+
+        Pion pionOpDoelvak = getPionOpVak(doelRij, doelKolom, geselecteerdePion);
+
+        if (pionOpDoelvak != null && pionOpDoelvak.getEigenaar() != geselecteerdePion.getEigenaar()) {
+            verwijderPionVanBord(pionOpDoelvak);
+            verhoogScoreVoorPion(geselecteerdePion, 20);
+        } else {
+            verhoogScoreVoorPion(geselecteerdePion, 10);
+        }
+
+        geselecteerdePion.activeerPion();
+        geselecteerdePion.setPositie(startPositie);
+        updatePionVakOpBasisVanPositie(geselecteerdePion);
+    }
+
+    private void voerVerplaatsZetUit() {
+        int doelPositie = berekenPositieVanVak(geselecteerdePion, geselecteerdDoelRij, geselecteerdDoelKolom);
+
+        if (doelPositie == -1) {
+            return;
+        }
+
+        Pion pionOpDoelvak = getPionOpVak(geselecteerdDoelRij, geselecteerdDoelKolom, geselecteerdePion);
+
+        if (pionOpDoelvak != null && pionOpDoelvak.getEigenaar() != geselecteerdePion.getEigenaar()) {
+            verwijderPionVanBord(pionOpDoelvak);
+            verhoogScoreVoorPion(geselecteerdePion, 20);
+        } else {
+            verhoogScoreVoorPion(geselecteerdePion, 10);
+        }
+
+        geselecteerdePion.setPositie(doelPositie);
+        updatePionVakOpBasisVanPositie(geselecteerdePion);
+
+        if (geselecteerdePion.getKolom() == 8 && geselecteerdePion.getLooprichting() == 'R') {
+            geselecteerdePion.wijzigRichting();
+        }
+
+        if (geselecteerdePion.getKolom() == 0 && geselecteerdePion.getLooprichting() == 'L') {
+            geselecteerdePion.wijzigRichting();
+        }
+    }
+
+    public void resetSelectieNaZet() {
+        geselecteerdePion = null;
+        resetGeselecteerdDoelvak();
+    }
+
+    private int getStartPositieVoorGeselecteerdePion() {
+        if (geselecteerdePion == null) {
+            return -1;
+        }
+        return 0;
+    }
+
+    private int[][] getPadVoorPion(Pion pion) {
+        if (pion == null) {
+            return soldaatPadSpeler1;
+        }
+
+        if (pion.getEigenaar() == speler2) {
+            return soldaatPadSpeler2;
+        }
+
+        return soldaatPadSpeler1;
+    }
+
+    private boolean isVakBezetDoorAnderePion(int rij, int kolom, Pion huidigePion) {
+        for (Pion pion : speler1.getPionnen()) {
+            if (pion == huidigePion) {
+                continue;
+            }
+
+            if (!pion.isStatus()) {
+                continue;
+            }
+
+            if (pion.getRij() == rij && pion.getKolom() == kolom) {
+                return true;
+            }
+        }
+
+        for (Pion pion : speler2.getPionnen()) {
+            if (pion == huidigePion) {
+                continue;
+            }
+
+            if (!pion.isStatus()) {
+                continue;
+            }
+
+            if (pion.getRij() == rij && pion.getKolom() == kolom) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private Pion getPionOpVak(int rij, int kolom, Pion huidigePion) {
+        for (Pion pion : speler1.getPionnen()) {
+            if (pion == huidigePion) {
+                continue;
+            }
+
+            if (!pion.isStatus()) {
+                continue;
+            }
+
+            if (pion.getRij() == rij && pion.getKolom() == kolom) {
+                return pion;
+            }
+        }
+
+        for (Pion pion : speler2.getPionnen()) {
+            if (pion == huidigePion) {
+                continue;
+            }
+
+            if (!pion.isStatus()) {
+                continue;
+            }
+
+            if (pion.getRij() == rij && pion.getKolom() == kolom) {
+                return pion;
+            }
+        }
+
+        return null;
+    }
+
+    private boolean isVakBezetDoorEigenPion(int rij, int kolom, Pion huidigePion) {
+        Pion pionOpVak = getPionOpVak(rij, kolom, huidigePion);
+
+        if (pionOpVak == null) {
+            return false;
+        }
+
+        return pionOpVak.getEigenaar() == huidigePion.getEigenaar();
+    }
+
+    private void verwijderPionVanBord(Pion pion) {
+        if (pion == null) {
+            return;
+        }
+
+        pion.deactiveerPion();
+        pion.setPositie(-1);
+        pion.setRij(-1);
+        pion.setKolom(-1);
+    }
+
+    public boolean heeftGedobbeldDezeBeurt() {
+        return heeftGedobbeldDezeBeurt;
+    }
+
+    public void verbruikWorp() {
+        worpBeschikbaar = false;
+    }
+
+    public void resetDobbelStatusVoorNieuweBeurt() {
+        heeftGedobbeldDezeBeurt = false;
+        worpBeschikbaar = false;
+    }
+
+    public boolean heeftHuidigeSpelerEenMogelijkeZet() {
+        if (huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
+            return false;
+        }
+
+        if (!worpBeschikbaar) {
+            return false;
+        }
+
+        Speler huidigeSpeler = huidigSpel.getHuidigeSpeler();
+
+        boolean heeftActievePionnen = getAantalActievePionnen(huidigeSpeler) > 0;
+
+        if (heeftActievePionnen) {
+            return true;
+        }
+
+        return getLaatsteWorp() == 1;
+    }
+
+    public int getLaatsteBeurtTijdSpeler1() {
+        return laatsteBeurtTijdSpeler1;
+    }
+
+    public int getLaatsteBeurtTijdSpeler2() {
+        return laatsteBeurtTijdSpeler2;
+    }
+
+    public void startNieuweBeurt() {
+        if (huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
+            return;
+        }
+
+        huidigeBeurt = new Beurt(huidigSpel.getHuidigeSpeler(), huidigSpel);
+        huidigeBeurt.startBeurt();
+    }
+
+    public void stopEnBewaarHuidigeBeurt() {
+        if (huidigeBeurt == null) {
+            return;
+        }
+
+        huidigeBeurt.stopBeurt();
+
+        Speler speler = huidigeBeurt.getHuidigeSpeler();
+        if (speler == speler1) {
+            laatsteBeurtTijdSpeler1 = huidigeBeurt.getDuurInSeconden();
+        } else if (speler == speler2) {
+            laatsteBeurtTijdSpeler2 = huidigeBeurt.getDuurInSeconden();
+        }
+    }
+
+    public int getScoreSpeler1() {
+        return scoreSpeler1;
+    }
+
+    public int getScoreSpeler2() {
+        return scoreSpeler2;
+    }
+
+    private void verhoogScoreVoorPion(Pion pion, int punten) {
+        if (pion == null || pion.getEigenaar() == null) {
+            return;
+        }
+
+        if (pion.getEigenaar() == speler1) {
+            scoreSpeler1 += punten;
+        } else if (pion.getEigenaar() == speler2) {
+            scoreSpeler2 += punten;
+        }
     }
 }

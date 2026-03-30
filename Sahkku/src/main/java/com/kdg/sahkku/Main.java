@@ -29,7 +29,7 @@ public class Main extends Application {
         //model klasse aanmaken
         SahkkuModel model = new SahkkuModel();
         //presenter klasse aanmaken die beide verbindt
-        StartPresenter presenter = new StartPresenter(model, view);
+        new StartPresenter(model, view);
         Scene scene = new Scene(view); // We maken een scene object van de Scene klasse en we geven daarvoor de view mee
         stage.setScene(scene); // We koppelen de scene aan een stage (onze eerste stage)
         stage.setTitle("Sáhkku");

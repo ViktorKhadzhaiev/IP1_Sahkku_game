@@ -64,3 +64,13 @@
     -fx-border-radius: 6px;
     -fx-background-radius: 6px;
 }
+
+.dobbel-buttons {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #cc0010, #9b3c48);
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.dobbel-buttons:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #b31b27, #72141f);
+}
