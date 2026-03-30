@@ -4,16 +4,19 @@ import java.util.Random;
 
 public class Dobbelsteenworp {
     private int dobbelsteenworp;
-    private Random willekeurigGetal;
+    private Random random;
+    private int willekeurigeGetal;
 
     public Dobbelsteenworp(){
-        willekeurigGetal = new Random();
+        this.random = new Random();
+        this.willekeurigeGetal = 0;
     }
-    public int werp(){
-        dobbelsteenworp = willekeurigGetal.nextInt(4);
-        return dobbelsteenworp;
+
+    public void rolDobbelstenen() {
+        this.willekeurigeGetal = random.nextInt(4)+1;
     }
-    public int getWorp(){
-        return dobbelsteenworp;
+
+    public int getWillekeurigeGetal() {
+        return willekeurigeGetal;
     }
 }

@@ -1,130 +1,435 @@
 package com.kdg.sahkku.view.bord;
 
+import com.kdg.sahkku.model.Pion;
+import com.kdg.sahkku.model.PionType;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+
+import java.util.List;
+import java.util.function.Consumer;
 
 public class BordView extends BorderPane {
-    //bovenste balk
+    private Label lblSahkku;
+    private Label lblSpeler1;
+    private Label lblSpeler2;
+    private Label lblTijdSpeler1;
+    private Label lblTijdSpeler2;
+    private Label lblDobbelResultaat;
+    private Label lblWinnaar;
+    private Label lblValidatieTekst;
+    private Label lblScoreSpeler1;
+    private Label lblScoreSpeler2;
     private Button btnSpelregels;
     private Button btnStoppen;
-    private Label lblSahkku;
-    //midden
-    private ImageView imgSpelbord;
-    //speler1
-    private Label lblSpeler1;
-    private ImageView imgKoningP1;
-    private Label lblScoreP1;
-    private Label lblTjdP1;
-    private ImageView imgDobbelsteenP1_1;
-    private ImageView imgDobbelsteenP1_2;
-    private Button btnDobbelP1;
-    //speler2
-    private Label lblSpeler2;
-    private ImageView imgKoningP2;
-    private Label lblScoreP2;
-    private Label lblTjdP2;
-    private ImageView imgDobbelsteenP2_1;
-    private ImageView imgDobbelsteenP2_2;
-    private Button btnDobbelP2;
-    //pionnen
-    private ImageView[][] pionnen;
-    private GridPane gpPionnen;
+    private Button btnDobbelSpeler1;
+    private Button btnDobbelSpeler2;
+    private Image imgSpelBord;
+    private ImageView imgViewSpelBord;
+    private Pane bordPane;
+    private StackPane spelBordContainer;
+    private Consumer<Pion> onPionClicked;
+    private Runnable onVakGekozen;
+    private int geselecteerdVakRij = -1;
+    private int geselecteerdVakKolom = -1;
 
-    public BordView(){
+
+    public BordView() {
         initialiseNodes();
         layoutNodes();
     }
-    private void initialiseNodes(){
+
+    private void initialiseNodes() {
         //boven
         btnSpelregels = new Button("Spelregels");
         lblSahkku = new Label("Sáhkku");
         btnStoppen = new Button("Opslaan en Stoppen");
-        //midden
-        imgSpelbord = new ImageView(getClass().getResource("/Spelbord_GROOT.png").toExternalForm());
         //speler1
         lblSpeler1 = new Label("speler2");
-        lblScoreP1 = new Label("Score: ");
-        imgKoningP1 = new ImageView(getClass().getResource("/koning.png").toExternalForm());
-        lblTjdP1 = new Label("Tijd: ");
-        imgDobbelsteenP1_1 = new ImageView();
-        imgDobbelsteenP1_2 = new ImageView();
-        btnDobbelP1 = new Button("Dobbel");
+        lblScoreSpeler1 = new Label("Score: 0");
+        lblTijdSpeler1 = new Label("Tijd: 0 sec");
+        btnDobbelSpeler1 = new Button("Dobbel");
         //speler2
         lblSpeler2 = new Label("speler1");
-        imgKoningP2 = new ImageView(new Image(getClass().getResource("/koning.png").toExternalForm()));
-        lblScoreP2 = new Label("Score: ");
-        lblTjdP2 = new Label("Tijd: ");
-        imgDobbelsteenP2_1 = new ImageView();
-        imgDobbelsteenP2_2 = new ImageView();
-        btnDobbelP2 = new Button("Dobbel");
-        //pionnen
-        pionnen = new ImageView[15][3];
+        lblScoreSpeler2 = new Label("Score: 0");
+        lblTijdSpeler2 = new Label("Tijd: 0 sec");
+//        imgDobbelsteenP2_1 = new ImageView();
+//        imgDobbelsteenP2_2 = new ImageView();
+        btnDobbelSpeler2 = new Button("Dobbel");
+        imgViewSpelBord = new ImageView(imgSpelBord);
+        lblWinnaar = new Label("Spel bezig");
+        lblValidatieTekst = new Label();
+        spelBordContainer = new StackPane();
+        bordPane = new Pane();
+        lblDobbelResultaat = new Label("Laatste worp: -");
+    }
 
-        for (int i = 0; i < 15; i++) {
-            for(int j=0;j<3;j++){
-                pionnen[i][j] = new ImageView();
+    private void layoutNodes() {
+        StackPane header = new StackPane();
+        header.setPadding(new Insets(10));
+        header.getChildren().addAll(this.lblSahkku, this.btnStoppen, this.btnSpelregels);
+        StackPane.setAlignment(this.lblSahkku, Pos.CENTER);
+        StackPane.setAlignment(this.btnStoppen, Pos.TOP_RIGHT);
+        StackPane.setAlignment(this.btnSpelregels, Pos.TOP_LEFT);
+        this.setTop(header);
+        header.getStyleClass().add("header");
+
+        VBox vboxContainerSpeler1 = new VBox(
+                lblSpeler1,
+                lblScoreSpeler1,
+                lblTijdSpeler1,
+                btnDobbelSpeler1
+        );
+        vboxContainerSpeler1.setPadding(new Insets(30));
+        btnDobbelSpeler1.setPrefWidth(100);
+        btnDobbelSpeler1.getStyleClass().add("dobbel-buttons");
+
+        VBox vboxContainerSpeler2 = new VBox(
+                lblSpeler2,
+                lblScoreSpeler2,
+                lblTijdSpeler2,
+                btnDobbelSpeler2
+        );
+        vboxContainerSpeler2.setPadding(new Insets(30));
+        btnDobbelSpeler2.setPrefWidth(100);
+        btnDobbelSpeler2.getStyleClass().add("dobbel-buttons");
+
+        spelBordContainer.getChildren().addAll(imgViewSpelBord, bordPane);
+        bordPane.setPickOnBounds(false);
+
+        VBox middenInfo = new VBox(lblValidatieTekst, lblDobbelResultaat, spelBordContainer, lblWinnaar);
+        middenInfo.setAlignment(Pos.CENTER);
+        middenInfo.setSpacing(15);
+        middenInfo.setPadding(new Insets(30));
+
+        //in pane
+        this.setTop(header);
+        this.setCenter(middenInfo);
+        this.setLeft(vboxContainerSpeler1);
+        this.setRight(vboxContainerSpeler2);
+    }
+
+    public void setSpelBordAfbeelding(String imagePad) {
+        imgSpelBord = new Image(imagePad);
+        imgViewSpelBord.setImage(imgSpelBord);
+
+        bordPane.setPrefWidth(imgSpelBord.getWidth());
+        bordPane.setPrefHeight(imgSpelBord.getHeight());
+        bordPane.setMinWidth(imgSpelBord.getWidth());
+        bordPane.setMinHeight(imgSpelBord.getHeight());
+        bordPane.setMaxWidth(imgSpelBord.getWidth());
+        bordPane.setMaxHeight(imgSpelBord.getHeight());
+    }
+
+
+
+    public void tekenPionnen(List<Pion> pionnenSpeler1,
+                             List<Pion> pionnenSpeler2,
+                             Pion geselecteerdePion) {
+        bordPane.getChildren().clear();
+
+        tekenKlikbareVakjes();
+
+        if (geselecteerdVakRij >= 0 && geselecteerdVakKolom >= 0) {
+            tekenDoelvakSelectie(geselecteerdVakRij, geselecteerdVakKolom);
+        }
+
+        tekenPionnenVanSpeler(pionnenSpeler1, true, geselecteerdePion);
+        tekenPionnenVanSpeler(pionnenSpeler2, false, geselecteerdePion);
+    }
+
+    private void tekenPionnenVanSpeler(List<Pion> pionnen, boolean isSpeler1, Pion geselecteerdePion) {
+        if (imgViewSpelBord.getImage() == null) {
+            return;
+        }
+
+        double bordBreedte = imgViewSpelBord.getImage().getWidth();
+        double bordHoogte = imgViewSpelBord.getImage().getHeight();
+
+        int kolommen = 9;
+        int rijen = 3;
+
+        double vakBreedte = bordBreedte / kolommen;
+        double vakHoogte = bordHoogte / rijen;
+
+        int reserveIndex = 0;
+
+        for (Pion pion : pionnen) {
+            double centerX;
+            double centerY;
+
+            if (pion.isStatus()) {
+                int rij = pion.getRij();
+                int kolom = pion.getKolom();
+
+                centerX = kolom * vakBreedte + vakBreedte / 2;
+                centerY = rij * vakHoogte + vakHoogte / 2;
+            } else {
+                // reserveplaats voor niet-actieve pionnen
+                if (isSpeler1) {
+                    centerX = -40;
+                    centerY = 40 + reserveIndex * 45;
+                } else {
+                    centerX = bordBreedte + 40;
+                    centerY = 40 + reserveIndex * 45;
+                }
+                reserveIndex++;
+            }
+
+            if (pion == geselecteerdePion) {
+                Rectangle selectieKader = new Rectangle(42, 42);
+                selectieKader.setFill(Color.TRANSPARENT);
+                selectieKader.setStroke(Color.LIMEGREEN);
+                selectieKader.setStrokeWidth(3);
+                selectieKader.setLayoutX(centerX - 21);
+                selectieKader.setLayoutY(centerY - 21);
+
+                bordPane.getChildren().add(selectieKader);
+            }
+
+            String imagePad = bepaalAfbeeldingPad(pion, isSpeler1);
+            Image image = new Image(getClass().getResourceAsStream(imagePad));
+            ImageView imageView = new ImageView(image);
+
+            imageView.setFitWidth(36);
+            imageView.setFitHeight(36);
+            imageView.setLayoutX(centerX - 18);
+            imageView.setLayoutY(centerY - 18);
+
+            imageView.setOnMouseClicked(mouseEvent -> {
+                if (onPionClicked != null) {
+                    onPionClicked.accept(pion);
+                }
+            });
+
+            bordPane.getChildren().add(imageView);
+        }
+    }
+
+    public void tekenKoning(Pion koning, List<Pion> pionnenSpeler1, List<Pion> pionnenSpeler2) {
+        if (koning == null || imgViewSpelBord.getImage() == null) {
+            return;
+        }
+
+        if (staatErPionOpVak(koning.getRij(), koning.getKolom(), pionnenSpeler1, pionnenSpeler2)) {
+            return;
+        }
+
+        double bordBreedte = imgViewSpelBord.getImage().getWidth();
+        double bordHoogte = imgViewSpelBord.getImage().getHeight();
+
+        int kolommen = 9;
+        int rijen = 3;
+
+        double vakBreedte = bordBreedte / kolommen;
+        double vakHoogte = bordHoogte / rijen;
+
+        double centerX = koning.getKolom() * vakBreedte + vakBreedte / 2;
+        double centerY = koning.getRij() * vakHoogte + vakHoogte / 2;
+
+        Image image = new Image(getClass().getResourceAsStream("/pionnen/wit-koning.png"));
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(42);
+        imageView.setFitHeight(42);
+        imageView.setLayoutX(centerX - 21);
+        imageView.setLayoutY(centerY - 21);
+
+        bordPane.getChildren().add(imageView);
+    }
+
+    private String bepaalAfbeeldingPad(Pion pion, boolean isSpeler1) {
+        if (pion.getPionType() == PionType.KONING) {
+            return "/pionnen/wit-koning.png";
+        }
+
+
+        if (isSpeler1) {
+            if (pion.getLooprichting() == 'L') {
+                return "/pionnen/man-links.png";
+            } else {
+                return "/pionnen/man-rechts.png";
+            }
+        }
+
+        if (pion.getLooprichting() == 'L') {
+            return "/pionnen/vrouw-links.png";
+        } else {
+            return "/pionnen/vrouw-rechts.png";
+        }
+    }
+
+    private void tekenKlikbareVakjes() {
+        if (imgViewSpelBord.getImage() == null) {
+            return;
+        }
+
+        double bordBreedte = imgViewSpelBord.getImage().getWidth();
+        double bordHoogte = imgViewSpelBord.getImage().getHeight();
+
+        int kolommen = 9;
+        int rijen = 3;
+
+        double vakBreedte = bordBreedte / kolommen;
+        double vakHoogte = bordHoogte / rijen;
+
+        for (int rij = 0; rij < rijen; rij++) {
+            for (int kolom = 0; kolom < kolommen; kolom++) {
+                Rectangle klikVak = new Rectangle(vakBreedte, vakHoogte);
+                klikVak.setFill(Color.TRANSPARENT);
+                klikVak.setLayoutX(kolom * vakBreedte);
+                klikVak.setLayoutY(rij * vakHoogte);
+
+                final int gekozenRij = rij;
+                final int gekozenKolom = kolom;
+
+                klikVak.setOnMouseClicked(mouseEvent -> {
+                    geselecteerdVakRij = gekozenRij;
+                    geselecteerdVakKolom = gekozenKolom;
+
+                    if (onVakGekozen != null) {
+                        onVakGekozen.run();
+                    }
+                });
+
+                bordPane.getChildren().add(klikVak);
             }
         }
     }
-    private void layoutNodes(){
-        HBox hbBoven = new HBox(btnSpelregels,lblSahkku,btnStoppen);
-        btnStoppen.setAlignment(Pos.CENTER_RIGHT);
-        lblSahkku.setAlignment(Pos.CENTER);
-        HBox hbtitelSpeler1 = new HBox(lblSpeler1,imgKoningP1);
-        imgKoningP1.setFitHeight(30);
-        imgKoningP1.setFitWidth(30);
-        HBox hbtitelSpeler2 = new HBox(lblSpeler2,imgKoningP2);
-        imgKoningP2.setFitHeight(30);
-        imgKoningP2.setFitWidth(30);
-        VBox vbSpeler1 = new VBox(hbtitelSpeler1,lblScoreP1,lblTjdP1,imgDobbelsteenP1_1,imgDobbelsteenP1_2,btnDobbelP1);
-        VBox vbSpeler2 = new VBox(hbtitelSpeler2,lblScoreP2,lblTjdP2,imgDobbelsteenP2_1,imgDobbelsteenP2_2,btnDobbelP2);
-        //dobbelstenen
-        imgDobbelsteenP1_1.setFitWidth(100);
-        imgDobbelsteenP1_1.setFitHeight(30);
-        imgDobbelsteenP1_2.setFitWidth(100);
-        imgDobbelsteenP1_2.setFitHeight(30);
-        imgDobbelsteenP2_1.setFitWidth(100);
-        imgDobbelsteenP2_1.setFitHeight(30);
-        imgDobbelsteenP2_2.setFitWidth(100);
-        imgDobbelsteenP2_2.setFitHeight(30);
-        //pionnen
-        gpPionnen = new GridPane();
-        gpPionnen.setAlignment(Pos.TOP_CENTER);
-        gpPionnen.setMaxHeight(250);
-        gpPionnen.setMaxWidth(500);
-        StackPane spBord = new StackPane(imgSpelbord,gpPionnen);
-        spBord.setAlignment(Pos.TOP_CENTER);
-        //in pane
-        this.setTop(hbBoven);
-        this.setCenter(spBord);
-        this.setLeft(vbSpeler1);
-        this.setRight(vbSpeler2);
+
+    private void tekenDoelvakSelectie(int rij, int kolom) {
+        if (imgViewSpelBord.getImage() == null || rij < 0 || kolom < 0) {
+            return;
+        }
+
+        double bordBreedte = imgViewSpelBord.getImage().getWidth();
+        double bordHoogte = imgViewSpelBord.getImage().getHeight();
+
+        int kolommen = 9;
+        int rijen = 3;
+
+        double vakBreedte = bordBreedte / kolommen;
+        double vakHoogte = bordHoogte / rijen;
+
+        Rectangle doelKader = new Rectangle(vakBreedte, vakHoogte);
+        doelKader.setFill(Color.TRANSPARENT);
+        doelKader.setStroke(Color.DEEPSKYBLUE);
+        doelKader.setStrokeWidth(3);
+        doelKader.setLayoutX(kolom * vakBreedte);
+        doelKader.setLayoutY(rij * vakHoogte);
+
+        bordPane.getChildren().add(doelKader);
     }
+
+    private boolean staatErPionOpVak(int rij, int kolom, List<Pion> pionnenSpeler1, List<Pion> pionnenSpeler2) {
+        for (Pion pion : pionnenSpeler1) {
+            if (pion.isStatus() && pion.getRij() == rij && pion.getKolom() == kolom) {
+                return true;
+            }
+        }
+
+        for (Pion pion : pionnenSpeler2) {
+            if (pion.isStatus() && pion.getRij() == rij && pion.getKolom() == kolom) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+
+    //getters!! => package private
+    //bv:  Button getBtnOk(){return btnOk;}
+
     //bovenkant+midden
-    Button getBtnSpelregels(){ return btnSpelregels;}
-    Button getBtnStoppen(){ return btnStoppen; }
-    ImageView getImgSpelbord(){return imgSpelbord;}
+    Button getBtnSpelregels() {
+        return btnSpelregels;
+    }
+
+    Button getBtnStoppen() {
+        return btnStoppen;
+    }
+
     //speler1
-    Label getLblSpeler1(){return lblSpeler1;}
-    ImageView getImgKoningP1(){return imgKoningP1;}
-    Label getLblScoreP1(){return lblScoreP1;}
-    Label getLblTjdP1(){return lblTjdP1;}
-    ImageView getImgDobbelsteenP1_1(){return imgDobbelsteenP1_1;}
-    ImageView getImgDobbelsteenP1_2(){return imgDobbelsteenP1_2;}
-    Button getBtnDobbelP1(){return btnDobbelP1;}
+    Label getLblSpeler1() {
+        return lblSpeler1;
+    }
+
     //speler2
-    Label getLblSpeler2(){return lblSpeler2;}
-    ImageView getImgKoningP2(){return imgKoningP2;}
-    Label getLblScoreP2(){return lblScoreP2;}
-    Label getLblTjdP2(){return lblTjdP2;}
-    ImageView getImgDobbelsteenP2_1(){return imgDobbelsteenP2_1;}
-    ImageView getImgDobbelsteenP2_2(){return imgDobbelsteenP2_2;}
-    Button getBtnDobbelP2(){return btnDobbelP2;}
-    //pionnen
-    ImageView[][] getPionnen() { return pionnen; }
-    GridPane getGpPionnen(){return this.gpPionnen;}
+    Label getLblSpeler2() {
+        return lblSpeler2;
+    }
+
+    void setTijdSpeler1(String tekst) {
+        lblTijdSpeler1.setText(tekst);
+    }
+
+    void setTijdSpeler2(String tekst) {
+        lblTijdSpeler2.setText(tekst);
+    }
+
+    void setScoreSpeler1(String tekst) {
+        lblScoreSpeler1.setText(tekst);
+    }
+
+    void setScoreSpeler2(String tekst) {
+        lblScoreSpeler2.setText(tekst);
+    }
+
+    void setWinnaarTekst(String tekst) {
+        lblWinnaar.setText(tekst);
+    }
+
+    void setOnPionClicked(Consumer<Pion> onPionClicked) {
+        this.onPionClicked = onPionClicked;
+    }
+
+    void setOnVakGekozen(Runnable onVakGekozen) {
+        this.onVakGekozen = onVakGekozen;
+    }
+
+    void setDobbelResultaatTekst(String tekst) {
+        lblDobbelResultaat.setText(tekst);
+    }
+
+    int getGeselecteerdVakRij() {
+        return geselecteerdVakRij;
+    }
+
+    void setGeselecteerdVakRij(int geselecteerdVakRij) {
+        this.geselecteerdVakRij = geselecteerdVakRij;
+    }
+
+    int getGeselecteerdVakKolom() {
+        return geselecteerdVakKolom;
+    }
+
+    void setGeselecteerdVakKolom(int geselecteerdVakKolom) {
+        this.geselecteerdVakKolom = geselecteerdVakKolom;
+    }
+
+    Button getBtnSpelRegels() {
+        return btnSpelregels;
+    }
+
+    Button getBtnOpslaanEnStop() {
+        return btnStoppen;
+    }
+
+    Button getBtnDobbelSpeler1() {
+        return btnDobbelSpeler1;
+    }
+
+    Button getBtnDobbelSpeler2() {
+        return btnDobbelSpeler2;
+    }
+
+    Label getLblValidatieTekst() {
+        return lblValidatieTekst;
+    }
 }

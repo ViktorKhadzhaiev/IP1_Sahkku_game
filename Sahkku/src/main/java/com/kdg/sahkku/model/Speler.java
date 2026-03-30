@@ -49,16 +49,16 @@ public class Speler {
 
     public void setSpelerGender(Gender spelerGender) {this.spelerGender = spelerGender;}
 
-    public Moeilijkheidsgraad getMoeillikheidsgraad() {
-        return moeillikheidsgraad;
-    }
-
     public void setSpelerType(SpelerType spelerType) {
         this.spelerType = spelerType;
     }
 
     public void setMoeillikheidsgraad(Moeilijkheidsgraad moeillikheidsgraad) {
         this.moeillikheidsgraad = moeillikheidsgraad;
+    }
+
+    public List<Pion> getPionnen() {
+        return pionnen;
     }
 
     //public Beurt doeBeurt(){}

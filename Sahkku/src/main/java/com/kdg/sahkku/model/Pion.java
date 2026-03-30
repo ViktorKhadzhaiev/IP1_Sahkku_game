@@ -6,27 +6,12 @@ public class Pion {
     private PionType pionType;
     private char looprichting; // l=links r=rechts d=onder u=boven
     private Gender gender;
-    private boolean isActief;
+    private boolean status;
+    private int positie;
+    private int rij;
+    private int kolom;
     private Vak vak;
     private boolean bestuurtKoning;
-
-    public Pion(int pionId, Speler eigenaar, PionType pionType, char looprichting, Gender gender, int rij, int kolom, boolean isActief) {
-        this.pionId = pionId;
-        this.eigenaar = eigenaar;
-        this.pionType = pionType;
-        this.looprichting = looprichting;
-        this.gender = gender;
-        this.vak = new Vak(rij, kolom);
-        this.isActief = isActief;
-    }
-
-    public Pion(int pionId, Speler eigenaar, PionType pionType, int rij, int kolom, boolean isActief) {
-        this.pionId = pionId;
-        this.eigenaar = eigenaar;
-        this.pionType = pionType;
-        this.vak = new Vak(rij, kolom);
-        this.isActief = isActief;
-    }
 
     public Pion() {
     }
@@ -55,13 +40,10 @@ public class Pion {
         return gender;
     }
 
-    public boolean isActief() {
-        return isActief;
+    public boolean status() {
+        return status;
     }
 
-    public void setActief(boolean actief) {
-        this.isActief = actief;
-    }
 
     public Vak getVak() {
         return vak;
@@ -71,79 +53,106 @@ public class Pion {
         this.gender = gender;
     }
 
-    public void wisselLooprichting() throws SahkkuExeption {
-        if (vak.getKolom() == 0) {
-            if (looprichting == 'u') {
-                looprichting = 'r';
-            } else if (looprichting == 'l') {
-                looprichting = 'd';
-            } else {
-                throw new SahkkuExeption("Er ging iets mis met verplaatsing in wissellooprichting");
-            }
-        } else if (vak.getKolom() == 1) {
-            if (looprichting == 'u') {
-                looprichting = 'l';
-            } else if (looprichting == 'l') {
-                looprichting = 'u';
-            } else if (looprichting == 'r') {
-                looprichting = 'd';
-            } else if (looprichting == 'd') {
-                looprichting = 'r';
-            } else {
-                throw new SahkkuExeption("Er ging iets mis met verplaatsing in wissellooprichting");
-            }
-        } else if (vak.getKolom() == 2) {
-            if (looprichting == 'd') {
-                looprichting = 'l';
-            } else if (looprichting == 'r') {
-                looprichting = 'u';
-            } else {
-                throw new SahkkuExeption("Er ging iets mis met verplaatsing in wissellooprichting");
-            }
-        }
-
+    public void setPionId(int pionId) {
+        this.pionId = pionId;
     }
 
-    public String verplaats(int worp1, int worp2, int doelRij, int doelKolom, int bordBreedte) {
-        int[] mogelijkeZetten = {worp1, worp2, worp1 + worp2};
-        for (int zetten : mogelijkeZetten) {
-            int origineleRij = vak.getRij();
-            int origineleKolom = vak.getKolom();
-            char origineleRichting = looprichting;
-
-            for (int i = 0; i < zetten; i++) {
-                switch (looprichting) {
-                    case 'l' -> vak.setRij(vak.getRij() - 1);
-                    case 'r' -> vak.setRij(vak.getRij() + 1);
-                    case 'u' -> vak.setKolom(vak.getKolom() - 1);
-                    case 'd' -> vak.setKolom(vak.getKolom() + 1);
-                }
-                if (vak.getRij() == 0 || vak.getRij() == bordBreedte - 1) {
-                    wisselLooprichting();
-                }
-            }
-            if (vak.getRij() == doelRij && vak.getKolom() == doelKolom) {
-                if (zetten == worp1 + worp2) {
-                    return "beideDobbelstenen";
-                }
-                return "";
-            }
-            vak.setRij(origineleRij);
-            vak.setKolom(origineleKolom);
-            looprichting = origineleRichting;
-        }
-        return "ongeldige zet";
+    public void setEigenaar(Speler eigenaar) {
+        this.eigenaar = eigenaar;
     }
+
+    public PionType getPionType() {
+        return pionType;
+    }
+
+    public void setPionType(PionType pionType) {
+        this.pionType = pionType;
+    }
+
+    public void setLooprichting(char looprichting) {
+        this.looprichting = looprichting;
+    }
+
+    public boolean isStatus() {
+        return status;
+    }
+
+    public void setStatus(boolean status) {
+        this.status = status;
+    }
+
+    public int getPositie() {
+        return positie;
+    }
+
+    public void setPositie(int positie) {
+        this.positie = positie;
+    }
+
+    public int getRij() {
+        return rij;
+    }
+
+    public void setRij(int rij) {
+        this.rij = rij;
+    }
+
+    public int getKolom() {
+        return kolom;
+    }
+
+    public void setKolom(int kolom) {
+        this.kolom = kolom;
+    }
+
+    public boolean isBestuurtKoning() {
+        return bestuurtKoning;
+    }
+
+    public void setBestuurtKoning(boolean bestuurtKoning) {
+        this.bestuurtKoning = bestuurtKoning;
+    }
+
+    public void verplaats(int aantalVakjes) {
+        if (!status) {
+            return;
+        }
+
+        if (looprichting == 'R') {
+            positie += aantalVakjes;
+        } else {
+            positie -= aantalVakjes;
+        }
+
+        if (positie < 0) {
+            positie = 0;
+        }
+    }
+
+    public void wijzigRichting() {
+        if (looprichting == 'L') {
+            looprichting = 'R';
+        } else {
+            looprichting = 'L';
+        }
+    }
+
 
     public void activeerPion() {
-        this.isActief = true;
+        this.status = true;
     }
 
     public void deactiveerPion() {
-        this.isActief = false;
+        this.status = false;
+        this.positie = -1;
     }
 
     public void claimKoning() {
         this.bestuurtKoning = true;
     }
+
+    public void verliesKoning() {
+        this.bestuurtKoning = false;
+    }
+
 }

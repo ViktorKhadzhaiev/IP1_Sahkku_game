@@ -1,9 +1,7 @@
 package com.kdg.sahkku.model;
 
-import java.sql.Date;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
 
 public class Spel {
@@ -11,7 +9,7 @@ public class Spel {
     private Speler gewonnenSpeler;
     private Speler startSpeler;
     private Speler huidigeSpeler;
-    private LocalTime speelTijd;
+    private LocalTime spelTijd;
     private LocalDate datum;
     private Modus modus;
     private Grootte bordGrootte;
@@ -22,6 +20,13 @@ public class Spel {
     private Speler speler1;
     private Speler speler2;
 
+
+    public Spel() {
+        this.datum = LocalDate.now();
+        this.spelTijd = LocalTime.now();
+        this.gestart = false;
+    }
+
     public Spel(Speler startSpeler, LocalDate datum, Modus modus, Grootte bordGrootte, Moeilijkheidsgraad moeilijkheidsgraad){
         this.startSpeler = startSpeler;
         this.datum = datum;
@@ -30,15 +35,7 @@ public class Spel {
         this.moeilijkheid = moeilijkheidsgraad;
     }
 
-//    public Spel() {
-//        this.datum = LocalDate.now();
-//        this.speelTijd = LocalTime.now();
-//        this.gestart = false;
-//    }
 
-    public Spel() {
-        beurten = new ArrayList<>();
-    }
 
     public int getSpelId(){
         return spelId;
@@ -46,15 +43,6 @@ public class Spel {
 
     public void setSpelId(int spelId){
         this.spelId = spelId;
-    }
-
-    public LocalTime getSpeelTijd(){
-        return speelTijd;
-    }
-
-    public void setSpeelTijd(LocalTime speelTijd)
-    {
-        this.speelTijd = speelTijd;
     }
 
     public LocalDate getDatum(){
@@ -117,62 +105,84 @@ public class Spel {
         this.moeilijkheid = moeilijkheid;
     }
 
-    public Speler getHuildigeSpeler(){
-        Speler b = beurten.getLast().getHuidigeSpeler();
-        return b;
+    public Speler getHuidigeSpeler() {
+        return huidigeSpeler;
     }
-    public String getHuildigeSpelerNaam(){
-        Speler b = beurten.getLast().getHuidigeSpeler();
-        return b.getSpelerNaam();
+
+    public void setHuidigeSpeler(Speler huidigeSpeler) {
+        this.huidigeSpeler = huidigeSpeler;
     }
+
+    public LocalTime getSpelTijd() {
+        return spelTijd;
+    }
+
+    public void setSpelTijd(LocalTime spelTijd) {
+        this.spelTijd = spelTijd;
+    }
+
+    public boolean isGestart() {
+        return gestart;
+    }
+
+//    public int[] voegBeurtToe(){
+//        int grootte = switch (bordGrootte){
+//            case GROOT -> 18;
+//            case NORMAAL -> 9;
+//            case KLEIN -> 5;
+//            default -> 9;
+//        };
+//
+//        if(!beurten.isEmpty()){
+//            int beurtId = beurten.indexOf(beurten.getLast());
+//            this.beurten.add(new Beurt(beurten.size()+1,beurten.getLast().getHuidigeSpeler(),grootte));
+//        }
+//        else {
+//            this.beurten.add(new Beurt(0,startSpeler,grootte));
+//        }
+//        beurten.getLast().startBeurt();
+//        return beurten.getLast().dobbel();
+//    }
+//    public int[] getWorpenHuildigeBeurt(){
+//        return beurten.getLast().getWorp();
+//    }
+//    public void maakZet(Speler speler1,Speler speler2,int rij,int kolom)throws SahkkuExeption, NullPointerException{
+//        int bordBreedte = switch (bordGrootte){
+//            case GROOT -> 15;
+//            case NORMAAL -> 9;
+//            case KLEIN -> 5;
+//            default -> 5;
+//        };
+//        beurten.getLast().maakZet(speler1,speler2,rij,kolom,bordBreedte);
+//    }
+//    public String getFotoPion(int rij, int kolom){
+//        return beurten.getLast().getFotoPion(rij,kolom);
+//    }
+
     public void startSpel() {
         this.gestart = true;
-        this.speelTijd = LocalTime.now();
+        this.spelTijd = LocalTime.now();
         this.datum = LocalDate.now();
         this.huidigeSpeler = this.startSpeler;
     }
 
     public void beeindigSpel(){
-        this.gestart = true;
+        this.gestart = false;
     }
 
     public Speler bepaalWinnaar(){
         return gewonnenSpeler;
     }
 
-    public void wisselVanSpeler(){}
-
-    public int[] voegBeurtToe(){
-        int grootte = switch (bordGrootte){
-            case GROOT -> 18;
-            case NORMAAL -> 9;
-            case KLEIN -> 5;
-            default -> 9;
-        };
-
-        if(!beurten.isEmpty()){
-            int beurtId = beurten.indexOf(beurten.getLast());
-            this.beurten.add(new Beurt(beurten.size()+1,beurten.getLast().getHuidigeSpeler(),grootte));
+    public void wisselVanSpeler() {
+        if (speler1 == null || speler2 == null || huidigeSpeler == null) {
+            return;
         }
-        else {
-            this.beurten.add(new Beurt(0,startSpeler,grootte));
+
+        if (huidigeSpeler == speler1) {
+            huidigeSpeler = speler2;
+        } else {
+            huidigeSpeler = speler1;
         }
-        beurten.getLast().startBeurt();
-        return beurten.getLast().dobbel();
-    }
-    public int[] getWorpenHuildigeBeurt(){
-        return beurten.getLast().getWorp();
-    }
-    public void maakZet(Speler speler1,Speler speler2,int rij,int kolom)throws SahkkuExeption, NullPointerException{
-        int bordBreedte = switch (bordGrootte){
-            case GROOT -> 15;
-            case NORMAAL -> 9;
-            case KLEIN -> 5;
-            default -> 5;
-        };
-        beurten.getLast().maakZet(speler1,speler2,rij,kolom,bordBreedte);
-    }
-    public String getFotoPion(int rij, int kolom){
-        return beurten.getLast().getFotoPion(rij,kolom);
     }
 }
