@@ -173,10 +173,10 @@ public class BordView extends BorderPane {
             } else {
                 // reserveplaats voor niet-actieve pionnen
                 if (isSpeler1) {
-                    centerX = -40;
+                    centerX = -25;
                     centerY = 40 + reserveIndex * 45;
                 } else {
-                    centerX = bordBreedte + 40;
+                    centerX = bordBreedte + 25;
                     centerY = 40 + reserveIndex * 45;
                 }
                 reserveIndex++;
