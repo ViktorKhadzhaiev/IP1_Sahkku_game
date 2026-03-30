@@ -31,6 +31,10 @@ public class SpelerDAO {
 
                 statement.executeUpdate();
 
+                ResultSet resultSet = statement.getGeneratedKeys();
+                if (resultSet.next()){
+                    speler.setSpelerId(resultSet.getInt(1));
+                }
                 System.out.println("Speler opgeslagen: " + speler.getSpelerNaam());
             }
 

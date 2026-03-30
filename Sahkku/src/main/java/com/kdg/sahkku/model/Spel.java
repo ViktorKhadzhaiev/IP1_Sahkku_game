@@ -1,5 +1,6 @@
 package com.kdg.sahkku.model;
 
+import java.sql.Date;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -21,13 +22,12 @@ public class Spel {
     private Speler speler1;
     private Speler speler2;
 
-    public Spel(int spelId, Speler gewonnenSpeler, Speler startSpeler, LocalDate datum, Modus modus, Grootte bordGrootte){
-        this.spelId = spelId;
-        this.gewonnenSpeler = gewonnenSpeler;
+    public Spel(Speler startSpeler, LocalDate datum, Modus modus, Grootte bordGrootte, Moeilijkheidsgraad moeilijkheidsgraad){
         this.startSpeler = startSpeler;
         this.datum = datum;
         this.modus = modus;
         this.bordGrootte = bordGrootte;
+        this.moeilijkheid = moeilijkheidsgraad;
     }
 
 //    public Spel() {
@@ -46,6 +46,15 @@ public class Spel {
 
     public void setSpelId(int spelId){
         this.spelId = spelId;
+    }
+
+    public LocalTime getSpeelTijd(){
+        return speelTijd;
+    }
+
+    public void setSpeelTijd(LocalTime speelTijd)
+    {
+        this.speelTijd = speelTijd;
     }
 
     public LocalDate getDatum(){
