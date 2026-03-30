@@ -14,13 +14,18 @@ public class InitDatabaseDAO {
         this.databaseConnection = new DatabaseConnection();
     }
 
-    public void initializeDatabase(Connection connection) {
+    public void initializeDatabase() {
         try {
             if (databaseIsEmpty()) {
-                insertSpelerData(connection);
-                insertSpellen(connection);
+                System.out.println("Insert Spelers");
+                insertSpelerData();
+                System.out.println("Insert Spellen");
+                insertSpellen();
+                System.out.println("Insert Pionnen");
                 insertPionnen();
+                System.out.println("Insert SpelerInfo");
                 insertSpelerInfo();
+                System.out.println("Insert Beurten");
                 insertBeurten();
             }
         } catch (SQLException e) {
@@ -28,7 +33,7 @@ public class InitDatabaseDAO {
         }
     }
 
-    private void insertSpelerData(Connection connection) throws SQLException {
+    private void insertSpelerData() throws SQLException {
         SpelerDAO spelerDAO = new SpelerDAO();
         Speler speler = new Speler("Viktor");
         speler.setSpelerType(SpelerType.MENS);
@@ -57,7 +62,7 @@ public class InitDatabaseDAO {
     }
 
 
-    private void insertSpellen(Connection connection) throws SQLException {
+    private void insertSpellen() throws SQLException {
         SpelDAO spelDAO = new SpelDAO();
         Spel spel = new Spel(spelers.get(0), new Date(2026,03,30).toLocalDate(),Modus.VEROVERING,Grootte.NORMAAL, Moeilijkheidsgraad.SPELER);
         spel.setSpelTijd(new Time(0,30,11).toLocalTime());
@@ -139,11 +144,11 @@ public class InitDatabaseDAO {
     }
 
     private void insertPionnen() throws SQLException {
-        insertPionData(0,PionType.SOLDAAT, 'W', Gender.MANNEN, 1, 1, true);
-        insertPionData(2,PionType.SOLDAAT, 'O', Gender.VROUWEN, 3, 9, true);
-        insertPionData(1,PionType.SOLDAAT, 'O', Gender.VROUWEN, 3, 9, true);
-        insertPionData(3,PionType.SOLDAAT, 'W', Gender.MANNEN, 1, 1, true);
-        insertPionData(4,PionType.SOLDAAT, 'O', Gender.VROUWEN, 3, 9, false);
+        insertPionData(spelers.get(0).getSpelerId(),PionType.SOLDAAT, 'W', Gender.MANNEN, 1, 1, true);
+        insertPionData(spelers.get(2).getSpelerId(),PionType.SOLDAAT, 'O', Gender.VROUWEN, 3, 9, true);
+        insertPionData(spelers.get(1).getSpelerId(),PionType.SOLDAAT, 'O', Gender.VROUWEN, 3, 9, true);
+        insertPionData(spelers.get(3).getSpelerId(),PionType.SOLDAAT, 'W', Gender.MANNEN, 1, 1, true);
+        insertPionData(spelers.get(4).getSpelerId(),PionType.SOLDAAT, 'O', Gender.VROUWEN, 3, 9, false);
     }
 
     private void insertPionData(Integer spelerId, PionType pionType, Character looprichting, Gender gender, Integer bordRij, Integer bordKolom, Boolean isactief) throws SQLException {
@@ -228,18 +233,18 @@ public class InitDatabaseDAO {
     private boolean databaseIsEmpty() throws SQLException {
         String sql = "SELECT COUNT(speler_id) FROM SPELER";
         Connection connection = null;
-        Statement statement = null;
+        PreparedStatement statement = null;
         try {
             connection = databaseConnection.getConnection();
             statement = connection.prepareStatement(sql);
-            ResultSet resultSet = statement.getResultSet();
-            return resultSet.getInt(1) == 0;
-        } catch (SQLException e) {
 
+            ResultSet resultSet = statement.executeQuery();
+            resultSet.next();
+            Integer count =  resultSet.getInt(1);
+            System.out.println("Aantal rijen gevonden in Speler: " + count);
+            return count == 0;
         } finally {
             statement.close();
-            connection.close();
         }
-        return true;
     }
 }

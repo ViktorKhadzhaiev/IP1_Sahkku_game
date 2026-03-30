@@ -1,5 +1,7 @@
 package com.kdg.sahkku;
 
+import com.kdg.sahkku.dao.DatabaseConnection;
+import com.kdg.sahkku.dao.InitDatabaseDAO;
 import com.kdg.sahkku.model.SahkkuModel;
 import com.kdg.sahkku.view.startScherm.StartPresenter;
 import com.kdg.sahkku.view.startScherm.StartView;
@@ -15,6 +17,13 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage stage) {
+        try{
+            InitDatabaseDAO initDatabaseDAO = new InitDatabaseDAO();
+            initDatabaseDAO.initializeDatabase();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());;
+        }
+
         //view klasse aanmaken
         StartView view = new StartView();
         //model klasse aanmaken
