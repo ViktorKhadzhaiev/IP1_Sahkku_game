@@ -1,0 +1,39 @@
+package com.kdg.sahkku.model;
+
+import java.time.LocalTime;
+
+public class Leaderbord {
+    private String speler;
+    private Integer spellenGespeeld;
+    private Integer totaalScore;
+    private Integer gewonnen;
+    private LocalTime totaalGespeeld;
+    private LocalTime gemTijdZet;
+    private double gemZetten;
+
+    public Leaderbord(String speler, Integer spellenGespeeld, Integer totaalScore, Integer gewonnen, LocalTime totaalGespeeld, double gemZetten, LocalTime gemTijdZet) {
+        this.speler = speler;
+        this.spellenGespeeld = spellenGespeeld;
+        this.totaalScore = totaalScore;
+        this.gewonnen = gewonnen;
+        this.totaalGespeeld = totaalGespeeld;
+        this.gemZetten = gemZetten;
+        this.gemTijdZet = gemTijdZet;
+    }
+
+    public String getSpeler() { return speler; }
+    public Integer getSpellenGespeeld() { return spellenGespeeld; }
+    public Integer getTotaalScore() { return totaalScore; }
+    public Integer getGewonnen() { return gewonnen; }
+    public LocalTime getTotaalGespeeld() { return totaalGespeeld; }
+    public double getWinPercentage() { return (double) gewonnen / spellenGespeeld * 100;}
+    public double getgemZetten() { return gemZetten; }
+    public LocalTime getGemTijdZet() { return gemTijdZet; }
+    public Integer getVerloren() { return spellenGespeeld - gewonnen; }
+
+    public String toString() {
+        return String.format("%-35s %-20d %-3d %-3d %-5.0f %-8s %-2s %-8s %5d",
+                getSpeler(), getSpellenGespeeld(), getGewonnen(), getVerloren(), getWinPercentage(), getTotaalGespeeld(),
+                getgemZetten(), getGemTijdZet(), getTotaalScore());
+    }
+}
