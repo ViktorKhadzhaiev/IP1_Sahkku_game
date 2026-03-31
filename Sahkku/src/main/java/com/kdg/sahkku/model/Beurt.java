@@ -9,11 +9,6 @@ public class Beurt {
     private int beurtScore;
     private Speler huidigeSpeler;
     private ZetKeuze zetKeuze;
-    private LocalTime beurtTijd;
-    private Dobbelsteenworp werpSteen1;
-    private Dobbelsteenworp werpSteen2;
-    private List<Pion> pionnen;
-    private Pion geselecteerdePion;
     private LocalTime startTijd;
     private LocalTime eindTijd;
     private Spel spel;
