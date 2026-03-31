@@ -292,21 +292,27 @@ public class BordPresenter {
         view.setScoreSpeler2("Score: " + model.getScoreSpeler2());
 
         String imagePad;
+        int aantalKolommen;
 
         switch (model.getBordGrootte()) {
             case KLEIN:
                 imagePad = "/SpelBord_KLEIN.png";
+                aantalKolommen = 5;
                 break;
             case NORMAAL:
                 imagePad = "/SpelBord_NORMAAL.png";
+                aantalKolommen = 9;
                 break;
             case GROOT:
                 imagePad = "/SpelBord_GROOT.png";
+                aantalKolommen = 15;
                 break;
             default:
                 imagePad = "/SpelBord_KLEIN.png";
+                aantalKolommen = 5;
         }
 
+        view.setBordRaster(aantalKolommen, 3);
         view.setSpelBordAfbeelding(imagePad);
 
 
