@@ -160,6 +160,9 @@ public class BordView extends BorderPane {
         int reserveIndex = 0;
 
         for (Pion pion : pionnen) {
+            if (pion.isUitSpel()) {
+                continue;
+            }
             double centerX;
             double centerY;
 

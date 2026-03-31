@@ -102,6 +102,7 @@ public class SahkkuModel {
             pion.setPionType(PionType.SOLDAAT);
             pion.deactiveerPion();
             pion.setPositie(-1);
+            pion.setUitSpel(false);
 
             if (speler == speler2) {
                 pion.setLooprichting('L');
@@ -223,6 +224,10 @@ public class SahkkuModel {
 
     public boolean selecteerPionVanHuidigeSpeler(Pion pion) {
         if (pion == null || huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
+            return false;
+        }
+
+        if (pion.isUitSpel()) {
             return false;
         }
 
@@ -665,6 +670,7 @@ public class SahkkuModel {
         pion.setPositie(-1);
         pion.setRij(-1);
         pion.setKolom(-1);
+        pion.setUitSpel(true);
     }
 
     public boolean heeftGedobbeldDezeBeurt() {
@@ -815,5 +821,19 @@ public class SahkkuModel {
         }
 
         return pad;
+    }
+
+    private boolean heeftSpelerNogSoldaten(Speler speler) {
+        if (speler == null) {
+            return false;
+        }
+
+        for (Pion pion : speler.getPionnen()) {
+            if (pion.getPionType() == PionType.SOLDAAT && !pion.isUitSpel()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

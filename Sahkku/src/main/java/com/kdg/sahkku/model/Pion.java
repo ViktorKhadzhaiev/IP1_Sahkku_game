@@ -7,11 +7,12 @@ public class Pion {
     private char looprichting; // l=links r=rechts d=onder u=boven
     private Gender gender;
     private boolean status;
+    private boolean uitSpel;
+    private boolean bestuurtKoning;
     private int positie;
     private int rij;
     private int kolom;
     private Vak vak;
-    private boolean bestuurtKoning;
 
     public Pion() {
     }
@@ -111,6 +112,14 @@ public class Pion {
 
     public void setBestuurtKoning(boolean bestuurtKoning) {
         this.bestuurtKoning = bestuurtKoning;
+    }
+
+    public boolean isUitSpel() {
+        return uitSpel;
+    }
+
+    public void setUitSpel(boolean uitSpel) {
+        this.uitSpel = uitSpel;
     }
 
     public void verplaats(int aantalVakjes) {
