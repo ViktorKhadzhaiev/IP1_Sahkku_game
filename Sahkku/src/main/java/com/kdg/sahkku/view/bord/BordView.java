@@ -38,6 +38,8 @@ public class BordView extends BorderPane {
     private Runnable onVakGekozen;
     private int geselecteerdVakRij = -1;
     private int geselecteerdVakKolom = -1;
+    private int aantalKolommen = 9;
+    private int aantalRijen = 3;
 
 
     public BordView() {
@@ -152,11 +154,8 @@ public class BordView extends BorderPane {
         double bordBreedte = imgViewSpelBord.getImage().getWidth();
         double bordHoogte = imgViewSpelBord.getImage().getHeight();
 
-        int kolommen = 9;
-        int rijen = 3;
-
-        double vakBreedte = bordBreedte / kolommen;
-        double vakHoogte = bordHoogte / rijen;
+        double vakBreedte = bordBreedte / aantalKolommen;
+        double vakHoogte = bordHoogte / aantalRijen;
 
         int reserveIndex = 0;
 
@@ -224,11 +223,8 @@ public class BordView extends BorderPane {
         double bordBreedte = imgViewSpelBord.getImage().getWidth();
         double bordHoogte = imgViewSpelBord.getImage().getHeight();
 
-        int kolommen = 9;
-        int rijen = 3;
-
-        double vakBreedte = bordBreedte / kolommen;
-        double vakHoogte = bordHoogte / rijen;
+        double vakBreedte = bordBreedte / aantalKolommen;
+        double vakHoogte = bordHoogte / aantalRijen;
 
         double centerX = koning.getKolom() * vakBreedte + vakBreedte / 2;
         double centerY = koning.getRij() * vakHoogte + vakHoogte / 2;
@@ -272,14 +268,11 @@ public class BordView extends BorderPane {
         double bordBreedte = imgViewSpelBord.getImage().getWidth();
         double bordHoogte = imgViewSpelBord.getImage().getHeight();
 
-        int kolommen = 9;
-        int rijen = 3;
+        double vakBreedte = bordBreedte / aantalKolommen;
+        double vakHoogte = bordHoogte / aantalRijen;
 
-        double vakBreedte = bordBreedte / kolommen;
-        double vakHoogte = bordHoogte / rijen;
-
-        for (int rij = 0; rij < rijen; rij++) {
-            for (int kolom = 0; kolom < kolommen; kolom++) {
+        for (int rij = 0; rij < aantalRijen; rij++) {
+            for (int kolom = 0; kolom < aantalKolommen; kolom++) {
                 Rectangle klikVak = new Rectangle(vakBreedte, vakHoogte);
                 klikVak.setFill(Color.TRANSPARENT);
                 klikVak.setLayoutX(kolom * vakBreedte);
@@ -310,11 +303,8 @@ public class BordView extends BorderPane {
         double bordBreedte = imgViewSpelBord.getImage().getWidth();
         double bordHoogte = imgViewSpelBord.getImage().getHeight();
 
-        int kolommen = 9;
-        int rijen = 3;
-
-        double vakBreedte = bordBreedte / kolommen;
-        double vakHoogte = bordHoogte / rijen;
+        double vakBreedte = bordBreedte / aantalKolommen;
+        double vakHoogte = bordHoogte / aantalRijen;
 
         Rectangle doelKader = new Rectangle(vakBreedte, vakHoogte);
         doelKader.setFill(Color.TRANSPARENT);
@@ -411,6 +401,11 @@ public class BordView extends BorderPane {
 
     void setGeselecteerdVakKolom(int geselecteerdVakKolom) {
         this.geselecteerdVakKolom = geselecteerdVakKolom;
+    }
+
+    void setBordRaster(int aantalKolommen, int aantalRijen) {
+        this.aantalKolommen = aantalKolommen;
+        this.aantalRijen = aantalRijen;
     }
 
     Button getBtnSpelRegels() {

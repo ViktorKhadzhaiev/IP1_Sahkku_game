@@ -23,18 +23,6 @@ public class SahkkuModel {
     private int scoreSpeler1;
     private int scoreSpeler2;
 
-    private final int[][] soldaatPadSpeler1 = {
-            {0, 0}, {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}, {0, 7}, {0, 8},
-            {1, 8}, {1, 7}, {1, 6}, {1, 5}, {1, 4}, {1, 3}, {1, 2}, {1, 1}, {1, 0},
-            {2, 0}, {2, 1}, {2, 2}, {2, 3}, {2, 4}, {2, 5}, {2, 6}, {2, 7}, {2, 8}
-    };
-
-    private final int[][] soldaatPadSpeler2 = {
-            {2, 0}, {2, 1}, {2, 2}, {2, 3}, {2, 4}, {2, 5}, {2, 6}, {2, 7}, {2, 8},
-            {1, 8}, {1, 7}, {1, 6}, {1, 5}, {1, 4}, {1, 3}, {1, 2}, {1, 1}, {1, 0},
-            {0, 0}, {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}, {0, 7}, {0, 8}
-    };
-
     public SahkkuModel() {
         this.dobbelsteenworp = new Dobbelsteenworp();
 
@@ -301,7 +289,7 @@ public class SahkkuModel {
         koning.setPositie(-1);
 
         koning.setRij(1);
-        koning.setKolom(4);
+        koning.setKolom(getAantalKolommen() / 2);
     }
 
     public void controleerClaimKoning(Pion pion) {
@@ -584,14 +572,14 @@ public class SahkkuModel {
 
     private int[][] getPadVoorPion(Pion pion) {
         if (pion == null) {
-            return soldaatPadSpeler1;
+            return maakPadVoorSpeler1();
         }
 
         if (pion.getEigenaar() == speler2) {
-            return soldaatPadSpeler2;
+            return maakPadVoorSpeler2();
         }
 
-        return soldaatPadSpeler1;
+        return maakPadVoorSpeler1();
     }
 
     private boolean isVakBezetDoorAnderePion(int rij, int kolom, Pion huidigePion) {
@@ -762,5 +750,70 @@ public class SahkkuModel {
         } else if (pion.getEigenaar() == speler2) {
             scoreSpeler2 += punten;
         }
+    }
+
+    private int getAantalKolommen() {
+        switch (bordGrootte) {
+            case KLEIN:
+                return 5;
+            case NORMAAL:
+                return 9;
+            case GROOT:
+                return 15;
+            default:
+                return 9;
+        }
+    }
+
+    private int[][] maakPadVoorSpeler1() {
+        int kolommen = getAantalKolommen();
+        int[][] pad = new int[kolommen * 3][2];
+        int index = 0;
+
+        for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad[index][0] = 0;
+            pad[index][1] = kolom;
+            index++;
+        }
+
+        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
+            pad[index][0] = 1;
+            pad[index][1] = kolom;
+            index++;
+        }
+
+        for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad[index][0] = 2;
+            pad[index][1] = kolom;
+            index++;
+        }
+
+        return pad;
+    }
+
+    private int[][] maakPadVoorSpeler2() {
+        int kolommen = getAantalKolommen();
+        int[][] pad = new int[kolommen * 3][2];
+        int index = 0;
+
+        for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad[index][0] = 2;
+            pad[index][1] = kolom;
+            index++;
+        }
+
+        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
+            pad[index][0] = 1;
+            pad[index][1] = kolom;
+            index++;
+        }
+
+        for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad[index][0] = 0;
+            pad[index][1] = kolom;
+            index++;
+        }
+
+        return pad;
     }
 }
