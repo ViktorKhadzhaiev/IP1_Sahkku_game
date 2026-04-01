@@ -1,6 +1,5 @@
 package com.kdg.sahkku.dao;
 
-import com.kdg.sahkku.model.Grootte;
 import com.kdg.sahkku.model.Spel;
 
 import java.sql.*;

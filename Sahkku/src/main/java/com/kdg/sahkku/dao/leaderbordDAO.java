@@ -14,12 +14,12 @@ public class leaderbordDAO {
     public ResultSet getLeaderbordData() {
         String sql = "SELECT\n" +
                 "     speler.speler_naam AS Naam,\n" +
-                "    (SELECT COUNT(DISTINCT(beurt.spel_id)) FROM beurt WHERE speler_id = speler.speler_id) AS GamesPlayed,\n" +
-                "    (SELECT SUM(speler_spel_info.totale_score) FROM speler_spel_info where speler_id = speler.speler_id) AS TotalScore,\n" +
-                "    (SELECT COUNT(spel.gewonnen_speler_id) FROM spel WHERE gewonnen_speler_id = speler.speler_id) AS GamesWon,\n" +
-                "    (SELECT SUM(spel.speel_tijd) FROM spel INNER JOIN beurt ON spel.spel_id = beurt.spel_id AND beurt.speler_id = speler.speler_id) AS TotalTimePlayed,\n" +
-                "    (SELECT AVG(Turns) FROM (SELECT COUNT(*) AS Turns FROM beurt WHERE speler_id = speler.speler_id GROUP BY beurt.speler_id, spel_id) AS beurten) AS AverageTurns,\n" +
-                "    (SELECT AVG(TimeTurn) FROM (SELECT beurt.beurt_tijd AS TimeTurn FROM beurt WHERE beurt.speler_id = speler.speler_id) AS beurtTijd) AS AverageTimePerTurn\n" +
+                "    (SELECT COUNT(DISTINCT(beurt.spel_id)) FROM beurt WHERE speler_id = speler.speler_id) AS SpellenGespeeld,\n" +
+                "    (SELECT SUM(speler_spel_info.totale_score) FROM speler_spel_info where speler_id = speler.speler_id) AS TotaalScore,\n" +
+                "    (SELECT COUNT(spel.gewonnen_speler_id) FROM spel WHERE gewonnen_speler_id = speler.speler_id) AS Gewonnen,\n" +
+                "    (SELECT SUM(spel.speel_tijd) FROM spel INNER JOIN beurt ON spel.spel_id = beurt.spel_id AND beurt.speler_id = speler.speler_id) AS TotaalGespeeld,\n" +
+                "    (SELECT AVG(Turns) FROM (SELECT COUNT(*) AS Turns FROM beurt WHERE speler_id = speler.speler_id GROUP BY beurt.speler_id, spel_id) AS beurten) AS GemZetten,\n" +
+                "    (SELECT AVG(TimeTurn) FROM (SELECT beurt.beurt_tijd AS TimeTurn FROM beurt WHERE beurt.speler_id = speler.speler_id) AS beurtTijd) AS GemTijdZet\n" +
                 "FROM speler";
 
         try {

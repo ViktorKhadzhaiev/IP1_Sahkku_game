@@ -1,6 +1,5 @@
 package com.kdg.sahkku;
 
-import com.kdg.sahkku.dao.DatabaseConnection;
 import com.kdg.sahkku.dao.InitDatabaseDAO;
 import com.kdg.sahkku.model.SahkkuModel;
 import com.kdg.sahkku.view.startScherm.StartPresenter;

@@ -32,7 +32,7 @@ public class Leaderbord {
     public Integer getVerloren() { return spellenGespeeld - gewonnen; }
 
     public String toString() {
-        return String.format("%-35s %-20d %-3d %-3d %-5.0f %-8s %-2s %-8s %5d",
+        return String.format("%-30s %-25d %-21d %-15d %-17.0f %-30s %-22.1s %-20s %d",
                 getSpeler(), getSpellenGespeeld(), getGewonnen(), getVerloren(), getWinPercentage(), getTotaalGespeeld(),
                 getgemZetten(), getGemTijdZet(), getTotaalScore());
     }
