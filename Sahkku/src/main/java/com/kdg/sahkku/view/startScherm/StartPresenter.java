@@ -3,6 +3,8 @@ package com.kdg.sahkku.view.startScherm;
 import com.kdg.sahkku.model.SahkkuModel;
 import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwPresenter;
 import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwView;
+import com.kdg.sahkku.view.recentSpel.RecentSpelPresenter;
+import com.kdg.sahkku.view.recentSpel.RecentSpelView;
 import com.kdg.sahkku.view.spelregels.SpelregelsPresenter;
 import com.kdg.sahkku.view.spelregels.SpelregelsView;
 import com.kdg.sahkku.view.statistiek.StatistiekPresenter;
@@ -58,11 +60,11 @@ public class StartPresenter {
         view.getBtnRecentSpel().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                /*RecentSpelView recentSpelView = new RecentSpelView();
+                RecentSpelView recentSpelView = new RecentSpelView();
                 new RecentSpelPresenter(model, recentSpelView);
 
                 view.getScene().setRoot(recentSpelView);
-                recentSpelView.getScene().getWindow().sizeToScene();*/
+                recentSpelView.getScene().getWindow().sizeToScene();
             }
         });
 
