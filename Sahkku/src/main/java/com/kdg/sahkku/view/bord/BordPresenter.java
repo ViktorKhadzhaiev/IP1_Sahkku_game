@@ -224,26 +224,9 @@ public class BordPresenter {
         );
 
 
-        Speler spelerMetClaim = model.getSpelerMetKoningClaim();
-        if (spelerMetClaim == null) {
-            view.setKoningStatus("Koning: niemand");
-        } else {
-            view.setKoningStatus("Koning: " + spelerMetClaim.getSpelerNaam());
-        }
+        view.setKoningStatus(model.getKoningStatusTekst());
 
-        if (model.getHuidigSpel() != null && !model.getHuidigSpel().isGestart()) {
-            if (model.getModus() == com.kdg.sahkku.model.Modus.TIME_RUN
-                    && model.getHuidigSpel().getGewonnenSpeler() == null
-                    && model.isTimerVerlopen()) {
-                view.setWinnaarTekst("Gelijkspel");
-            } else if (model.getHuidigSpel().getGewonnenSpeler() != null) {
-                view.setWinnaarTekst("Winnaar: " + model.getHuidigSpel().getGewonnenSpeler().getSpelerNaam());
-            } else {
-                view.setWinnaarTekst("Geen winnaar");
-            }
-        } else {
-            view.setWinnaarTekst("Spel bezig");
-        }
+        view.setWinnaarTekst(model.getWinnaarTekst());
 
         if (model.isTimerModus()) {
             view.setTimerTekst("Timer: " + formatteerTimer(model.getResterendeTimerSeconden()));
@@ -264,16 +247,10 @@ public class BordPresenter {
             return;
         }
 
-        Speler huidigeSpeler = model.getHuidigSpel().getHuidigeSpeler();
+        view.getBtnDobbelSpeler1().setDisable(!model.isSpeler1AanZet());
+        view.getBtnDobbelSpeler2().setDisable(!model.isSpeler2AanZet());
 
-        boolean speler1AanZet = huidigeSpeler == model.getSpeler1();
-        boolean speler2AanZet = huidigeSpeler == model.getSpeler2();
-
-        view.getBtnDobbelSpeler1().setDisable(!speler1AanZet);
-        view.getBtnDobbelSpeler2().setDisable(!speler2AanZet);
-
-        // tegen computer logica
-        if (model.getSpeler2() != null && model.getSpeler2().getSpelerType() == SpelerType.COMPUTER) {
+        if (model.isSpeler2Computer()) {
             view.getBtnDobbelSpeler2().setDisable(true);
         }
     }

@@ -1067,4 +1067,77 @@ public class SahkkuModel {
         }
         return speler2;
     }
+
+    public boolean isSpeler1AanZet() {
+        return huidigSpel != null
+                && huidigSpel.isGestart()
+                && huidigSpel.getHuidigeSpeler() == speler1;
+    }
+
+    public boolean isSpeler2AanZet() {
+        return huidigSpel != null
+                && huidigSpel.isGestart()
+                && huidigSpel.getHuidigeSpeler() == speler2;
+    }
+
+    public boolean isSpeler2Computer() {
+        return speler2 != null && speler2.getSpelerType() == SpelerType.COMPUTER;
+    }
+
+    public boolean isHuidigeSpelerComputer() {
+        return huidigSpel != null
+                && huidigSpel.getHuidigeSpeler() != null
+                && huidigSpel.getHuidigeSpeler().getSpelerType() == SpelerType.COMPUTER;
+    }
+
+    public String getNaamHuidigeSpeler() {
+        if (huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
+            return "";
+        }
+        return huidigSpel.getHuidigeSpeler().getSpelerNaam();
+    }
+
+    public boolean heeftWinnaar() {
+        return huidigSpel != null && huidigSpel.getGewonnenSpeler() != null;
+    }
+
+    public String getNaamWinnaar() {
+        if (!heeftWinnaar()) {
+            return "";
+        }
+        return huidigSpel.getGewonnenSpeler().getSpelerNaam();
+    }
+
+    public String getKoningStatusTekst() {
+        Speler spelerMetClaim = getSpelerMetKoningClaim();
+
+        if (spelerMetClaim == null) {
+            return "Koning: niemand";
+        }
+
+        return "Koning: " + spelerMetClaim.getSpelerNaam();
+    }
+
+    public boolean isGelijkspelTimeRun() {
+        return modus == Modus.TIME_RUN
+                && isTimerVerlopen()
+                && huidigSpel != null
+                && huidigSpel.getGewonnenSpeler() == null;
+    }
+
+    public String getWinnaarTekst() {
+        if (huidigSpel == null || huidigSpel.isGestart()) {
+            return "Spel bezig";
+        }
+
+        if (isGelijkspelTimeRun()) {
+            return "Gelijkspel";
+        }
+
+        if (huidigSpel.getGewonnenSpeler() != null) {
+            return "Winnaar: " + huidigSpel.getGewonnenSpeler().getSpelerNaam();
+        }
+
+        return "Geen winnaar";
+    }
 }

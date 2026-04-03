@@ -1,7 +1,6 @@
 package com.kdg.sahkku.view.gameInstellingen;
 
-import com.kdg.sahkku.dao.SpelerDAO;
-import com.kdg.sahkku.model.*;
+import com.kdg.sahkku.model.SahkkuModel;
 import com.kdg.sahkku.view.bord.BordPresenter;
 import com.kdg.sahkku.view.bord.BordView;
 import com.kdg.sahkku.view.gameLadenNieuw.GameLadenNieuwPresenter;
@@ -123,74 +122,5 @@ public class GameInstellingenPresenter {
     public void addWindowEventHandlers() {
 // Window event handlers (anon. inner klassen)
 // Koppeling via view.getScene().getWindow()
-    }
-
-    private Grootte bepaalBordGrootte() {
-        if (view.getBtnBordGrootte1().isSelected()) {
-            return Grootte.GROOT;
-        } else if (view.getBtnBordGrootte2().isSelected()) {
-            return Grootte.NORMAAL;
-        } else {
-            return Grootte.KLEIN;
-        }
-    }
-
-
-    private Modus bepaalModus() {
-        if (view.getBtnGameModus1().isSelected()) {
-            return Modus.VEROVERING;
-        } else if (view.getBtnGameModus2().isSelected()) {
-            return Modus.KINGS_QUEST;
-        } else {
-            return Modus.TIME_RUN;
-        }
-    }
-
-
-    private Moeilijkheidsgraad bepaalMoeilijkheid() {
-        if (view.getBtnMakkelijk().isSelected()) {
-            return Moeilijkheidsgraad.MAKKELIJK;
-        } else if (view.getBtnNormaal().isSelected()) {
-            return Moeilijkheidsgraad.NORMAAL;
-        } else {
-            return Moeilijkheidsgraad.MOEILIJK;
-        }
-    }
-
-
-    private Speler maakSpeler1() {
-        String spelerNaam1 = view.getTfSpeler1().getText().trim();
-        spelerNaam1 = spelerNaam1.substring(0, 1).toUpperCase() + spelerNaam1.substring(1).toLowerCase();
-
-        Speler speler = new Speler(spelerNaam1);
-        speler.setSpelerType(SpelerType.MENS);
-        speler.setSpelerGender(Gender.MANNEN);
-        return speler;
-    }
-
-
-    private Speler maakSpeler2() {
-        Speler speler;
-
-        if (view.getCbTegenComputer().isSelected()) {
-            speler = new Speler("Computer");
-            speler.setSpelerType(SpelerType.COMPUTER);
-            speler.setMoeillikheidsgraad(bepaalMoeilijkheid());
-        } else { // tegen Mens
-            String spelerNaam2 = view.getTfSpeler2().getText().trim();
-            spelerNaam2 = spelerNaam2.substring(0, 1).toUpperCase() + spelerNaam2.substring(1).toLowerCase();
-
-            speler = new Speler(spelerNaam2);
-            speler.setSpelerType(SpelerType.MENS);
-        }
-
-        return speler;
-    }
-
-    private Speler bepaalStartSpeler(Speler speler1, Speler speler2) {
-        if (view.getBtnStartSpeler1().isSelected()) {
-            return speler1;
-        }
-        return speler2;
     }
 }
