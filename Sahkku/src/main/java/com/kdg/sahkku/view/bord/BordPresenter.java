@@ -231,8 +231,16 @@ public class BordPresenter {
             view.setKoningStatus("Koning: " + spelerMetClaim.getSpelerNaam());
         }
 
-        if (model.getHuidigSpel().getGewonnenSpeler() != null) {
-            view.setWinnaarTekst("Winnaar: " + model.getHuidigSpel().getGewonnenSpeler().getSpelerNaam());
+        if (model.getHuidigSpel() != null && !model.getHuidigSpel().isGestart()) {
+            if (model.getModus() == com.kdg.sahkku.model.Modus.TIME_RUN
+                    && model.getHuidigSpel().getGewonnenSpeler() == null
+                    && model.isTimerVerlopen()) {
+                view.setWinnaarTekst("Gelijkspel");
+            } else if (model.getHuidigSpel().getGewonnenSpeler() != null) {
+                view.setWinnaarTekst("Winnaar: " + model.getHuidigSpel().getGewonnenSpeler().getSpelerNaam());
+            } else {
+                view.setWinnaarTekst("Geen winnaar");
+            }
         } else {
             view.setWinnaarTekst("Spel bezig");
         }
@@ -343,6 +351,28 @@ public class BordPresenter {
     private void stopModusTimerAlsNodig() {
         if (modusTimerTimeline != null) {
             modusTimerTimeline.stop();
+        }
+    }
+
+    private void controleerTimerEindeEnStopSpel() {
+        if (!model.isTimerModus()) {
+            return;
+        }
+
+        if (!model.isTimerVerlopen()) {
+            return;
+        }
+
+        model.verwerkTimerEinde();
+        stopModusTimerAlsNodig();
+
+        if (model.getModus() == com.kdg.sahkku.model.Modus.TIME_RUN
+                && model.getHuidigSpel().getGewonnenSpeler() == null) {
+            view.setWinnaarTekst("Gelijkspel");
+        } else if (model.getHuidigSpel().getGewonnenSpeler() != null) {
+            view.setWinnaarTekst("Winnaar: " + model.getHuidigSpel().getGewonnenSpeler().getSpelerNaam());
+        } else {
+            view.setWinnaarTekst("Geen winnaar");
         }
     }
 

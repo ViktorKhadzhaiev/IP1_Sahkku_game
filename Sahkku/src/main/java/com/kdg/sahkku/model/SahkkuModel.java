@@ -390,6 +390,14 @@ public class SahkkuModel {
     }
 
     public boolean controleerEnVerwerkWinnaar() {
+        if (huidigSpel == null || huidigSpel.getModus() == null) {
+            return false;
+        }
+
+        if (huidigSpel.getModus() != Modus.VEROVERING) {
+            return false;
+        }
+
         Speler winnaar = bepaalWinnaar();
 
         if (winnaar != null) {
@@ -912,6 +920,16 @@ public class SahkkuModel {
 
     public boolean isTimerActief() {
         return timerActief;
+    }
+
+    public void verwerkTimerEinde() {
+        if (huidigSpel == null || !isTimerVerlopen()) {
+            return;
+        }
+
+        Speler winnaar = bepaalWinnaar();
+        huidigSpel.setGewonnenSpeler(winnaar);
+        huidigSpel.beeindigSpel();
     }
 
 
