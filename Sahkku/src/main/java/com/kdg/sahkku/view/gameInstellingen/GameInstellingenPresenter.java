@@ -57,69 +57,30 @@ public class GameInstellingenPresenter {
                 String naamSpeler1 = view.getTfSpeler1().getText().trim();
                 String naamSpeler2 = view.getTfSpeler2().getText().trim();
 
-                if (naamSpeler1.isEmpty()) {
-                    view.getLblValidatieMelding().setText("Naam van speler 1 mag niet leeg zijn!");
+                String validatieMelding = model.valideerSpelStart(
+                        naamSpeler1,
+                        naamSpeler2,
+                        view.getCbTegenComputer().isSelected(),
+                        view.getGroupStartSpeler().getSelectedToggle() != null,
+                        view.getGroupBordGrootte().getSelectedToggle() != null,
+                        view.getGroupGameModus().getSelectedToggle() != null,
+                        view.getGroupMoeilijkheid().getSelectedToggle() != null
+                );
+
+                if (validatieMelding != null) {
+                    view.getLblValidatieMelding().setText(validatieMelding);
                     return;
                 }
 
-                if (!view.getCbTegenComputer().isSelected() && naamSpeler2.isEmpty()) {
-                    view.getLblValidatieMelding().setText("Naam van speler 2 mag niet leeg zijn!");
-                    return;
-                }
-
-                if (view.getGroupStartSpeler().getSelectedToggle() == null) {
-                    view.getLblValidatieMelding().setText("Kies een startspeler!");
-                    return;
-                }
-
-                if (view.getGroupBordGrootte().getSelectedToggle() == null) {
-                    view.getLblValidatieMelding().setText("Kies een bordgrootte!");
-                    return;
-                }
-
-                if (view.getGroupGameModus().getSelectedToggle() == null) {
-                    view.getLblValidatieMelding().setText("Kies een gamemodus!");
-                    return;
-                }
-
-                if (view.getCbTegenComputer().isSelected()
-                        && view.getGroupMoeilijkheid().getSelectedToggle() == null) {
-                    view.getLblValidatieMelding().setText("Kies een moeilijkheid!");
-                    return;
-                }
-
-                if (!view.getCbTegenComputer().isSelected()
-                        && naamSpeler1.equalsIgnoreCase(naamSpeler2)) {
-                    view.getLblValidatieMelding().setText("Speler 1 en speler 2 mogen niet dezelfde naam hebben!");
-                    return;
-                }
-
-                SpelerDAO spelerDAO = new SpelerDAO();
-
-                if (spelerDAO.controleerUniekeNamen(naamSpeler1)) {
-                    view.getLblValidatieMelding().setText("Naam van speler 1 bestaat al in de databank! Kies een andere!");
-                    return;
-                }
-
-                if (!naamSpeler2.equalsIgnoreCase("Computer")
-                        && !view.getCbTegenComputer().isSelected()
-                        && spelerDAO.controleerUniekeNamen(naamSpeler2)) {
-                    view.getLblValidatieMelding().setText("Naam van speler 2 bestaat al in de databank! Kies een andere!");
-                    return;
-                }
-
-                Speler speler1 = maakSpeler1();
-                Speler speler2 = maakSpeler2();
-
-                spelerDAO.create(speler1);
-                spelerDAO.create(speler2);
-
-                Speler startSpeler = bepaalStartSpeler(speler1, speler2);
-                Grootte bordGrootte = bepaalBordGrootte();
-                Modus modus = bepaalModus();
-                Moeilijkheidsgraad moeilijkheid = bepaalMoeilijkheid();
-
-                model.startNieuwSpel(speler1, speler2, startSpeler, bordGrootte, modus, moeilijkheid);
+                model.startNieuwSpelVanuitInstellingen(
+                        naamSpeler1,
+                        naamSpeler2,
+                        view.getCbTegenComputer().isSelected(),
+                        view.getBtnStartSpeler1().isSelected() ? 1 : 2,
+                        view.getBtnBordGrootte1().isSelected() ? 1 : view.getBtnBordGrootte2().isSelected() ? 2 : 3,
+                        view.getBtnGameModus1().isSelected() ? 1 : view.getBtnGameModus2().isSelected() ? 2 : 3,
+                        view.getBtnMakkelijk().isSelected() ? 1 : view.getBtnNormaal().isSelected() ? 2 : 3
+                );
 
                 BordView bordView = new BordView();
                 new BordPresenter(model, bordView);

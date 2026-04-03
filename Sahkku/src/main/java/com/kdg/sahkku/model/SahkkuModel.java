@@ -1,6 +1,7 @@
 package com.kdg.sahkku.model;
 
 import com.kdg.sahkku.dao.DatabaseConnection;
+import com.kdg.sahkku.dao.SpelerDAO;
 
 public class SahkkuModel {
     private Speler speler1;
@@ -835,5 +836,139 @@ public class SahkkuModel {
         }
 
         return false;
+    }
+
+    public String valideerSpelStart(
+            String naamSpeler1,
+            String naamSpeler2,
+            boolean tegenComputer,
+            boolean startSpelerGekozen,
+            boolean bordGrootteGekozen,
+            boolean gameModusGekozen,
+            boolean moeilijkheidGekozen
+    ) {
+        if (naamSpeler1 == null || naamSpeler1.trim().isEmpty()) {
+            return "Naam van speler 1 mag niet leeg zijn!";
+        }
+
+        if (!tegenComputer && (naamSpeler2 == null || naamSpeler2.trim().isEmpty())) {
+            return "Naam van speler 2 mag niet leeg zijn!";
+        }
+
+        if (!startSpelerGekozen) {
+            return "Kies een startspeler!";
+        }
+
+        if (!bordGrootteGekozen) {
+            return "Kies een bordgrootte!";
+        }
+
+        if (!gameModusGekozen) {
+            return "Kies een gamemodus!";
+        }
+
+        if (tegenComputer && !moeilijkheidGekozen) {
+            return "Kies een moeilijkheid!";
+        }
+
+        if (!tegenComputer && naamSpeler1.trim().equalsIgnoreCase(naamSpeler2.trim())) {
+            return "Speler 1 en speler 2 mogen niet dezelfde naam hebben!";
+        }
+
+        return null;
+    }
+
+    public void startNieuwSpelVanuitInstellingen(
+            String naamSpeler1,
+            String naamSpeler2,
+            boolean tegenComputer,
+            int startSpelerIndex,
+            int bordGrootteIndex,
+            int gameModusIndex,
+            int moeilijkheidIndex
+    ) {
+        Speler speler1 = maakSpeler1(naamSpeler1);
+        Speler speler2 = maakSpeler2(naamSpeler2, tegenComputer, moeilijkheidIndex);
+
+        Speler startSpeler = bepaalStartSpeler(startSpelerIndex, speler1, speler2);
+        Grootte bordGrootte = bepaalBordGrootte(bordGrootteIndex);
+        Modus modus = bepaalModus(gameModusIndex);
+        Moeilijkheidsgraad moeilijkheid = bepaalMoeilijkheid(moeilijkheidIndex);
+
+        SpelerDAO spelerDAO = new SpelerDAO();
+        spelerDAO.create(speler1);
+        spelerDAO.create(speler2);
+
+        startNieuwSpel(speler1, speler2, startSpeler, bordGrootte, modus, moeilijkheid);
+    }
+
+    private Grootte bepaalBordGrootte(int bordGrootteIndex) {
+        switch (bordGrootteIndex) {
+            case 1:
+                return Grootte.GROOT;
+            case 2:
+                return Grootte.NORMAAL;
+            default:
+                return Grootte.KLEIN;
+        }
+    }
+
+    private Modus bepaalModus(int gameModusIndex) {
+        switch (gameModusIndex) {
+            case 1:
+                return Modus.VEROVERING;
+            case 2:
+                return Modus.KINGS_QUEST;
+            default:
+                return Modus.TIME_RUN;
+        }
+    }
+
+    private Moeilijkheidsgraad bepaalMoeilijkheid(int moeilijkheidIndex) {
+        switch (moeilijkheidIndex) {
+            case 1:
+                return Moeilijkheidsgraad.MAKKELIJK;
+            case 2:
+                return Moeilijkheidsgraad.NORMAAL;
+            default:
+                return Moeilijkheidsgraad.MOEILIJK;
+        }
+    }
+
+    private Speler maakSpeler1(String naamSpeler1) {
+        String spelerNaam1 = formatteerNaam(naamSpeler1);
+
+        Speler speler = new Speler(spelerNaam1);
+        speler.setSpelerType(SpelerType.MENS);
+        return speler;
+    }
+
+    private Speler maakSpeler2(String naamSpeler2, boolean tegenComputer, int moeilijkheidIndex) {
+        Speler speler;
+
+        if (tegenComputer) {
+            speler = new Speler("Computer");
+            speler.setSpelerType(SpelerType.COMPUTER);
+            speler.setMoeillikheidsgraad(bepaalMoeilijkheid(moeilijkheidIndex));
+        } else {
+            String spelerNaam2 = formatteerNaam(naamSpeler2);
+
+            speler = new Speler(spelerNaam2);
+            speler.setSpelerType(SpelerType.MENS);
+        }
+
+        return speler;
+    }
+
+    private String formatteerNaam(String naam) {
+        String tekst = naam.trim();
+        return tekst.substring(0, 1).toUpperCase() + tekst.substring(1).toLowerCase();
+    }
+
+    private Speler bepaalStartSpeler(int startSpelerIndex, Speler speler1, Speler speler2) {
+        if (startSpelerIndex == 1) {
+            return speler1;
+        }
+        return speler2;
     }
 }
