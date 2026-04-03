@@ -5,23 +5,28 @@ import com.kdg.sahkku.model.Speler;
 import com.kdg.sahkku.model.SpelerType;
 import com.kdg.sahkku.view.spelregels.SpelregelsPresenter;
 import com.kdg.sahkku.view.spelregels.SpelregelsView;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 
 public class BordPresenter {
     // attributen zijn altijd model en bordView
     private SahkkuModel model;
     private BordView view;
+    private Timeline modusTimerTimeline;
 
     // constructor
     public BordPresenter(SahkkuModel model, BordView view) {
         this.model = model;
         this.view = view;
         addEventHandlers();
+        startModusTimerAlsNodig();
         updateView();
     }
 
@@ -46,6 +51,7 @@ public class BordPresenter {
         view.getBtnStoppen().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
+                stopModusTimerAlsNodig();
                 //ToDo: connectie met databank + spel opslaan
             }
         });
@@ -218,10 +224,23 @@ public class BordPresenter {
         );
 
 
+        Speler spelerMetClaim = model.getSpelerMetKoningClaim();
+        if (spelerMetClaim == null) {
+            view.setKoningStatus("Koning: niemand");
+        } else {
+            view.setKoningStatus("Koning: " + spelerMetClaim.getSpelerNaam());
+        }
+
         if (model.getHuidigSpel().getGewonnenSpeler() != null) {
             view.setWinnaarTekst("Winnaar: " + model.getHuidigSpel().getGewonnenSpeler().getSpelerNaam());
         } else {
             view.setWinnaarTekst("Spel bezig");
+        }
+
+        if (model.isTimerModus()) {
+            view.setTimerTekst("Timer: " + formatteerTimer(model.getResterendeTimerSeconden()));
+        } else {
+            view.setTimerTekst("");
         }
     }
 
@@ -293,6 +312,38 @@ public class BordPresenter {
         }
 
         updateView();
+    }
+
+    private String formatteerTimer(int totaalSeconden) {
+        int minuten = totaalSeconden / 60;
+        int seconden = totaalSeconden % 60;
+        return String.format("%02d:%02d", minuten, seconden);
+    }
+
+    private void startModusTimerAlsNodig() {
+        if (!model.isTimerModus()) {
+            return;
+        }
+
+        if (modusTimerTimeline != null) {
+            modusTimerTimeline.stop();
+        }
+
+        modusTimerTimeline = new Timeline(
+                new KeyFrame(Duration.seconds(1), event -> {
+                    model.tickModusTimer();
+                    updateView();
+                })
+        );
+
+        modusTimerTimeline.setCycleCount(Timeline.INDEFINITE);
+        modusTimerTimeline.play();
+    }
+
+    private void stopModusTimerAlsNodig() {
+        if (modusTimerTimeline != null) {
+            modusTimerTimeline.stop();
+        }
     }
 
 }
