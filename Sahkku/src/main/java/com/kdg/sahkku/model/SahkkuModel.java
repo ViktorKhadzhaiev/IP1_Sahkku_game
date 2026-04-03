@@ -23,6 +23,9 @@ public class SahkkuModel {
     private int laatsteBeurtTijdSpeler2;
     private int scoreSpeler1;
     private int scoreSpeler2;
+    private static final int DEFAULT_TIMER_SECONDS = 300; // 5 min
+    private int resterendeTimerSeconden;
+    private boolean timerActief;
 
     public SahkkuModel() {
         this.dobbelsteenworp = new Dobbelsteenworp();
@@ -34,6 +37,9 @@ public class SahkkuModel {
         this.heeftGedobbeldDezeBeurt = false;
         this.scoreSpeler1 = 0;
         this.scoreSpeler2 = 0;
+
+        this.resterendeTimerSeconden = DEFAULT_TIMER_SECONDS;
+        this.timerActief = false;
     }
 
     public void startNieuwSpel(Speler speler1,
@@ -61,6 +67,7 @@ public class SahkkuModel {
         initialiseerPionnen();
         initialiseerKoning();
         startNieuweBeurt();
+        resetModusTimer();
     }
 
 //    public String getBordgrootteImg(){
@@ -349,23 +356,20 @@ public class SahkkuModel {
 
 
     public Speler bepaalWinnaar() {
-        if (huidigSpel == null) {
+        if (huidigSpel == null || huidigSpel.getModus() == null) {
             return null;
         }
 
-        for (Pion pion : speler1.getPionnen()) {
-            if (isWinnendePion(pion)) {
-                return speler1;
-            }
+        switch (huidigSpel.getModus()) {
+            case VEROVERING:
+                return bepaalWinnaarVerovering();
+            case KINGS_QUEST:
+                return bepaalWinnaarKingsQuest();
+            case TIME_RUN:
+                return bepaalWinnaarTimeRun();
+            default:
+                return null;
         }
-
-        for (Pion pion : speler2.getPionnen()) {
-            if (isWinnendePion(pion)) {
-                return speler2;
-            }
-        }
-
-        return null;
     }
 
     private boolean isWinnendePion(Pion pion) {
@@ -838,6 +842,80 @@ public class SahkkuModel {
         return false;
     }
 
+
+    private Speler bepaalWinnaarVerovering() {
+        boolean speler1HeeftNogSoldaten = heeftSpelerNogSoldaten(speler1);
+        boolean speler2HeeftNogSoldaten = heeftSpelerNogSoldaten(speler2);
+
+        if (!speler1HeeftNogSoldaten && speler2HeeftNogSoldaten) {
+            return speler2;
+        }
+
+        if (!speler2HeeftNogSoldaten && speler1HeeftNogSoldaten) {
+            return speler1;
+        }
+
+        return null;
+    }
+
+    private Speler bepaalWinnaarKingsQuest() {
+        return getSpelerMetKoningClaim();
+    }
+
+    private Speler bepaalWinnaarTimeRun() {
+        if (scoreSpeler1 > scoreSpeler2) {
+            return speler1;
+        }
+
+        if (scoreSpeler2 > scoreSpeler1) {
+            return speler2;
+        }
+
+        return null;
+    }
+
+    public boolean isTimerModus() {
+        return modus == Modus.KINGS_QUEST || modus == Modus.TIME_RUN;
+    }
+
+    public void resetModusTimer() {
+        resterendeTimerSeconden = DEFAULT_TIMER_SECONDS;
+        timerActief = isTimerModus();
+    }
+
+    public void stopModusTimer() {
+        timerActief = false;
+    }
+
+    public void tickModusTimer() {
+        if (!timerActief) {
+            return;
+        }
+
+        if (resterendeTimerSeconden > 0) {
+            resterendeTimerSeconden--;
+        }
+
+        if (resterendeTimerSeconden <= 0) {
+            resterendeTimerSeconden = 0;
+            timerActief = false;
+        }
+    }
+
+    public boolean isTimerVerlopen() {
+        return resterendeTimerSeconden <= 0;
+    }
+
+    public int getResterendeTimerSeconden() {
+        return resterendeTimerSeconden;
+    }
+
+    public boolean isTimerActief() {
+        return timerActief;
+    }
+
+
+    // implementatie na de feedback na sprint2
     public String valideerSpelStart(
             String naamSpeler1,
             String naamSpeler2,
