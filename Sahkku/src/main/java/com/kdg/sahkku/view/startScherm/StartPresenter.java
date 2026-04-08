@@ -42,7 +42,7 @@ public class StartPresenter {
             @Override
             public void handle(ActionEvent event) {
                 SpelregelsView spelregelsView = new SpelregelsView();
-                SpelregelsPresenter spelregelsPresenter = new SpelregelsPresenter(model, spelregelsView);
+                new SpelregelsPresenter(model, spelregelsView);
                 Stage spelregelStage = new Stage();
                 spelregelStage.getIcons().add(new Image("/SpelregelsFoto.png"));
                 spelregelStage.setTitle("Spelregels");
@@ -71,7 +71,18 @@ public class StartPresenter {
             public void handle(ActionEvent event) {
                 StatistiekView statistiekView = new StatistiekView();
                 new StatistiekPresenter(model, statistiekView);
-                view.getScene().setRoot(statistiekView);
+
+                Stage statistiekStage = new Stage();
+                statistiekStage.setWidth(650);
+                statistiekStage.setHeight(500);
+                statistiekStage.setTitle("Statistieken");
+                statistiekStage.getIcons().add(new Image("/IconGame.png")); // Icon voor een game
+
+                Scene scene = new Scene(statistiekView);
+                scene.getStylesheets().add("/style.css");
+
+                statistiekStage.setScene(scene);
+                statistiekStage.showAndWait();
             }
         });
 

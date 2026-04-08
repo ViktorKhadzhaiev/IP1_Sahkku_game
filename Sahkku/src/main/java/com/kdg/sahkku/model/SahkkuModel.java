@@ -2,6 +2,7 @@ package com.kdg.sahkku.model;
 
 import com.kdg.sahkku.dao.DatabaseConnection;
 import com.kdg.sahkku.dao.SpelerDAO;
+import com.kdg.sahkku.dao.StatistiekDAO;
 
 public class SahkkuModel {
     private Speler speler1;
@@ -1139,5 +1140,26 @@ public class SahkkuModel {
         }
 
         return "Geen winnaar";
+    }
+
+    // statistiek scherm
+    public java.util.List<String> getAlleSpelerNamen() {
+        SpelerDAO spelerDAO = new SpelerDAO();
+        return spelerDAO.findAllSpelerNamen();
+    }
+
+    public String[] getStatistiekVeroveringTeksten(String spelerNaam) {
+        StatistiekDAO statistiekDAO = new StatistiekDAO();
+        return statistiekDAO.getStatistiekTekstenVoorSpelerEnModus(spelerNaam, "VEROVERING");
+    }
+
+    public String[] getStatistiekKingsQuestTeksten(String spelerNaam) {
+        StatistiekDAO statistiekDAO = new StatistiekDAO();
+        return statistiekDAO.getStatistiekTekstenVoorSpelerEnModus(spelerNaam, "KINGS_QUEST");
+    }
+
+    public String[] getStatistiekTimeRunTeksten(String spelerNaam) {
+        StatistiekDAO statistiekDAO = new StatistiekDAO();
+        return statistiekDAO.getStatistiekTekstenVoorSpelerEnModus(spelerNaam, "TIME_RUN");
     }
 }

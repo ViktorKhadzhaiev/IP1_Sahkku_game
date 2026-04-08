@@ -6,6 +6,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SpelerDAO {
     private final DatabaseConnection databaseConnection;
@@ -15,7 +17,7 @@ public class SpelerDAO {
     }
 
     public void create(Speler speler) {
-        String sql = "INSERT INTO speler (speler_naam, type_speler) VALUES (?, ?)";
+        String sql = "INSERT INTO speler (speler_naam) VALUES (?)";
 
         try (Connection connection = databaseConnection.getConnection()) {
             if (connection == null) {
@@ -23,48 +25,36 @@ public class SpelerDAO {
                 return;
             }
 
-            PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, speler.getSpelerNaam());
+                statement.executeUpdate();
+                System.out.println("Speler opgeslagen: " + speler.getSpelerNaam());
 
-            statement.setString(1, speler.getSpelerNaam());
-//                statement.setString(2, speler.getSpelerGender().name());
-            statement.setString(2, speler.getSpelerType().name());
-
-            statement.executeUpdate();
-
-            ResultSet resultSet = statement.getGeneratedKeys();
-            if (resultSet.next()) {
-                speler.setSpelerId(resultSet.getInt(1));
             }
-            System.out.println("Speler opgeslagen: " + speler.getSpelerNaam());
-
         } catch (SQLException e) {
             System.err.println("Speler opslaan mislukt");
             System.err.println(e.getMessage());
         }
     }
 
-    public boolean controleerUniekeNamen(String spelerNaam) {
-        String sql = "SELECT 1 FROM speler WHERE speler_naam = ?";
+    public List<String> findAllSpelerNamen() {
+        List<String> spelerNamen = new ArrayList<>();
 
-        try (Connection connection = databaseConnection.getConnection()) {
-            if (connection == null) {
-                System.err.println("Geen databankconnectie.");
-                return false;
+        String sql = "SELECT speler_naam FROM speler ORDER BY speler_naam";
+
+        try (
+                Connection connection = databaseConnection.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet resultSet = statement.executeQuery()
+        ) {
+            while (resultSet.next()) {
+                spelerNamen.add(resultSet.getString("speler_naam"));
             }
-
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setString(1, spelerNaam);
-
-                try (ResultSet resultSet = statement.executeQuery()) {
-                    return resultSet.next();
-                }
-            }
-
         } catch (SQLException e) {
-            System.err.println("Controleren van spelernaam mislukt.");
-            System.err.println(e.getMessage());
-            return false;
+            throw new RuntimeException("Fout bij ophalen van spelersnamen.", e);
         }
+
+        return spelerNamen;
     }
 
 }
