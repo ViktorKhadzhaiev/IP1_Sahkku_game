@@ -21,6 +21,7 @@ public class BordView extends BorderPane {
     private Label lblSpeler2;
     private Label lblTijdSpeler1;
     private Label lblTijdSpeler2;
+    private Label lblHuidigeSpeler;
     private Label lblDobbelResultaat;
     private Label lblKoningStatus;
     private Label lblWinnaar;
@@ -74,6 +75,7 @@ public class BordView extends BorderPane {
         lblDobbelResultaat = new Label("Laatste worp: -");
         lblKoningStatus = new Label("Koning: niemand");
         lblTimer = new Label("Timer: ");
+        lblHuidigeSpeler = new Label("Huidige speler: ");
     }
 
     private void layoutNodes() {
@@ -384,6 +386,10 @@ public class BordView extends BorderPane {
 
     void setOnPionClicked(Consumer<Pion> onPionClicked) {
         this.onPionClicked = onPionClicked;
+    }
+
+    void setHuidigeSpelerTekst(String tekst) {
+        lblHuidigeSpeler.setText(tekst);
     }
 
     void setOnVakGekozen(Runnable onVakGekozen) {

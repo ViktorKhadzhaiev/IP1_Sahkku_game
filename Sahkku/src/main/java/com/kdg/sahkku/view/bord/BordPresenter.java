@@ -1,12 +1,11 @@
 package com.kdg.sahkku.view.bord;
 
 import com.kdg.sahkku.model.SahkkuModel;
-import com.kdg.sahkku.model.Speler;
-import com.kdg.sahkku.model.SpelerType;
 import com.kdg.sahkku.view.spelregels.SpelregelsPresenter;
 import com.kdg.sahkku.view.spelregels.SpelregelsView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -28,6 +27,7 @@ public class BordPresenter {
         addEventHandlers();
         startModusTimerAlsNodig();
         updateView();
+        Platform.runLater(() -> verwerkComputerBeurtAlsNodig());
     }
 
     private void addEventHandlers() {
@@ -79,8 +79,10 @@ public class BordPresenter {
 
                     model.getHuidigSpel().wisselVanSpeler();
                     model.resetDobbelStatusVoorNieuweBeurt();
+                    model.startNieuweBeurt();
 
                     updateView();
+                    verwerkComputerBeurtAlsNodig();
                     return;
                 }
 
@@ -112,8 +114,10 @@ public class BordPresenter {
 
                     model.getHuidigSpel().wisselVanSpeler();
                     model.resetDobbelStatusVoorNieuweBeurt();
+                    model.startNieuweBeurt();
 
                     updateView();
+                    verwerkComputerBeurtAlsNodig();
                     return;
                 }
 
@@ -132,10 +136,11 @@ public class BordPresenter {
             }
         });
 
-        view.setOnVakGekozen(() -> updateView());
+        view.setOnVakGekozen(() -> verwerkGekozenVak());
     }
 
     private void updateView() {
+
         view.getLblSpeler1().setText(model.getSpeler1().getSpelerNaam());
         view.getLblSpeler2().setText(model.getSpeler2().getSpelerNaam());
 
@@ -166,6 +171,9 @@ public class BordPresenter {
         view.setBordRaster(aantalKolommen, 3);
         view.setSpelBordAfbeelding(imagePad);
 
+        if (model.getHuidigSpel() != null && model.getHuidigSpel().getHuidigeSpeler() != null) {
+            view.setHuidigeSpelerTekst("Huidige speler: " + model.getNaamHuidigeSpeler());
+        }
 
         int worp = model.getLaatsteWorp();
         if (worp == 0) {
@@ -174,42 +182,16 @@ public class BordPresenter {
             view.setDobbelResultaatTekst("Laatste worp: " + worp);
         }
 
+        if (model.isTimerModus()) {
+            view.setTimerTekst("Timer: " + formatteerTimer(model.getResterendeTimerSeconden()));
+        } else {
+            view.setTimerTekst("Timer: --:--");
+        }
+
         updateDobbelKnoppen();
 
         view.setTijdSpeler1("Tijd: " + model.getLaatsteBeurtTijdSpeler1() + " sec");
         view.setTijdSpeler2("Tijd: " + model.getLaatsteBeurtTijdSpeler2() + " sec");
-
-        if (model.getGeselecteerdePion() != null
-                && view.getGeselecteerdVakRij() >= 0
-                && view.getGeselecteerdVakKolom() >= 0) {
-
-            model.setGeselecteerdDoelRij(view.getGeselecteerdVakRij());
-            model.setGeselecteerdDoelKolom(view.getGeselecteerdVakKolom());
-
-            if (!model.isGeldigeZet()) {
-                view.getLblValidatieTekst().setText("Ongeldige zet!");
-            } else {
-                model.voerGeselecteerdeZetUit();
-                model.stopEnBewaarHuidigeBeurt();
-
-                if (model.getHuidigSpel().isGestart()
-                        && model.getHuidigSpel().getGewonnenSpeler() == null) {
-                    model.getHuidigSpel().wisselVanSpeler();
-                    model.resetDobbelStatusVoorNieuweBeurt();
-                    model.startNieuweBeurt();
-                }
-
-                model.resetSelectieNaZet();
-                view.setGeselecteerdVakRij(-1);
-                view.setGeselecteerdVakKolom(-1);
-                view.getLblValidatieTekst().setText("");
-
-                updateView();
-                return;
-            }
-        } else {
-            view.getLblValidatieTekst().setText("");
-        }
 
         view.tekenPionnen(
                 model.getSpeler1().getPionnen(),
@@ -223,9 +205,7 @@ public class BordPresenter {
                 model.getSpeler2().getPionnen()
         );
 
-
         view.setKoningStatus(model.getKoningStatusTekst());
-
         view.setWinnaarTekst(model.getWinnaarTekst());
 
         if (model.isTimerModus()) {
@@ -264,40 +244,23 @@ public class BordPresenter {
             return;
         }
 
-        Speler huidigeSpeler = model.getHuidigSpel().getHuidigeSpeler();
-
-        if (huidigeSpeler == null) {
+        if (model.getHuidigSpel().getGewonnenSpeler() != null) {
             return;
         }
 
-        if (huidigeSpeler.getSpelerType() != SpelerType.COMPUTER) {
+        if (!model.isHuidigeSpelerComputer()) {
             return;
         }
 
-        model.gooiDobbelsteen();
-
-        int worp = model.getLaatsteWorp();
-
-        if (worp == 1) {
-            boolean geactiveerd = model.activeerEersteBeschikbarePionVanHuidigeSpeler();
-            if (!geactiveerd) {
-                model.selecteerEersteActievePionAlsNodig();
-                model.verplaatsGeselecteerdePionVanHuidigeSpeler(worp);
-                model.controleerClaimKoning(model.getGeselecteerdePion());
-            }
-        } else {
-            model.selecteerEersteActievePionAlsNodig();
-            model.verplaatsGeselecteerdePionVanHuidigeSpeler(worp);
-            model.controleerClaimKoning(model.getGeselecteerdePion());
+        if (model.heeftGedobbeldDezeBeurt()) {
+            return;
         }
 
-        boolean spelAfgelopen = model.controleerEnVerwerkWinnaar();
-        if (!spelAfgelopen) {
-            model.getHuidigSpel().wisselVanSpeler();
+        if (model.verwerkComputerBeurt()) {
+            updateView();
         }
-
-        updateView();
     }
+
 
     private String formatteerTimer(int totaalSeconden) {
         int minuten = totaalSeconden / 60;
@@ -352,5 +315,43 @@ public class BordPresenter {
             view.setWinnaarTekst("Geen winnaar");
         }
     }
+
+    private void verwerkGekozenVak() {
+        if (model.getGeselecteerdePion() == null) {
+            return;
+        }
+
+        if (view.getGeselecteerdVakRij() < 0 || view.getGeselecteerdVakKolom() < 0) {
+            return;
+        }
+
+        model.setGeselecteerdDoelRij(view.getGeselecteerdVakRij());
+        model.setGeselecteerdDoelKolom(view.getGeselecteerdVakKolom());
+
+        if (!model.isGeldigeZet()) {
+            view.getLblValidatieTekst().setText("Ongeldige zet!");
+            updateView();
+            return;
+        }
+
+        model.voerGeselecteerdeZetUit();
+        model.stopEnBewaarHuidigeBeurt();
+
+        if (model.getHuidigSpel().isGestart()
+                && model.getHuidigSpel().getGewonnenSpeler() == null) {
+            model.getHuidigSpel().wisselVanSpeler();
+            model.resetDobbelStatusVoorNieuweBeurt();
+            model.startNieuweBeurt();
+        }
+
+        model.resetSelectieNaZet();
+        view.setGeselecteerdVakRij(-1);
+        view.setGeselecteerdVakKolom(-1);
+        view.getLblValidatieTekst().setText("");
+
+        updateView();
+        verwerkComputerBeurtAlsNodig();
+    }
+
 
 }
