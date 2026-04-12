@@ -1,8 +1,9 @@
 package com.kdg.sahkku.model;
 
-import com.kdg.sahkku.dao.DatabaseConnection;
-import com.kdg.sahkku.dao.SpelerDAO;
-import com.kdg.sahkku.dao.StatistiekDAO;
+import com.kdg.sahkku.dao.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class SahkkuModel {
     private Speler speler1;
@@ -27,6 +28,7 @@ public class SahkkuModel {
     private static final int DEFAULT_TIMER_SECONDS = 300; // 5 min
     private int resterendeTimerSeconden;
     private boolean timerActief;
+    private int beurtScore;
 
     public SahkkuModel() {
         this.dobbelsteenworp = new Dobbelsteenworp();
@@ -38,6 +40,7 @@ public class SahkkuModel {
         this.heeftGedobbeldDezeBeurt = false;
         this.scoreSpeler1 = 0;
         this.scoreSpeler2 = 0;
+        this.beurtScore = 0;
 
         this.resterendeTimerSeconden = DEFAULT_TIMER_SECONDS;
         this.timerActief = false;
@@ -55,6 +58,14 @@ public class SahkkuModel {
         this.bordGrootte = bordGrootte;
         this.modus = modus;
         this.moeilijkheidsgraad = moeilijkheidsgraad;
+
+        this.scoreSpeler1 = 0;
+        this.scoreSpeler2 = 0;
+        this.laatsteBeurtTijdSpeler1 = 0;
+        this.laatsteBeurtTijdSpeler2 = 0;
+        this.huidigeBeurt = null;
+        this.heeftGedobbeldDezeBeurt = false;
+        this.worpBeschikbaar = false;
 
         this.huidigSpel = new Spel();
         this.huidigSpel.setSpeler1(speler1);
@@ -79,24 +90,6 @@ public class SahkkuModel {
         startNieuweBeurt();
     }
 
-//    public String getBordgrootteImg(){
-//        Grootte grootte = this.bordGrootte;
-//
-//        return String.format("Spelbord_%s.png",grootte.toString());
-//    }
-//    public String getBordGrootte(){
-//        return this.bordGrootte.toString();
-//    }
-//    public int[] dobbel(){
-//        return huidigSpel.voegBeurtToe();
-//    }
-//    public void maakZet(int rij, int kolom) throws SahkkuExeption, NullPointerException{
-//        huidigSpel.maakZet(speler1,speler2,rij,kolom);
-//    }
-//    public String getFotoPion(int rij, int kolom){
-//        return huidigSpel.getFotoPion(rij,kolom);
-//    }
-
     public Spel getHuidigSpel(){return this.huidigSpel;}
 
     public boolean isDatabankBeschikbaar() {
@@ -108,6 +101,9 @@ public class SahkkuModel {
     }
 
     public void initialiseerPionnen() {
+        this.speler1.getPionnen().clear();
+        this.speler2.getPionnen().clear();
+
         maakStartPionnenVoorSpeler(speler1);
         maakStartPionnenVoorSpeler(speler2);
     }
@@ -129,30 +125,6 @@ public class SahkkuModel {
 
             speler.voegPionToe(pion);
         }
-    }
-
-    public boolean activeerEersteBeschikbarePionVanHuidigeSpeler() {
-        Speler huidigeSpeler = huidigSpel.getHuidigeSpeler();
-
-        for (Pion pion : huidigeSpeler.getPionnen()) {
-            if (!pion.isStatus()) {
-                pion.activeerPion();
-                pion.setPositie(0);
-                updatePionVakOpBasisVanPositie(pion);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public int getAantalActievePionnen(Speler speler) {
-        int aantal = 0;
-        for (Pion pion : speler.getPionnen()) {
-            if (pion.isStatus()) {
-                aantal++;
-            }
-        }
-        return aantal;
     }
 
     private void updatePionVakOpBasisVanPositie(Pion pion) {
@@ -254,23 +226,6 @@ public class SahkkuModel {
 
         geselecteerdePion = pion;
         return true;
-    }
-
-    private Pion getEersteActievePionVanHuidigeSpeler() {
-        Speler huidigeSpeler = huidigSpel.getHuidigeSpeler();
-
-        for (Pion pion : huidigeSpeler.getPionnen()) {
-            if (pion.isStatus()) {
-                return pion;
-            }
-        }
-        return null;
-    }
-
-    public void selecteerEersteActievePionAlsNodig() {
-        if (geselecteerdePion == null || geselecteerdePion.getEigenaar() != huidigSpel.getHuidigeSpeler()) {
-            geselecteerdePion = getEersteActievePionVanHuidigeSpeler();
-        }
     }
 
 
@@ -466,17 +421,6 @@ public class SahkkuModel {
         }
 
         return true;
-    }
-
-    private int berekenPositieVanVak(Pion pion, int rij, int kolom) {
-        int[][] pad = getPadVoorPion(pion);
-
-        for (int i = 0; i < pad.length; i++) {
-            if (pad[i][0] == rij && pad[i][1] == kolom) {
-                return i;
-            }
-        }
-        return -1;
     }
 
     public boolean voerGeselecteerdeZetUit() {
@@ -685,6 +629,7 @@ public class SahkkuModel {
             return;
         }
 
+        beurtScore = 0;
         huidigeBeurt = new Beurt(huidigSpel.getHuidigeSpeler(), huidigSpel);
         huidigeBeurt.startBeurt();
     }
@@ -702,6 +647,8 @@ public class SahkkuModel {
         } else if (speler == speler2) {
             laatsteBeurtTijdSpeler2 = huidigeBeurt.getDuurInSeconden();
         }
+
+        slaHuidigeBeurtOp();
     }
 
     public int getScoreSpeler1() {
@@ -716,6 +663,8 @@ public class SahkkuModel {
         if (pion == null || pion.getEigenaar() == null) {
             return;
         }
+
+        beurtScore += punten;
 
         if (pion.getEigenaar() == speler1) {
             scoreSpeler1 += punten;
@@ -880,12 +829,13 @@ public class SahkkuModel {
     }
 
     public void resetModusTimer() {
-        resterendeTimerSeconden = DEFAULT_TIMER_SECONDS;
-        timerActief = isTimerModus();
-    }
-
-    public void stopModusTimer() {
-        timerActief = false;
+        if (isTimerModus()) {
+            resterendeTimerSeconden = DEFAULT_TIMER_SECONDS;
+            timerActief = true;
+        } else {
+            resterendeTimerSeconden = 0;
+            timerActief = false;
+        }
     }
 
     public void tickModusTimer() {
@@ -909,10 +859,6 @@ public class SahkkuModel {
 
     public int getResterendeTimerSeconden() {
         return resterendeTimerSeconden;
-    }
-
-    public boolean isTimerActief() {
-        return timerActief;
     }
 
     public void verwerkTimerEinde() {
@@ -976,19 +922,53 @@ public class SahkkuModel {
             int gameModusIndex,
             int moeilijkheidIndex
     ) {
-        Speler speler1 = maakSpeler1(naamSpeler1);
-        Speler speler2 = maakSpeler2(naamSpeler2, tegenComputer, moeilijkheidIndex);
+        Speler speler1;
+        Speler speler2;
+
+        if (isDatabankBeschikbaar()) {
+            SpelerDAO spelerDAO = new SpelerDAO();
+
+            speler1 = spelerDAO.findOrCreate(formatteerNaam(naamSpeler1), SpelerType.MENS);
+            if (speler1 == null) {
+                speler1 = maakSpeler1(naamSpeler1);
+            }
+
+            if (tegenComputer) {
+                speler2 = spelerDAO.findOrCreate("Computer", SpelerType.COMPUTER);
+                if (speler2 == null) {
+                    speler2 = maakSpeler2(naamSpeler2, true, moeilijkheidIndex);
+                }
+                speler2.setMoeillikheidsgraad(bepaalMoeilijkheid(moeilijkheidIndex));
+            } else {
+                speler2 = spelerDAO.findOrCreate(formatteerNaam(naamSpeler2), SpelerType.MENS);
+                if (speler2 == null) {
+                    speler2 = maakSpeler2(naamSpeler2, false, moeilijkheidIndex);
+                }
+            }
+        } else {
+            speler1 = maakSpeler1(naamSpeler1);
+            speler2 = maakSpeler2(naamSpeler2, tegenComputer, moeilijkheidIndex);
+        }
 
         Speler startSpeler = bepaalStartSpeler(startSpelerIndex, speler1, speler2);
         Grootte bordGrootte = bepaalBordGrootte(bordGrootteIndex);
         Modus modus = bepaalModus(gameModusIndex);
-        Moeilijkheidsgraad moeilijkheid = bepaalMoeilijkheid(moeilijkheidIndex);
-
-        SpelerDAO spelerDAO = new SpelerDAO();
-        spelerDAO.create(speler1);
-        spelerDAO.create(speler2);
+        Moeilijkheidsgraad moeilijkheid = tegenComputer
+                ? bepaalMoeilijkheid(moeilijkheidIndex)
+                : null;
 
         startNieuwSpel(speler1, speler2, startSpeler, bordGrootte, modus, moeilijkheid);
+
+        if (isDatabankBeschikbaar()) {
+            this.huidigSpel.setDatum(java.time.LocalDate.now());
+            this.huidigSpel.setSpelTijd(java.time.LocalTime.now());
+
+            SpelDAO spelDAO = new SpelDAO();
+            spelDAO.create(this.huidigSpel, getLaatsteWorp(), getResterendeTimerSeconden());
+
+            slaSpelerSpelInfoOpBijNieuweGame();
+            slaSpelPionnenOpBijNieuweGame();
+        }
     }
 
     private Grootte bepaalBordGrootte(int bordGrootteIndex) {
@@ -1064,13 +1044,17 @@ public class SahkkuModel {
     public boolean isSpeler1AanZet() {
         return huidigSpel != null
                 && huidigSpel.isGestart()
-                && huidigSpel.getHuidigeSpeler() == speler1;
+                && huidigSpel.getHuidigeSpeler() != null
+                && speler1 != null
+                && huidigSpel.getHuidigeSpeler().getSpelerId() == speler1.getSpelerId();
     }
 
     public boolean isSpeler2AanZet() {
         return huidigSpel != null
                 && huidigSpel.isGestart()
-                && huidigSpel.getHuidigeSpeler() == speler2;
+                && huidigSpel.getHuidigeSpeler() != null
+                && speler2 != null
+                && huidigSpel.getHuidigeSpeler().getSpelerId() == speler2.getSpelerId();
     }
 
     public boolean isSpeler2Computer() {
@@ -1092,13 +1076,6 @@ public class SahkkuModel {
 
     public boolean heeftWinnaar() {
         return huidigSpel != null && huidigSpel.getGewonnenSpeler() != null;
-    }
-
-    public String getNaamWinnaar() {
-        if (!heeftWinnaar()) {
-            return "";
-        }
-        return huidigSpel.getGewonnenSpeler().getSpelerNaam();
     }
 
     public String getKoningStatusTekst() {
@@ -1455,6 +1432,365 @@ public class SahkkuModel {
         geselecteerdDoelKolom = oudeKolom;
 
         return geldig;
+    }
+
+
+    // DB koppeling met de code
+    private void slaSpelerSpelInfoOpBijNieuweGame() {
+        if (huidigSpel == null || huidigSpel.getSpelId() <= 0) {
+            return;
+        }
+
+        SpelerSpelInfoDAO spelerSpelInfoDAO = new SpelerSpelInfoDAO();
+
+        spelerSpelInfoDAO.create(
+                huidigSpel.getSpelId(),
+                speler1.getSpelerId(),
+                "ONBEKEND",
+                0,
+                0
+        );
+
+        spelerSpelInfoDAO.create(
+                huidigSpel.getSpelId(),
+                speler2.getSpelerId(),
+                "ONBEKEND",
+                0,
+                0
+        );
+    }
+
+    private void slaSpelPionnenOpBijNieuweGame() {
+        if (this.huidigSpel == null || this.huidigSpel.getSpelId() <= 0) {
+            return;
+        }
+
+        slaSpelPionnenOp();
+    }
+
+    public void slaSpelPionnenOp() {
+        if (!isDatabankBeschikbaar()) {
+            return;
+        }
+
+        if (huidigSpel == null || huidigSpel.getSpelId() <= 0) {
+            return;
+        }
+
+        if (speler1 == null || speler2 == null) {
+            return;
+        }
+
+        if (speler1.getSpelerId() <= 0 || speler2.getSpelerId() <= 0) {
+            return;
+        }
+
+        SpelPionDAO spelPionDAO = new SpelPionDAO();
+        List<SpelPion> pionStates = new ArrayList<>();
+
+        voegPionStatesToeVanSpeler(pionStates, speler1, "MANNEN");
+        voegPionStatesToeVanSpeler(pionStates, speler2, "VROUWEN");
+
+        spelPionDAO.vervangAllePionnenVanSpel(huidigSpel.getSpelId(), pionStates);
+    }
+
+    private void voegPionStatesToeVanSpeler(List<SpelPion> pionStates,
+                                            Speler speler,
+                                            String spelerGender) {
+        for (int i = 0; i < speler.getPionnen().size(); i++) {
+            Pion pion = speler.getPionnen().get(i);
+
+            Integer bordRij = pion.isStatus() ? pion.getRij() : null;
+            Integer bordKolom = pion.isStatus() ? pion.getKolom() : null;
+            Integer positieOpPad = pion.getPositie() >= 0 ? pion.getPositie() : null;
+
+            pionStates.add(new SpelPion(
+                    speler.getSpelerId(),
+                    i,
+                    pion.getPionType().name(),
+                    String.valueOf(pion.getLooprichting()),
+                    spelerGender,
+                    bordRij,
+                    bordKolom,
+                    positieOpPad,
+                    pion.isStatus(),
+                    pion.isUitSpel(),
+                    pion.isBestuurtKoning()
+            ));
+        }
+    }
+
+    private void slaHuidigeSpelStatusOp(String spelStatus) {
+        if (huidigSpel == null || huidigSpel.getSpelId() <= 0) {
+            return;
+        }
+
+        SpelDAO spelDAO = new SpelDAO();
+
+        Integer huidigeSpelerId = null;
+        if (huidigSpel.getHuidigeSpeler() != null) {
+            huidigeSpelerId = huidigSpel.getHuidigeSpeler().getSpelerId();
+        }
+
+        Integer gewonnenSpelerId = null;
+        if (huidigSpel.getGewonnenSpeler() != null) {
+            gewonnenSpelerId = huidigSpel.getGewonnenSpeler().getSpelerId();
+        }
+
+        spelDAO.updateSpelStatus(
+                huidigSpel.getSpelId(),
+                spelStatus,
+                huidigeSpelerId,
+                getLaatsteWorp(),
+                getResterendeTimerSeconden(),
+                gewonnenSpelerId
+        );
+
+        slaSpelPionnenOp();
+        updateSpelerSpelInfo();
+    }
+
+    private void updateSpelerSpelInfo() {
+        if (!isDatabankBeschikbaar()) {
+            return;
+        }
+
+        if (huidigSpel == null || huidigSpel.getSpelId() <= 0) {
+            return;
+        }
+
+        SpelerSpelInfoDAO dao = new SpelerSpelInfoDAO();
+
+        dao.update(
+                huidigSpel.getSpelId(),
+                speler1.getSpelerId(),
+                "MANNEN",
+                scoreSpeler1,
+                laatsteBeurtTijdSpeler1
+        );
+
+        dao.update(
+                huidigSpel.getSpelId(),
+                speler2.getSpelerId(),
+                "VROUWEN",
+                scoreSpeler2,
+                laatsteBeurtTijdSpeler2
+        );
+    }
+
+    public void voltooiHuidigSpel() {
+        if (!isDatabankBeschikbaar()) {
+            return;
+        }
+
+        if (huidigSpel == null || huidigSpel.getSpelId() <= 0) {
+            return;
+        }
+
+        stopEnBewaarHuidigeBeurt();
+        slaHuidigeSpelStatusOp("VOLTOOID");
+    }
+
+    public boolean laadOpgeslagenSpel(int spelId) {
+        if (!isDatabankBeschikbaar()) {
+            return false;
+        }
+
+        SpelDAO spelDAO = new SpelDAO();
+        SpelerDAO spelerDAO = new SpelerDAO();
+        SpelerSpelInfoDAO spelerSpelInfoDAO = new SpelerSpelInfoDAO();
+        SpelPionDAO spelPionDAO = new SpelPionDAO();
+
+        Spel opgeslagenSpel = spelDAO.findById(spelId);
+        if (opgeslagenSpel == null) {
+            return false;
+        }
+
+        int startSpelerId = spelDAO.getStartSpelerId(spelId);
+        int huidigeSpelerId = spelDAO.getHuidigeSpelerId(spelId);
+
+        if (startSpelerId <= 0 || huidigeSpelerId <= 0) {
+            return false;
+        }
+
+        List<SpelPion> pionStates = spelPionDAO.findBySpelId(spelId);
+        if (pionStates == null || pionStates.isEmpty()) {
+            return false;
+        }
+
+        int speler1Id = spelerSpelInfoDAO.findSpelerIdBySpelIdEnGender(spelId, "MAN");
+        int speler2Id = spelerSpelInfoDAO.findSpelerIdBySpelIdEnGender(spelId, "VROUW");
+
+        if (speler1Id <= 0 || speler2Id <= 0) {
+            return false;
+        }
+
+        Speler geladenSpeler1 = spelerDAO.findById(speler1Id);
+        Speler geladenSpeler2 = spelerDAO.findById(speler2Id);
+
+        if (geladenSpeler1 == null || geladenSpeler2 == null) {
+            return false;
+        }
+
+        geladenSpeler1.getPionnen().clear();
+        geladenSpeler2.getPionnen().clear();
+
+        this.speler1 = geladenSpeler1;
+        this.speler2 = geladenSpeler2;
+        this.huidigSpel = opgeslagenSpel;
+        this.bordGrootte = opgeslagenSpel.getBordGrootte();
+        this.modus = opgeslagenSpel.getModus();
+        this.moeilijkheidsgraad = opgeslagenSpel.getMoeilijkheid();
+
+        Speler echteStartSpeler;
+        if (geladenSpeler1.getSpelerId() == startSpelerId) {
+            echteStartSpeler = geladenSpeler1;
+        } else if (geladenSpeler2.getSpelerId() == startSpelerId) {
+            echteStartSpeler = geladenSpeler2;
+        } else {
+            return false;
+        }
+
+        Speler echteHuidigeSpeler;
+        if (geladenSpeler1.getSpelerId() == huidigeSpelerId) {
+            echteHuidigeSpeler = geladenSpeler1;
+        } else if (geladenSpeler2.getSpelerId() == huidigeSpelerId) {
+            echteHuidigeSpeler = geladenSpeler2;
+        } else {
+            return false;
+        }
+
+        this.huidigSpel.setSpeler1(this.speler1);
+        this.huidigSpel.setSpeler2(this.speler2);
+        this.huidigSpel.setStartSpeler(echteStartSpeler);
+        this.huidigSpel.setHuidigeSpeler(echteHuidigeSpeler);
+        this.huidigSpel.startSpel();
+
+        int laatsteWorp = spelDAO.getLaatsteWorp(spelId);
+        this.dobbelsteenworp = new Dobbelsteenworp();
+        this.dobbelsteenworp.setWillekeurigeGetal(laatsteWorp);
+
+        this.worpBeschikbaar = laatsteWorp > 0;
+        this.heeftGedobbeldDezeBeurt = laatsteWorp > 0;
+
+        this.resterendeTimerSeconden = spelDAO.getResterendeTimerSeconden(spelId);
+        this.timerActief = isTimerModus() && !isTimerVerlopen();
+
+        this.scoreSpeler1 = 0;
+        this.scoreSpeler2 = 0;
+        this.laatsteBeurtTijdSpeler1 = 0;
+        this.laatsteBeurtTijdSpeler2 = 0;
+
+        initialiseerKoning();
+        laadPionnenUitState(pionStates);
+
+        String[] speler1Info = spelerSpelInfoDAO.findBySpelIdEnSpelerId(spelId, this.speler1.getSpelerId());
+        String[] speler2Info = spelerSpelInfoDAO.findBySpelIdEnSpelerId(spelId, this.speler2.getSpelerId());
+
+        if (speler1Info != null) {
+            this.scoreSpeler1 = Integer.parseInt(speler1Info[1]);
+            this.laatsteBeurtTijdSpeler1 = Integer.parseInt(speler1Info[2]);
+        }
+
+        if (speler2Info != null) {
+            this.scoreSpeler2 = Integer.parseInt(speler2Info[1]);
+            this.laatsteBeurtTijdSpeler2 = Integer.parseInt(speler2Info[2]);
+        }
+
+        this.geselecteerdePion = null;
+        resetGeselecteerdDoelvak();
+        this.huidigeBeurt = null;
+
+        if (!this.heeftGedobbeldDezeBeurt) {
+            startNieuweBeurt();
+        }
+
+        return true;
+    }
+
+
+    public List<String[]> getOnvoltooideSpellen() {
+        SpelDAO spelDAO = new SpelDAO();
+        return spelDAO.findPausedGames();
+    }
+
+
+    private void laadPionnenUitState(java.util.List<SpelPion> pionStates) {
+        verwijderKoningClaimVanAllePionnen();
+
+        for (SpelPion state : pionStates) {
+            Pion pion = new Pion();
+            pion.setEigenaar(state.getSpelerId() == speler1.getSpelerId() ? speler1 : speler2);
+            pion.setPionType(PionType.valueOf(state.getPionType()));
+
+            if (state.isActief()) {
+                pion.setStatus(true);
+            } else {
+                pion.deactiveerPion();
+            }
+
+            pion.setUitSpel(state.isUitSpel());
+
+            if (state.getLooprichtingPion() != null && !state.getLooprichtingPion().isEmpty()) {
+                pion.setLooprichting(state.getLooprichtingPion().charAt(0));
+            }
+
+            pion.setPositie(state.getPositieOpPad() == null ? -1 : state.getPositieOpPad());
+            pion.setRij(state.getBordRij() == null ? -1 : state.getBordRij());
+            pion.setKolom(state.getBordKolom() == null ? -1 : state.getBordKolom());
+
+            if (state.isBestuurtKoning()) {
+                pion.claimKoning();
+            }
+
+            if (pion.getEigenaar() == speler1) {
+                speler1.voegPionToe(pion);
+            } else {
+                speler2.voegPionToe(pion);
+            }
+        }
+    }
+
+    public void slaHuidigSpelOpEnPauzeer() {
+        if (!isDatabankBeschikbaar()) {
+            return;
+        }
+
+        if (huidigSpel == null || huidigSpel.getSpelId() <= 0) {
+            return;
+        }
+
+        if (!huidigSpel.isGestart()) {
+            return;
+        }
+
+        if (huidigSpel.getGewonnenSpeler() != null) {
+            return;
+        }
+
+        stopEnBewaarHuidigeBeurt();
+        huidigSpel.setDatum(java.time.LocalDate.now());
+        huidigSpel.setSpelTijd(java.time.LocalTime.now());
+
+        slaHuidigeSpelStatusOp("GEPAUZEERD");
+    }
+
+    private void slaHuidigeBeurtOp() {
+        if (huidigSpel == null || huidigSpel.getSpelId() <= 0) {
+            return;
+        }
+
+        if (huidigeBeurt == null || huidigeBeurt.getHuidigeSpeler() == null) {
+            return;
+        }
+
+        BeurtDAO beurtDAO = new BeurtDAO();
+        beurtDAO.create(
+                huidigSpel.getSpelId(),
+                huidigeBeurt.getHuidigeSpeler().getSpelerId(),
+                huidigeBeurt.getDuurInSeconden(),
+                beurtScore
+        );
     }
 
 }

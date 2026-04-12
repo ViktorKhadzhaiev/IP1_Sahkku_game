@@ -1,6 +1,6 @@
 package com.kdg.sahkku.view.leaderbord;
 
-import com.kdg.sahkku.dao.leaderbordDAO;
+import com.kdg.sahkku.dao.LeaderbordDAO;
 import com.kdg.sahkku.model.Leaderbord;
 import com.kdg.sahkku.model.SahkkuModel;
 import com.kdg.sahkku.model.Sorteren;
@@ -86,7 +86,7 @@ public class LeaderbordPresenter {
     }
 
     private ArrayList<Leaderbord> getLeaderbord() {
-        leaderbordDAO dao = new leaderbordDAO();
+        LeaderbordDAO dao = new LeaderbordDAO();
 
         ResultSet resultSet = dao.getLeaderbordData();
 

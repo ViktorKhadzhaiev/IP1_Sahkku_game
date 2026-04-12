@@ -6,39 +6,33 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
     public Connection getConnection() {
-        Connection connection = null;
         DriverManager.setLoginTimeout(1);
 
         try {
-            connection = DriverManager.getConnection(
+            return DriverManager.getConnection(
                     "jdbc:postgresql://10.134.177.63:5432/game?connectTimeout=1&socketTimeout=1",
                     "game",
                     "7sur7"
             );
-            System.out.println("Verbinding met een databank is gelukt!");
         } catch (SQLException e) {
             System.err.println("Verbinding met een databank is NIET gelukt");
             System.err.println(e.getMessage());
+            return null;
         }
-
-        return connection;
     }
 
-    public boolean isDatabaseBeschikbaar() {
-        Connection connection = null;
 
-        try {
-            connection = getConnection();
-            return connection !=null;
-        } finally {
-            if (connection != null) {
-                try {
-                    connection.close();
-                } catch (SQLException e) {
-                    System.err.println("Sluiten van databankconnectie mislukt.");
-                    System.out.println(e.getMessage());
-                }
+    public boolean isDatabaseBeschikbaar() {
+        try (Connection connection = getConnection()) {
+            boolean beschikbaar = connection != null;
+            if (beschikbaar) {
+                System.out.println("Verbinding met een databank is gelukt!");
             }
+            return beschikbaar;
+        } catch (SQLException e) {
+            System.err.println("Sluiten van databankconnectie mislukt.");
+            System.err.println(e.getMessage());
+            return false;
         }
     }
 

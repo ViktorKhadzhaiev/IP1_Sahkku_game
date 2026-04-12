@@ -4,10 +4,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class leaderbordDAO {
+public class LeaderbordDAO {
     private final DatabaseConnection databaseConnection;
 
-    public leaderbordDAO() {
+    public LeaderbordDAO() {
         this.databaseConnection = new DatabaseConnection();
     }
 

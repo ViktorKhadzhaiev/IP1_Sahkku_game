@@ -3,6 +3,8 @@ package com.kdg.sahkku.view.bord;
 import com.kdg.sahkku.model.SahkkuModel;
 import com.kdg.sahkku.view.spelregels.SpelregelsPresenter;
 import com.kdg.sahkku.view.spelregels.SpelregelsView;
+import com.kdg.sahkku.view.startScherm.StartPresenter;
+import com.kdg.sahkku.view.startScherm.StartView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -27,7 +29,11 @@ public class BordPresenter {
         addEventHandlers();
         startModusTimerAlsNodig();
         updateView();
-        Platform.runLater(() -> verwerkComputerBeurtAlsNodig());
+
+        Platform.runLater(() -> {
+            addWindowEventHandlers();
+            verwerkComputerBeurtAlsNodig();
+        });
     }
 
     private void addEventHandlers() {
@@ -52,7 +58,12 @@ public class BordPresenter {
             @Override
             public void handle(ActionEvent actionEvent) {
                 stopModusTimerAlsNodig();
-                //ToDo: connectie met databank + spel opslaan
+                model.slaHuidigSpelOpEnPauzeer();
+
+                StartView startView = new StartView();
+                new StartPresenter(model, startView);
+                view.getScene().setRoot(startView);
+                startView.getScene().getWindow().sizeToScene();
             }
         });
 
@@ -217,7 +228,17 @@ public class BordPresenter {
 
     public void addWindowEventHandlers() {
 // Window event handlers (anon. inner klassen)
-// Koppeling via bordView.getScene().getWindow()
+// Koppeling via view.getScene().getWindow()
+
+        // spel op pauze zetten als op X wordt geklikt
+        if (view.getScene() == null || view.getScene().getWindow() == null) {
+            return;
+        }
+
+        view.getScene().getWindow().setOnCloseRequest(event -> {
+            stopModusTimerAlsNodig();
+            model.slaHuidigSpelOpEnPauzeer();
+        });
     }
 
     private void updateDobbelKnoppen() {
@@ -304,6 +325,7 @@ public class BordPresenter {
         }
 
         model.verwerkTimerEinde();
+        model.voltooiHuidigSpel();
         stopModusTimerAlsNodig();
 
         if (model.getModus() == com.kdg.sahkku.model.Modus.TIME_RUN
@@ -337,8 +359,9 @@ public class BordPresenter {
         model.voerGeselecteerdeZetUit();
         model.stopEnBewaarHuidigeBeurt();
 
-        if (model.getHuidigSpel().isGestart()
-                && model.getHuidigSpel().getGewonnenSpeler() == null) {
+        if (model.heeftWinnaar()) {
+            model.voltooiHuidigSpel();
+        } else if (model.getHuidigSpel().isGestart()) {
             model.getHuidigSpel().wisselVanSpeler();
             model.resetDobbelStatusVoorNieuweBeurt();
             model.startNieuweBeurt();

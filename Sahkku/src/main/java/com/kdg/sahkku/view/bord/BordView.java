@@ -54,7 +54,7 @@ public class BordView extends BorderPane {
         //boven
         btnSpelregels = new Button("Spelregels");
         lblSahkku = new Label("Sáhkku");
-        btnStoppen = new Button("Opslaan en Stoppen");
+        btnStoppen = new Button("Opslaan/pauzeren en stoppen");
         //speler1
         lblSpeler1 = new Label("speler2");
         lblScoreSpeler1 = new Label("Score: 0");
