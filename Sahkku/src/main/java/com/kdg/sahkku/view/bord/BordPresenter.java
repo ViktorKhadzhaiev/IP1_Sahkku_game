@@ -42,7 +42,7 @@ public class BordPresenter {
             public void handle(ActionEvent actionEvent) {
 
                 SpelregelsView srview = new SpelregelsView();
-                SpelregelsPresenter rpresenter = new SpelregelsPresenter(model, srview);
+                new SpelregelsPresenter(model, srview);
                 Stage srStage = new Stage();
                 srStage.initOwner(view.getScene().getWindow());
                 srStage.initModality(Modality.APPLICATION_MODAL);
@@ -312,29 +312,6 @@ public class BordPresenter {
     private void stopModusTimerAlsNodig() {
         if (modusTimerTimeline != null) {
             modusTimerTimeline.stop();
-        }
-    }
-
-    private void controleerTimerEindeEnStopSpel() {
-        if (!model.isTimerModus()) {
-            return;
-        }
-
-        if (!model.isTimerVerlopen()) {
-            return;
-        }
-
-        model.verwerkTimerEinde();
-        model.voltooiHuidigSpel();
-        stopModusTimerAlsNodig();
-
-        if (model.getModus() == com.kdg.sahkku.model.Modus.TIME_RUN
-                && model.getHuidigSpel().getGewonnenSpeler() == null) {
-            view.setWinnaarTekst("Gelijkspel");
-        } else if (model.getHuidigSpel().getGewonnenSpeler() != null) {
-            view.setWinnaarTekst("Winnaar: " + model.getHuidigSpel().getGewonnenSpeler().getSpelerNaam());
-        } else {
-            view.setWinnaarTekst("Geen winnaar");
         }
     }
 

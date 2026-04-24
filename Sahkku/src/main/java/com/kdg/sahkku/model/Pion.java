@@ -1,61 +1,25 @@
 package com.kdg.sahkku.model;
 
 public class Pion {
-    private int pionId;
     private Speler eigenaar;
     private PionType pionType;
     private char looprichting; // l=links r=rechts d=onder u=boven
-    private Gender gender;
     private boolean status;
     private boolean uitSpel;
     private boolean bestuurtKoning;
     private int positie;
     private int rij;
     private int kolom;
-    private Vak vak;
 
     public Pion() {
-    }
-
-    public int getPionId() {
-        return pionId;
     }
 
     public Speler getEigenaar() {
         return eigenaar;
     }
 
-    public boolean isKoning() {
-        if (pionType == PionType.KONING) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
     public char getLooprichting() {
         return looprichting;
-    }
-
-    public Gender getGender() {
-        return gender;
-    }
-
-    public boolean status() {
-        return status;
-    }
-
-
-    public Vak getVak() {
-        return vak;
-    }
-
-    public void setGender(Gender gender) {
-        this.gender = gender;
-    }
-
-    public void setPionId(int pionId) {
-        this.pionId = pionId;
     }
 
     public void setEigenaar(Speler eigenaar) {
@@ -110,10 +74,6 @@ public class Pion {
         return bestuurtKoning;
     }
 
-    public void setBestuurtKoning(boolean bestuurtKoning) {
-        this.bestuurtKoning = bestuurtKoning;
-    }
-
     public boolean isUitSpel() {
         return uitSpel;
     }
@@ -121,31 +81,6 @@ public class Pion {
     public void setUitSpel(boolean uitSpel) {
         this.uitSpel = uitSpel;
     }
-
-    public void verplaats(int aantalVakjes) {
-        if (!status) {
-            return;
-        }
-
-        if (looprichting == 'R') {
-            positie += aantalVakjes;
-        } else {
-            positie -= aantalVakjes;
-        }
-
-        if (positie < 0) {
-            positie = 0;
-        }
-    }
-
-    public void wijzigRichting() {
-        if (looprichting == 'L') {
-            looprichting = 'R';
-        } else {
-            looprichting = 'L';
-        }
-    }
-
 
     public void activeerPion() {
         this.status = true;

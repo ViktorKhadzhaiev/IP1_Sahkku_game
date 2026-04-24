@@ -7,7 +7,6 @@ public class Speler {
     private int spelerId;
     private String spelerNaam;
     private SpelerType spelerType;
-    private Gender spelerGender;
     private Moeilijkheidsgraad moeillikheidsgraad;
     private List<Pion> pionnen;
 
@@ -33,21 +32,9 @@ public class Speler {
         return spelerNaam;
     }
 
-    public void setSpelerNaam(String spelerNaam) {
-        if (spelerNaam == null || spelerNaam.trim().isEmpty()) {
-            throw new IllegalArgumentException("Speler naam mag niet leeg zijn!");
-        }
-
-        this.spelerNaam = spelerNaam;
-    }
-
     public SpelerType getSpelerType() {
         return spelerType;
     }
-
-    public Gender getSpelerGender() {return spelerGender;}
-
-    public void setSpelerGender(Gender spelerGender) {this.spelerGender = spelerGender;}
 
     public void setSpelerType(SpelerType spelerType) {
         this.spelerType = spelerType;
@@ -60,14 +47,6 @@ public class Speler {
     public List<Pion> getPionnen() {
         return pionnen;
     }
-
-    //public Beurt doeBeurt(){}
-
-    /*public int berekenTotaleScore(){
-        return
-    }*/
-
-    public void updateStatistieken(){}
 
     public void voegPionToe(Pion pion){
         pionnen.add(pion);
