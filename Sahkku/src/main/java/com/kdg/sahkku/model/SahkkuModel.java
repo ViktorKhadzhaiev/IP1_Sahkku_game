@@ -5,6 +5,18 @@ import com.kdg.sahkku.dao.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Beheert de volledige speltoestand van Sáhkku.
+ *
+ * <p>Deze klasse is het centrale model van de applicatie. Deze bevat alle logica van de game.
+ * Ze houdt de spelers, pionnen, gameInstellingen, score, beurt,
+ * timer en koningstatus bij.
+ *
+ * <p>Daarnaast bevat deze klasse de belangrijkste spelregels,
+ * zoals het valideren en uitvoeren van zetten, het bepalen van een winnaar,
+ * het verwerken van computerbeurten en het opslaan of laden van spellen
+ * via de databank.
+ */
 public class SahkkuModel {
     private Speler speler1;
     private Speler speler2;
@@ -13,7 +25,7 @@ public class SahkkuModel {
     private Moeilijkheidsgraad moeilijkheidsgraad;
     private Spel huidigSpel;
     private Dobbelsteenworp dobbelsteenworp;
-    private boolean databankBeschikbaar;
+    private final boolean databankBeschikbaar;
     private boolean worpBeschikbaar;
     private boolean heeftGedobbeldDezeBeurt;
     private int geselecteerdDoelRij = -1;
@@ -46,6 +58,26 @@ public class SahkkuModel {
         this.timerActief = false;
     }
 
+    /**
+     * Start een nieuw Sáhkku spel met de opgegeven spelers en gameInstellingen.
+     *
+     * <p>Deze methode initialiseert de volledige speltoestand opnieuw. Ze:
+     * <ul>
+     *     <li>stelt de spelers en instellingen in,</li>
+     *     <li>reset score, beurtinformatie en worpstatus,</li>
+     *     <li>maakt een nieuw {@link Spel}object aan,</li>
+     *     <li>initialiseert de startpionnen en de koning,</li>
+     *     <li>reset eventueel de timer,</li>
+     *     <li>en start de eerste beurt van de gekozen startspeler.</li>
+     * </ul>
+     *
+     * @param speler1 de eerste speler
+     * @param speler2 de tweede speler
+     * @param startSpeler de speler die het spel mag beginnen
+     * @param bordGrootte de gekozen bordgrootte
+     * @param modus de gekozen spelmodus
+     * @param moeilijkheidsgraad de gekozen moeilijkheidsgraad; kan {@code null} zijn bij een spel zonder computertegenstander
+     */
     public void startNieuwSpel(Speler speler1,
                                Speler speler2,
                                Speler startSpeler,
@@ -304,6 +336,20 @@ public class SahkkuModel {
         geselecteerdDoelKolom = -1;
     }
 
+    /**
+     * Controleert of de momenteel geselecteerde zet geldig is.
+     *
+     * <p>Een zet is alleen geldig als:
+     * <ul>
+     *     <li>er een worp beschikbaar is,</li>
+     *     <li>er een pion geselecteerd is,</li>
+     *     <li>er een doelvak geselecteerd is,</li>
+     *     <li>de geselecteerde pion van de huidige speler is,</li>
+     *     <li>en de zet voldoet aan de activatie- of verplaatsingsregels.</li>
+     * </ul>
+     *
+     * @return {@code true} als de geselecteerde zet geldig is, anders {@code false}
+     */
     public boolean isGeldigeZet() {
         if (!worpBeschikbaar) {
             return false;
@@ -363,6 +409,20 @@ public class SahkkuModel {
         return geselecteerdDoelRij == verwachteRij && geselecteerdDoelKolom == verwachteKolom;
     }
 
+    /**
+     * Voert de geselecteerde zet uit indien die geldig is.
+     *
+     * <p>Bij een geldige zet wordt:
+     * <ul>
+     *     <li>een pion geactiveerd of verplaatst,</li>
+     *     <li>de score aangepast indien nodig,</li>
+     *     <li>de koningclaim gecontroleerd,</li>
+     *     <li>een eventuele winnaar verwerkt,</li>
+     *     <li>en de huidige worp verbruikt.</li>
+     * </ul>
+     *
+     * @return {@code true} als de zet succesvol werd uitgevoerd, anders {@code false}
+     */
     public boolean voerGeselecteerdeZetUit() {
         if (!isGeldigeZet()) {
             return false;
@@ -843,6 +903,20 @@ public class SahkkuModel {
         return null;
     }
 
+    /**
+     * Start een nieuw spel op basis van de gekozen gameInstellingen.
+     *
+     * <p>Deze methode maakt of hergebruikt spelers, bepaalt de gekozen gameInstellingen,
+     * start het nieuwe spel en slaat het indien mogelijk ook meteen op in de databank.
+     *
+     * @param naamSpeler1 de ingevoerde naam van speler 1
+     * @param naamSpeler2 de ingevoerde naam van speler 2 of de computertegenstander
+     * @param tegenComputer geeft aan of speler 2 een computer is
+     * @param startSpelerIndex index van de gekozen startspeler
+     * @param bordGrootteIndex index van de gekozen bordgrootte
+     * @param gameModusIndex index van de gekozen spelmodus
+     * @param moeilijkheidIndex index van de gekozen moeilijkheidsgraad
+     */
     public void startNieuwSpelVanuitInstellingen(
             String naamSpeler1,
             String naamSpeler2,
@@ -1049,38 +1123,31 @@ public class SahkkuModel {
 
     public String[] getStatistiekVeroveringTeksten(String spelerNaam) {
         StatistiekDAO statistiekDAO = new StatistiekDAO();
-        return statistiekDAO.getStatistiekTekstenVoorSpelerEnModus(spelerNaam, "VEROVERING");
+        return statistiekDAO.getStatistiekTekstenVoorSpelerEnModus(spelerNaam, Modus.VEROVERING.name());
     }
 
     public String[] getStatistiekKingsQuestTeksten(String spelerNaam) {
         StatistiekDAO statistiekDAO = new StatistiekDAO();
-        return statistiekDAO.getStatistiekTekstenVoorSpelerEnModus(spelerNaam, "KINGS_QUEST");
+        return statistiekDAO.getStatistiekTekstenVoorSpelerEnModus(spelerNaam, Modus.KINGS_QUEST.name());
     }
 
     public String[] getStatistiekTimeRunTeksten(String spelerNaam) {
         StatistiekDAO statistiekDAO = new StatistiekDAO();
-        return statistiekDAO.getStatistiekTekstenVoorSpelerEnModus(spelerNaam, "TIME_RUN");
+        return statistiekDAO.getStatistiekTekstenVoorSpelerEnModus(spelerNaam, Modus.TIME_RUN.name());
     }
 
-    // tegen computer AI speler
-    private boolean isComputerZetGeldig(Pion pion, int rij, int kolom) {
-        Pion oudePion = geselecteerdePion;
-        int oudeRij = geselecteerdDoelRij;
-        int oudeKolom = geselecteerdDoelKolom;
-
-        geselecteerdePion = pion;
-        geselecteerdDoelRij = rij;
-        geselecteerdDoelKolom = kolom;
-
-        boolean geldig = isGeldigeZet();
-
-        geselecteerdePion = oudePion;
-        geselecteerdDoelRij = oudeRij;
-        geselecteerdDoelKolom = oudeKolom;
-
-        return geldig;
-    }
-
+    /**
+     * Verwerkt automatisch de beurt van de computertegenstander.
+     *
+     * <p>De computer gooit eerst de dobbelstenen en probeert daarna:
+     * <ol>
+     *     <li>een inactieve pion te activeren als de worp gelijk is aan 1,</li>
+     *     <li>anders een eerste geldige verplaatsing uit te voeren,</li>
+     *     <li>of de beurt over te slaan als er geen geldige zet mogelijk is.</li>
+     * </ol>
+     *
+     * @return {@code true} als de computerbeurt verwerkt werd, anders {@code false}
+     */
     public boolean verwerkComputerBeurt() {
         if (huidigSpel == null || !huidigSpel.isGestart() || !isHuidigeSpelerComputer()) {
             return false;
@@ -1248,7 +1315,7 @@ public class SahkkuModel {
         spelerSpelInfoDAO.create(
                 huidigSpel.getSpelId(),
                 speler1.getSpelerId(),
-                "ONBEKEND",
+                Gender.MANNEN.name(),
                 0,
                 0
         );
@@ -1256,7 +1323,7 @@ public class SahkkuModel {
         spelerSpelInfoDAO.create(
                 huidigSpel.getSpelId(),
                 speler2.getSpelerId(),
-                "ONBEKEND",
+                Gender.VROUWEN.name(),
                 0,
                 0
         );
@@ -1290,8 +1357,8 @@ public class SahkkuModel {
         SpelPionDAO spelPionDAO = new SpelPionDAO();
         List<SpelPion> pionStates = new ArrayList<>();
 
-        voegPionStatesToeVanSpeler(pionStates, speler1, "MANNEN");
-        voegPionStatesToeVanSpeler(pionStates, speler2, "VROUWEN");
+        voegPionStatesToeVanSpeler(pionStates, speler1, Gender.MANNEN.name());
+        voegPionStatesToeVanSpeler(pionStates, speler2, Gender.VROUWEN.name());
 
         spelPionDAO.vervangAllePionnenVanSpel(huidigSpel.getSpelId(), pionStates);
     }
@@ -1366,7 +1433,7 @@ public class SahkkuModel {
         dao.update(
                 huidigSpel.getSpelId(),
                 speler1.getSpelerId(),
-                "MANNEN",
+                Gender.MANNEN.name(),
                 scoreSpeler1,
                 laatsteBeurtTijdSpeler1
         );
@@ -1374,7 +1441,7 @@ public class SahkkuModel {
         dao.update(
                 huidigSpel.getSpelId(),
                 speler2.getSpelerId(),
-                "VROUWEN",
+                Gender.VROUWEN.name(),
                 scoreSpeler2,
                 laatsteBeurtTijdSpeler2
         );
@@ -1393,6 +1460,19 @@ public class SahkkuModel {
         slaHuidigeSpelStatusOp("VOLTOOID");
     }
 
+    /**
+     * Laadt een opgeslagen spel uit de databank.
+     *
+     * <p>Deze methode haalt een gepauzeerd spel op met het gegeven spelId.
+     * Ze zet daarna alle belangrijke spelgegevens terug juist, zoals:
+     * de spelers, de pionnen, de score, de timer en wie aan de beurt is.
+     *
+     * <p>Als de databank niet werkt of de gegevens niet volledig zijn,
+     * dan wordt het spel niet geladen.
+     *
+     * @param spelId het ID van het spel
+     * @return true als het spel geladen is, anders false
+     */
     public boolean laadOpgeslagenSpel(int spelId) {
         if (!isDatabankBeschikbaar()) {
             return false;
@@ -1420,8 +1500,8 @@ public class SahkkuModel {
             return false;
         }
 
-        int speler1Id = spelerSpelInfoDAO.findSpelerIdBySpelIdEnGender(spelId, "MAN");
-        int speler2Id = spelerSpelInfoDAO.findSpelerIdBySpelIdEnGender(spelId, "VROUW");
+        int speler1Id = spelerSpelInfoDAO.findSpelerIdBySpelIdEnGender(spelId, Gender.MANNEN.name());
+        int speler2Id = spelerSpelInfoDAO.findSpelerIdBySpelIdEnGender(spelId, Gender.VROUWEN.name());
 
         if (speler1Id <= 0 || speler2Id <= 0) {
             return false;
@@ -1546,6 +1626,16 @@ public class SahkkuModel {
         }
     }
 
+    /**
+     * Slaat het huidige spel op met status {@code GEPAUZEERD}.
+     *
+     * <p>Deze methode wordt gebruikt wanneer een speler het spel tijdelijk wil onderbreken.
+     * Ze stopt eerst de huidige beurt, werkt datum en tijd bij, en bewaart daarna de
+     * spelstatus in de databank zodat het spel later verder gespeeld kan worden.
+     *
+     * <p>Als er geen databankverbinding is, het spel niet geldig is, of het spel al
+     * afgelopen is, gebeurt er niets.
+     */
     public void slaHuidigSpelOpEnPauzeer() {
         if (!isDatabankBeschikbaar()) {
             return;
@@ -1587,5 +1677,4 @@ public class SahkkuModel {
                 beurtScore
         );
     }
-
 }

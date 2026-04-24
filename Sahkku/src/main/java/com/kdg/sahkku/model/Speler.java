@@ -5,10 +5,10 @@ import java.util.List;
 
 public class Speler {
     private int spelerId;
-    private String spelerNaam;
+    private final String spelerNaam;
     private SpelerType spelerType;
     private Moeilijkheidsgraad moeillikheidsgraad;
-    private List<Pion> pionnen;
+    private final List<Pion> pionnen;
 
 
     public Speler(String spelerNaam) {

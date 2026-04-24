@@ -3,13 +3,13 @@ package com.kdg.sahkku.model;
 import java.time.LocalTime;
 
 public class Leaderbord {
-    private String speler;
-    private Integer spellenGespeeld;
-    private Integer totaalScore;
-    private Integer gewonnen;
-    private LocalTime totaalGespeeld;
-    private LocalTime gemTijdZet;
-    private double gemZetten;
+    private final String speler;
+    private final Integer spellenGespeeld;
+    private final Integer totaalScore;
+    private final Integer gewonnen;
+    private final LocalTime totaalGespeeld;
+    private final LocalTime gemTijdZet;
+    private final double gemZetten;
 
     public Leaderbord(String speler, Integer spellenGespeeld, Integer totaalScore, Integer gewonnen, LocalTime totaalGespeeld, double gemZetten, LocalTime gemTijdZet) {
         this.speler = speler;

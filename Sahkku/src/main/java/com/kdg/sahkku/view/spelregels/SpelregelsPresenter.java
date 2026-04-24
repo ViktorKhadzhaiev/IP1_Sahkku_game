@@ -4,8 +4,8 @@ import com.kdg.sahkku.model.SahkkuModel;
 import javafx.stage.Stage;
 
 public class SpelregelsPresenter {
-    private SahkkuModel model;
-    private SpelregelsView view;
+    private final SahkkuModel model;
+    private final SpelregelsView view;
 
     public SpelregelsPresenter(SahkkuModel model, SpelregelsView view) {
         this.view = view;

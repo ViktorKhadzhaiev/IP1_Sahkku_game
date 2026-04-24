@@ -13,8 +13,8 @@ import javafx.event.EventHandler;
 
 public class GameInstellingenPresenter {
     // attributen zijn altijd model en view
-    private SahkkuModel model;
-    private GameInstellingenView view;
+    private final SahkkuModel model;
+    private final GameInstellingenView view;
 
     // constructor
     public GameInstellingenPresenter(SahkkuModel model, GameInstellingenView view) {

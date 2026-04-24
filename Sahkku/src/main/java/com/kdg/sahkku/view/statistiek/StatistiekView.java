@@ -17,7 +17,7 @@ public class StatistiekView extends BorderPane {
     private Button btnTerug;
     private Button btnLeaderbord;
     private ComboBox<String> listSpelers;
-    private ObservableList<String> retrieveSpelersList = FXCollections.observableArrayList();
+    private final ObservableList<String> retrieveSpelersList = FXCollections.observableArrayList();
     private Label lblVerovering;
     private Label lblKingsQuest;
     private Label lblTimeRun;
