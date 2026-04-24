@@ -1,14 +1,14 @@
 package com.kdg.sahkku.model;
 
 public enum Sorteren {
-        Naam,
-        TotaalScore,
-        Gespeeld,
-        Gewonnen,
-        Verloren,
-        WinPercentage,
-        TotaleSpeeltijd,
-        GemZetten,
-        GemTijdZet
+        NAAM,
+        TOTAAL_SCORE,
+        GESPEELD,
+        GEWONNEN,
+        VERLOREN,
+        WIN_PERCENTAGE,
+        TOTALE_SPEEL_TIJD,
+        GEM_ZETTEN,
+        GEM_TIJD_ZET
     }
 
