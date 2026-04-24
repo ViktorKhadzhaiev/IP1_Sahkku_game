@@ -3,11 +3,11 @@ package com.kdg.sahkku.model;
 import java.util.Random;
 
 public class Dobbelsteenworp {
-    private int dobbelsteenworp;
-    private Random random;
+    private int dobbelsteenId;
+    private final Random random;
     private int willekeurigeGetal;
 
-    public Dobbelsteenworp(){
+    public Dobbelsteenworp() {
         this.random = new Random();
         this.willekeurigeGetal = 0;
     }
@@ -18,5 +18,9 @@ public class Dobbelsteenworp {
 
     public int getWillekeurigeGetal() {
         return willekeurigeGetal;
+    }
+
+    public void setWillekeurigeGetal(int willekeurigeGetal) {
+        this.willekeurigeGetal = willekeurigeGetal;
     }
 }

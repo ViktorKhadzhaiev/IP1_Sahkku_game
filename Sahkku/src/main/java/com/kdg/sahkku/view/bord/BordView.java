@@ -21,11 +21,14 @@ public class BordView extends BorderPane {
     private Label lblSpeler2;
     private Label lblTijdSpeler1;
     private Label lblTijdSpeler2;
+    private Label lblHuidigeSpeler;
     private Label lblDobbelResultaat;
+    private Label lblKoningStatus;
     private Label lblWinnaar;
     private Label lblValidatieTekst;
     private Label lblScoreSpeler1;
     private Label lblScoreSpeler2;
+    private Label lblTimer;
     private Button btnSpelregels;
     private Button btnStoppen;
     private Button btnDobbelSpeler1;
@@ -51,7 +54,7 @@ public class BordView extends BorderPane {
         //boven
         btnSpelregels = new Button("Spelregels");
         lblSahkku = new Label("Sáhkku");
-        btnStoppen = new Button("Opslaan en Stoppen");
+        btnStoppen = new Button("Opslaan/pauzeren en stoppen");
         //speler1
         lblSpeler1 = new Label("speler2");
         lblScoreSpeler1 = new Label("Score: 0");
@@ -70,6 +73,9 @@ public class BordView extends BorderPane {
         spelBordContainer = new StackPane();
         bordPane = new Pane();
         lblDobbelResultaat = new Label("Laatste worp: -");
+        lblKoningStatus = new Label("Koning: niemand");
+        lblTimer = new Label("Timer: ");
+        lblHuidigeSpeler = new Label("Huidige speler: ");
     }
 
     private void layoutNodes() {
@@ -105,7 +111,7 @@ public class BordView extends BorderPane {
         spelBordContainer.getChildren().addAll(imgViewSpelBord, bordPane);
         bordPane.setPickOnBounds(false);
 
-        VBox middenInfo = new VBox(lblValidatieTekst, lblDobbelResultaat, spelBordContainer, lblWinnaar);
+        VBox middenInfo = new VBox(lblValidatieTekst, lblTimer, lblDobbelResultaat, spelBordContainer, lblWinnaar);
         middenInfo.setAlignment(Pos.CENTER);
         middenInfo.setSpacing(15);
         middenInfo.setPadding(new Insets(30));
@@ -382,6 +388,10 @@ public class BordView extends BorderPane {
         this.onPionClicked = onPionClicked;
     }
 
+    void setHuidigeSpelerTekst(String tekst) {
+        lblHuidigeSpeler.setText(tekst);
+    }
+
     void setOnVakGekozen(Runnable onVakGekozen) {
         this.onVakGekozen = onVakGekozen;
     }
@@ -409,6 +419,14 @@ public class BordView extends BorderPane {
     void setBordRaster(int aantalKolommen, int aantalRijen) {
         this.aantalKolommen = aantalKolommen;
         this.aantalRijen = aantalRijen;
+    }
+
+    void setTimerTekst(String tekst) {
+        lblTimer.setText(tekst);
+    }
+
+    void setKoningStatus(String tekst) {
+        lblKoningStatus.setText(tekst);
     }
 
     Button getBtnSpelRegels() {
