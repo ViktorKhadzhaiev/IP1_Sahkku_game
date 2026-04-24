@@ -10,8 +10,8 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class StatistiekPresenter {
-    private SahkkuModel model;
-    private StatistiekView view;
+    private final SahkkuModel model;
+    private final StatistiekView view;
 
     public StatistiekPresenter(SahkkuModel model, StatistiekView view) {
         this.model = model;

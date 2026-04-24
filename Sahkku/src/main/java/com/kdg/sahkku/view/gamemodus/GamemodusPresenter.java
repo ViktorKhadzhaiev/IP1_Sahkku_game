@@ -7,8 +7,8 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 
 public class GamemodusPresenter {
-    private SahkkuModel model;
-    private GamemodusView view;
+    private final SahkkuModel model;
+    private final GamemodusView view;
 
     // constructor
     public GamemodusPresenter(SahkkuModel model, GamemodusView view) {

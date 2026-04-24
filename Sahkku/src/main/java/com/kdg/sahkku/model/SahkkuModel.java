@@ -13,7 +13,7 @@ public class SahkkuModel {
     private Moeilijkheidsgraad moeilijkheidsgraad;
     private Spel huidigSpel;
     private Dobbelsteenworp dobbelsteenworp;
-    private boolean databankBeschikbaar;
+    private final boolean databankBeschikbaar;
     private boolean worpBeschikbaar;
     private boolean heeftGedobbeldDezeBeurt;
     private int geselecteerdDoelRij = -1;

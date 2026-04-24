@@ -7,29 +7,29 @@ import com.kdg.sahkku.view.startScherm.StartPresenter;
 import com.kdg.sahkku.view.startScherm.StartView;
 
 public class GameLadenNieuwPresenter {
-    private SahkkuModel sahkkuModel;
-    private GameLadenNieuwView gameLadenNieuwView;
+    private final SahkkuModel model;
+    private final GameLadenNieuwView view;
 
-    public GameLadenNieuwPresenter(SahkkuModel sahkkuModel, GameLadenNieuwView gameladenNieuwView) {
-        this.sahkkuModel = sahkkuModel;
-        this.gameLadenNieuwView = gameladenNieuwView;
+    public GameLadenNieuwPresenter(SahkkuModel model, GameLadenNieuwView view) {
+        this.model = model;
+        this.view = view;
         addEventHandlers();
         updateView();
     }
 
     private void addEventHandlers() {
-        gameLadenNieuwView.getBtnTerug().setOnAction(event ->
+        view.getBtnTerug().setOnAction(event ->
         {
             StartView startView = new StartView();
-            new StartPresenter(sahkkuModel, startView);
-            gameLadenNieuwView.getScene().setRoot(startView);
+            new StartPresenter(model, startView);
+            view.getScene().setRoot(startView);
         });
 
 
-        gameLadenNieuwView.getBtnNieuwSpel().setOnAction(event -> {
+        view.getBtnNieuwSpel().setOnAction(event -> {
                 GameInstellingenView gameInstellingenView = new GameInstellingenView();
-                new GameInstellingenPresenter(sahkkuModel, gameInstellingenView);
-                gameLadenNieuwView.getScene().setRoot(gameInstellingenView);
+                new GameInstellingenPresenter(model, gameInstellingenView);
+                view.getScene().setRoot(gameInstellingenView);
         });
 
         // MOET NOG GELINKT WORDEN MET SPEL_LADEN KLASSE (BESTAAT NU NOG NIET)

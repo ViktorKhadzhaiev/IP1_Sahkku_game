@@ -14,9 +14,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 public class LeaderbordPresenter {
-    private SahkkuModel model;
-    private LeaderbordView view;
-    private ObservableList<String> leaderbordstring = FXCollections.observableArrayList();
+    private final SahkkuModel model;
+    private final LeaderbordView view;
+    private final ObservableList<String> leaderbordstring = FXCollections.observableArrayList();
     private ArrayList<Leaderbord> leaderbord = new ArrayList<>();
     // constructor
     public LeaderbordPresenter(SahkkuModel model, LeaderbordView view) {

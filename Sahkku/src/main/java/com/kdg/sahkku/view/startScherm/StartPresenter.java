@@ -16,8 +16,8 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class StartPresenter {
-    private SahkkuModel model;
-    private StartView view;
+    private final SahkkuModel model;
+    private final StartView view;
 
     // constructor
     public StartPresenter(SahkkuModel model, StartView view) {

@@ -4,7 +4,7 @@ import java.time.LocalTime;
 
 public class Beurt {
     private int duurInSeconden;
-    private Speler huidigeSpeler;
+    private final Speler huidigeSpeler;
     private LocalTime startTijd;
     private LocalTime eindTijd;
     private Spel spel;

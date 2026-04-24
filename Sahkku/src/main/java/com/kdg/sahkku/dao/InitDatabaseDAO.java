@@ -10,8 +10,8 @@ import java.util.List;
 
 public class InitDatabaseDAO {
     private final DatabaseConnection databaseConnection;
-    private List<Speler> spelers = new ArrayList<>();
-    private List<Spel> spellen = new ArrayList<>();
+    private final List<Speler> spelers = new ArrayList<>();
+    private final List<Spel> spellen = new ArrayList<>();
     public InitDatabaseDAO() {
         this.databaseConnection = new DatabaseConnection();
     }

@@ -18,8 +18,8 @@ import javafx.util.Duration;
 
 public class BordPresenter {
     // attributen zijn altijd model en bordView
-    private SahkkuModel model;
-    private BordView view;
+    private final SahkkuModel model;
+    private final BordView view;
     private Timeline modusTimerTimeline;
 
     // constructor
