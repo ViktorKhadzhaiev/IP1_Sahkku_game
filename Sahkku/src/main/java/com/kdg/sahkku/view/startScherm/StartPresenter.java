@@ -65,6 +65,7 @@ public class StartPresenter {
 
                 view.getScene().setRoot(recentSpelView);
                 recentSpelView.getScene().getWindow().sizeToScene();
+                recentSpelView.getScene().getWindow().setWidth(770);
             }
         });
 

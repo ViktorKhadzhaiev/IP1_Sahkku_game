@@ -1,9 +1,12 @@
 package com.kdg.sahkku.view.recentSpel;
 
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class RecentSpelView extends VBox {
@@ -42,9 +45,24 @@ public class RecentSpelView extends VBox {
     }
 
     private void layoutNodes(){
-        HBox hbTitelBalk = new HBox(lblTitel,btnTerug);
+        StackPane titelBalk = new StackPane(lblTitel,btnTerug);
+        titelBalk.setPadding(new Insets(10));
+        StackPane.setAlignment(lblTitel, Pos.CENTER);
+        StackPane.setAlignment(btnTerug, Pos.TOP_RIGHT);
+        naamP1.setMinWidth(90);
+        naamP2.setMinWidth(90);
+        scoreP1.setMinWidth(50);
+        scoreP2.setMinWidth(50);
+        bordgrootte.setMinWidth(90);
+        startspeler.setMinWidth(90);
+        winnaar.setMinWidth(90);
+        spelmodus.setMinWidth(100);
+        datum.setMinWidth(110);
+
         HBox hbKnoppen  = new HBox(naamP1,scoreP1,naamP2,scoreP2,bordgrootte,startspeler,winnaar,spelmodus,datum);
-        this.getChildren().addAll(hbTitelBalk,hbKnoppen,lijst);
+
+        titelBalk.getStyleClass().add("header");
+        this.getChildren().addAll(titelBalk,hbKnoppen,lijst);
     }
 
     Button getBtnTerug(){return btnTerug; }

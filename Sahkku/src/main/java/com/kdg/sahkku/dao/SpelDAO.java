@@ -13,46 +13,6 @@ public class SpelDAO {
         this.databaseConnection = new DatabaseConnection();
     }
 
-//    public void create(Spel spel) {
-//        String sql = "INSERT INTO spel (speel_tijd, datum_spel, bord_grootte ,moeilijkheid_naam, modus_naam, gewonnen_speler_id, start_speler_id) VALUES (?,?,?,?,?,?,?)";
-//
-//        try (Connection connection = databaseConnection.getConnection()) {
-//            if (connection == null) {
-//                System.err.println("Geen databankconnectie");
-//                return;
-//            }
-//
-//            PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
-//            statement.setTime(1, Time.valueOf(spel.getSpelTijd()));
-//            statement.setDate(2, Date.valueOf(spel.getDatum()));
-//            statement.setInt(3, spel.getBordGrootte().ordinal());
-//            statement.setInt(4, spel.getMoeilijkheid().ordinal());
-//            statement.setInt(5, spel.getModus().ordinal());
-//            statement.setInt(6, spel.getGewonnenSpeler().getSpelerId());
-//            statement.setInt(7, spel.getStartSpeler().getSpelerId());
-//
-//            statement.executeUpdate();
-//
-//            ResultSet resultSet = statement.getGeneratedKeys();
-//            if (resultSet.next()) {
-//                spel.setSpelId(resultSet.getInt(1));
-//            }
-//
-//        } catch (SQLException e) {
-//            System.err.println(e.getMessage());
-//        }
-//    }
-    /**
-     * Slaat een nieuw spel op in de databank.
-     *
-     * <p>Deze methode bewaart de basisgegevens van een spel, zoals datum, tijd,
-     * bordgrootte, modus, moeilijkheid, huidige speler en laatste worp.
-     * Voor de verovering modus (zonder timer), wordt er geen timerwaarde opgeslagen.
-     *
-     * @param spel het spel dat opgeslagen moet worden
-     * @param laatsteWorp de laatst geworpen dobbelwaarde
-     * @param resterendeTimerSeconden het aantal resterende seconden van de timer
-     */
     public void create(Spel spel, int laatsteWorp, int resterendeTimerSeconden) {
         String sql = """
             INSERT INTO spel (
@@ -128,33 +88,30 @@ public class SpelDAO {
             Statement statement2 = connection.createStatement();
             try {
                 ResultSet results;
-                results = statement.executeQuery("SELECT s.spel_id, bord_grootte,w.speler_naam as winnaar,st.speler_naam as startspeler,modus_naam,datum_spel FROM spel s " +
-                                                "INNER JOIN speler w on s.gewonnen_speler_id = speler_id " +
-                                                "INNER JOIN speler st on s.start_speler_id = st.speler_id "/* +
-                                                "INNER JOIN (SELECT ssi2.spel_id,speler_naam,totale_score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id LIMIT 1) p1 on p1.spel_id = s.spel_id " +
-                                                "INNER JOIN (SELECT ssi2.spel_id,speler_naam,totale_score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id LIMIT 1 OFFSET 1) p2 on p2.spel_id = s.spel_id "*/);
+                results = statement.executeQuery("SELECT speler1.speler_naam as naamP1, speler2.speler_naam as naamP2,speler1.score as scoreP1, speler2.score as scoreP2 ,  s.spel_id, bord_grootte,w.speler_naam as winnaar,st.speler_naam as startspeler,modus_naam,datum_spel FROM spel s " +
+                        "INNER JOIN speler w on s.gewonnen_speler_id = speler_id " +
+                        "INNER JOIN speler st on s.start_speler_id = st.speler_id " +
+                        "LEFT JOIN (SELECT ssi2.spel_id,speler_naam,totale_score as score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id WHERE speler_gender = 'MANNEN' ) speler1 on speler1.spel_id = s.spel_id " +
+                        "LEFT JOIN(SELECT ssi2.spel_id,speler_naam, totale_score as score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id WHERE speler_gender = 'VROUWEN') speler2 on speler2.spel_id = s.spel_id ");
                 while(results.next()){
                     String res = "";
                     int spelId = results.getInt("spel_id");
-                    //speler1,score1, speler2, score2, grootte bord, startspeler, winnaar, modus, datum
+                    // grootte bord, startspeler, winnaar, modus, datum
 
                     String bordgrootte = results.getString("bord_grootte");
                     String winnaar = results.getString("winnaar");
                     String startspeler = results.getString("startspeler");
                     String modus = results.getString("modus_naam");
                     Date datumSpel = results.getDate("datum_spel");
+                    if (datumSpel == null){
+                        datumSpel = Date.valueOf("2000-1-1");
+                    }
+                    String naamP1 = results.getString("naamP1");
+                    String naamP2 = results.getString("naamP2");
+                    int scoreP1 = results.getInt("scoreP1");
+                    int scoreP2 = results.getInt("scoreP2");
 
-                    ResultSet resultsSpelers;
-                    resultsSpelers = statement2.executeQuery("SELECT s.speler_naam, ssi.totale_score FROM speler_spel_info ssi INNER JOIN public.speler s on s.speler_id = ssi.speler_id WHERE spel_id ="+spelId+" ");
-                    while(resultsSpelers.next()){
-                        String naam = resultsSpelers.getString("speler_naam");
-                        int score = resultsSpelers.getInt("totale_score");
-                        res += String.format("%-21s %-12d", naam,score);
-                    }
-                    if(res.equals("")){
-                        res += String.format("%-21s %-12d %-21s %-12d","---",0,"---",0);
-                    }
-                    res += String.format("%-12s %-16s %-13s %-10s %-30s", bordgrootte,startspeler,winnaar,modus,datumSpel.toString());
+                    res += String.format(" %-23s %-14d %-23s %-14d %-20s %-25s %-23s %-21s %s",naamP1,scoreP1,naamP2,scoreP2, bordgrootte,startspeler,winnaar,modus,datumSpel.toString());
                     spellen.add(res);
 
                 }
@@ -165,8 +122,65 @@ public class SpelDAO {
         }
         return spellen;
     }
+    public List<String> retreiveAllSorted(String volgorde, boolean asc) throws SQLException{
+        List<String> spellen = new ArrayList<>();
+        Connection connection = databaseConnection.getConnection();
+        if(connection == null){
+            throw new SQLException("geen databank gevonden");
+        }else {
+            Statement statement = connection.createStatement();
+            String volgInQuery = switch (volgorde){
+                    case "naamP1" -> "naamP1";
+                    case "naamP2" -> "naamP2";
+                    case "scoreP1" -> "scoreP1";
+                    case "scoreP2" -> "scoreP2";
+                    case "bordgrootte" -> "bord_grootte";
+                    case "winnaar" -> "winnaar";
+                    case "startspeler" -> "startspeler";
+                    case "modus" -> "modus_naam";
+                    case "datum" -> "datum_spel";
+                    default -> throw new SQLException("Intern probleem met sortering");
+                };
+            try {
+                ResultSet results;
+                results = statement.executeQuery("SELECT speler1.speler_naam as naamP1, speler2.speler_naam as naamP2,speler1.score as scoreP1, speler2.score as scoreP2 ,  s.spel_id, bord_grootte,w.speler_naam as winnaar,st.speler_naam as startspeler,modus_naam,datum_spel FROM spel s " +
+                        "INNER JOIN speler w on s.gewonnen_speler_id = speler_id " +
+                        "INNER JOIN speler st on s.start_speler_id = st.speler_id " +
+                        "LEFT JOIN (SELECT ssi2.spel_id,speler_naam,totale_score as score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id WHERE speler_gender = 'MANNEN' ) speler1 on speler1.spel_id = s.spel_id " +
+                        "LEFT JOIN(SELECT ssi2.spel_id,speler_naam, totale_score as score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id WHERE speler_gender = 'VROUWEN') speler2 on speler2.spel_id = s.spel_id "+
+                        "order by " + volgInQuery + (asc?" asc":" desc"));
+                while(results.next()){
+                    String res = "";
+                    int spelId = results.getInt("spel_id");
+                    // grootte bord, startspeler, winnaar, modus, datum
 
-}
+                    String bordgrootte = results.getString("bord_grootte");
+                    String winnaar = results.getString("winnaar");
+                    String startspeler = results.getString("startspeler");
+                    String modus = results.getString("modus_naam");
+                    Date datumSpel = results.getDate("datum_spel");
+                    if (datumSpel == null){
+                        datumSpel = Date.valueOf("2000-1-1");
+                    }
+                    String naamP1 = results.getString("naamP1");
+                    String naamP2 = results.getString("naamP2");
+                    int scoreP1 = results.getInt("scoreP1");
+                    int scoreP2 = results.getInt("scoreP2");
+
+                    res += String.format("%-21s %-12d %-21s %-12d %-19s %-21s %-21s %-21s %-30s",naamP1,scoreP1,naamP2,scoreP2, bordgrootte,startspeler,winnaar,modus,datumSpel.toString());
+                    spellen.add(res);
+
+                }
+
+            }catch (SQLException e){
+                System.err.println("probleem met databank -- retreiveAll, SpelDAO" + e.getMessage());
+            }
+
+
+        }
+        return spellen;
+    }
+
 
     /**
      * Past de status van een bestaand spel aan in de databank.
