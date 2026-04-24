@@ -1,9 +1,6 @@
 package com.kdg.sahkku.dao;
 
-import com.kdg.sahkku.model.Grootte;
-import com.kdg.sahkku.model.Modus;
-import com.kdg.sahkku.model.Moeilijkheidsgraad;
-import com.kdg.sahkku.model.Spel;
+import com.kdg.sahkku.model.*;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -45,7 +42,17 @@ public class SpelDAO {
 //            System.err.println(e.getMessage());
 //        }
 //    }
-
+    /**
+     * Slaat een nieuw spel op in de databank.
+     *
+     * <p>Deze methode bewaart de basisgegevens van een spel, zoals datum, tijd,
+     * bordgrootte, modus, moeilijkheid, huidige speler en laatste worp.
+     * Voor de verovering modus (zonder timer), wordt er geen timerwaarde opgeslagen.
+     *
+     * @param spel het spel dat opgeslagen moet worden
+     * @param laatsteWorp de laatst geworpen dobbelwaarde
+     * @param resterendeTimerSeconden het aantal resterende seconden van de timer
+     */
     public void create(Spel spel, int laatsteWorp, int resterendeTimerSeconden) {
         String sql = """
             INSERT INTO spel (
@@ -76,7 +83,8 @@ public class SpelDAO {
                 if (spel.getMoeilijkheid() != null) {
                     statement.setString(4, spel.getMoeilijkheid().name());
                 } else {
-                    statement.setString(4, "SPELER");
+                    // Bij een spel zonder tegen computer bewaren we "SPELER" als moeilijkheid.
+                    statement.setString(4, Moeilijkheidsgraad.SPELER.name());
                 }
                 statement.setString(5, spel.getModus().name());
 
@@ -111,6 +119,20 @@ public class SpelDAO {
         }
     }
 
+    /**
+     * Past de status van een bestaand spel aan in de databank.
+     *
+     * <p>Deze methode wordt gebruikt om een spel bijvoorbeeld te pauzeren
+     * of te voltooien. Daarbij worden ook de huidige speler, de laatste worp,
+     * de timerwaarde en eventueel de winnaar opgeslagen.
+     *
+     * @param spelId het ID van het spel
+     * @param spelStatus de nieuwe status van het spel
+     * @param huidigeSpelerId het ID van de huidige speler, of {@code null}
+     * @param laatsteWorp de laatst geworpen dobbelwaarde
+     * @param resterendeTimerSeconden het aantal resterende seconden van de timer
+     * @param gewonnenSpelerId het ID van de winnaar, of {@code null}
+     */
     public void updateSpelStatus(int spelId,
                                  String spelStatus,
                                  Integer huidigeSpelerId,
@@ -164,6 +186,14 @@ public class SpelDAO {
         }
     }
 
+    /**
+     * Haalt alle gepauzeerde spellen op uit de databank.
+     *
+     * <p>De methode geeft een lijst terug met basisinformatie per spel,
+     * zodat deze later in een laadscherm getoond kunnen worden.
+     *
+     * @return een lijst met gepauzeerde spellen
+     */
     public List<String[]> findPausedGames() {
         List<String[]> pausedGames = new ArrayList<>();
 

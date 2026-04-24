@@ -13,6 +13,16 @@ public class SpelPionDAO {
         this.databaseConnection = new DatabaseConnection();
     }
 
+    /**
+     * Vervangt alle opgeslagen pionnen van één spel in de databank.
+     *
+     * <p>De methode verwijdert eerst alle bestaande pionnen van het opgegeven spel
+     * en voegt daarna de nieuwe piontoestand opnieuw toe. Dit gebeurt binnen één transactie,
+     * zodat de databank consistent blijft als er een fout optreedt.
+     *
+     * @param spelId het ID van het spel waarvan de pionnen opgeslagen worden
+     * @param pionStates de lijst met piontoestanden die opgeslagen moet worden
+     */
     public void vervangAllePionnenVanSpel(int spelId, List<SpelPion> pionStates) {
         String deleteSql = "DELETE FROM spel_pion WHERE spel_id = ?";
         String insertSql = """
