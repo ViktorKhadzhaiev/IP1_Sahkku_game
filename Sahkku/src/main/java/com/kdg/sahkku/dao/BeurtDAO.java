@@ -15,7 +15,7 @@ public class BeurtDAO {
     public void create(int spelId, int spelerId, int beurtTijdSeconden, int beurtScore) {
         String sql = """
                 INSERT INTO beurt (spel_id, speler_id, beurt_tijd, beurt_score, beurt_datum,beurt_uur)
-                VALUES (?, ?, ?, ?)
+                VALUES (?, ?, ?, ?,?,?)
                 """;
 
         try (Connection connection = databaseConnection.getConnection()) {
