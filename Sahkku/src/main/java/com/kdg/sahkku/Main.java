@@ -20,7 +20,7 @@ public class Main extends Application {
             InitDatabaseDAO initDatabaseDAO = new InitDatabaseDAO();
             initDatabaseDAO.initializeDatabase();
         } catch (Exception e) {
-            System.out.println(e.getMessage());;
+            System.out.println(e.getMessage());
         }
 
         //view klasse aanmaken

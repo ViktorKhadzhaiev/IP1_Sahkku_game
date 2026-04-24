@@ -47,15 +47,15 @@ public class GameLadenNieuwView extends BorderPane {
     }
 
 
-    public Button getBtnTerug() {
+    Button getBtnTerug() {
         return btnTerug;
     }
 
-    public Button getBtnNieuwSpel() {
+    Button getBtnNieuwSpel() {
         return btnNieuwSpel;
     }
 
-    public Button getBtnLadenSpel() {
+    Button getBtnLadenSpel() {
         return btnLadenSpel;
     }
 }

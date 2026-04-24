@@ -148,21 +148,12 @@ public class GameInstellingenView extends BorderPane {
     //getters!! => package private
     //bv:  Button getBtnOk(){return btnOk;}
 
-
-    ToggleButton getBtnGameModus3() {
-        return btnGameModus3;
-    }
-
     ToggleButton getBtnGameModus2() {
         return btnGameModus2;
     }
 
     ToggleButton getBtnGameModus1() {
         return btnGameModus1;
-    }
-
-    ToggleButton getBtnBordGrootte3() {
-        return btnBordGrootte3;
     }
 
     ToggleButton getBtnBordGrootte2() {
@@ -183,10 +174,6 @@ public class GameInstellingenView extends BorderPane {
 
     ToggleButton getBtnMakkelijk() {
         return btnMakkelijk;
-    }
-
-    ToggleButton getBtnStartSpeler2() {
-        return btnStartSpeler2;
     }
 
     ToggleButton getBtnStartSpeler1() {
@@ -227,14 +214,6 @@ public class GameInstellingenView extends BorderPane {
 
     TextField getTfSpeler2() {
         return tfSpeler2;
-    }
-
-    Label getLblSpeler1() {
-        return lblSpeler1;
-    }
-
-    Label getLblSpeler2() {
-        return lblSpeler2;
     }
 
     Label getLblValidatieMelding() {return lblValidatieMelding;}

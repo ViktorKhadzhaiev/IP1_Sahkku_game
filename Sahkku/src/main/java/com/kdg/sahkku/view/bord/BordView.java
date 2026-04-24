@@ -64,8 +64,6 @@ public class BordView extends BorderPane {
         lblSpeler2 = new Label("speler1");
         lblScoreSpeler2 = new Label("Score: 0");
         lblTijdSpeler2 = new Label("Tijd: 0 sec");
-//        imgDobbelsteenP2_1 = new ImageView();
-//        imgDobbelsteenP2_2 = new ImageView();
         btnDobbelSpeler2 = new Button("Dobbel");
         imgViewSpelBord = new ImageView(imgSpelBord);
         lblWinnaar = new Label("Spel bezig");

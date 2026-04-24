@@ -96,10 +96,6 @@ public class SahkkuModel {
         return databankBeschikbaar;
     }
 
-    public void setDatabankBeschikbaar(boolean databankBeschikbaar) {
-        this.databankBeschikbaar = databankBeschikbaar;
-    }
-
     public void initialiseerPionnen() {
         this.speler1.getPionnen().clear();
         this.speler2.getPionnen().clear();
@@ -144,8 +140,6 @@ public class SahkkuModel {
         pion.setKolom(pad[positie][1]);
     }
 
-
-
     public Speler getSpeler1() {
         return speler1;
     }
@@ -154,37 +148,8 @@ public class SahkkuModel {
         return speler2;
     }
 
-    public void setSpeler1(Speler speler1) {
-        this.speler1 = speler1;
-    }
-
-    public void setSpeler2(Speler speler2) {
-        this.speler2 = speler2;
-    }
-
     public Grootte getBordGrootte() {
         return bordGrootte;
-    }
-
-    public void setBordGrootte(Grootte bordGrootte) {
-        this.bordGrootte = bordGrootte;
-    }
-
-    public Modus getModus() {
-        return modus;
-    }
-
-    public Moeilijkheidsgraad getMoeilijkheidsgraad() {
-        return moeilijkheidsgraad;
-    }
-
-
-    public void setHuidigSpel(Spel huidigSpel) {
-        this.huidigSpel = huidigSpel;
-    }
-
-    public Dobbelsteenworp getDobbelsteenworp() {
-        return dobbelsteenworp;
     }
 
     public Pion getGeselecteerdePion() {
@@ -306,23 +271,6 @@ public class SahkkuModel {
         }
     }
 
-    private boolean isWinnendePion(Pion pion) {
-        if (pion == null) {
-            return false;
-        }
-
-        if (!pion.isStatus()) {
-            return false;
-        }
-
-        if (!pion.isBestuurtKoning()) {
-            return false;
-        }
-
-        int[][] pad = getPadVoorPion(pion);
-        return pion.getPositie() == pad.length - 1;
-    }
-
     public boolean controleerEnVerwerkWinnaar() {
         if (huidigSpel == null || huidigSpel.getModus() == null) {
             return false;
@@ -394,11 +342,7 @@ public class SahkkuModel {
             return false;
         }
 
-        if (getPionOpVak(geselecteerdDoelRij, geselecteerdDoelKolom, geselecteerdePion) != null) {
-            return false;
-        }
-
-        return true;
+        return getPionOpVak(geselecteerdDoelRij, geselecteerdDoelKolom, geselecteerdePion) == null;
     }
 
     private boolean isGeldigeVerplaatsZet() {
@@ -416,11 +360,7 @@ public class SahkkuModel {
         int verwachteRij = pad[doelPositie][0];
         int verwachteKolom = pad[doelPositie][1];
 
-        if (geselecteerdDoelRij != verwachteRij || geselecteerdDoelKolom != verwachteKolom) {
-            return false;
-        }
-
-        return true;
+        return geselecteerdDoelRij == verwachteRij && geselecteerdDoelKolom == verwachteKolom;
     }
 
     public boolean voerGeselecteerdeZetUit() {
@@ -551,16 +491,6 @@ public class SahkkuModel {
         }
 
         return null;
-    }
-
-    private boolean isVakBezetDoorEigenPion(int rij, int kolom, Pion huidigePion) {
-        Pion pionOpVak = getPionOpVak(rij, kolom, huidigePion);
-
-        if (pionOpVak == null) {
-            return false;
-        }
-
-        return pionOpVak.getEigenaar() == huidigePion.getEigenaar();
     }
 
     private void verwijderPionVanBord(Pion pion) {
@@ -1133,36 +1063,6 @@ public class SahkkuModel {
     }
 
     // tegen computer AI speler
-    public boolean voerEersteGeldigeComputerZetUit() {
-        if (huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
-            return false;
-        }
-
-        Speler huidigeSpeler = huidigSpel.getHuidigeSpeler();
-
-        for (Pion pion : huidigeSpeler.getPionnen()) {
-            if (!pion.isStatus() && getLaatsteWorp() != 1) {
-                continue;
-            }
-
-            for (int rij = 0; rij < 3; rij++) {
-                for (int kolom = 0; kolom < getAantalKolommen(); kolom++) {
-                    if (isComputerZetGeldig(pion, rij, kolom)) {
-                        geselecteerdePion = pion;
-                        geselecteerdDoelRij = rij;
-                        geselecteerdDoelKolom = kolom;
-
-                        boolean uitgevoerd = voerGeselecteerdeZetUit();
-                        resetSelectieNaZet();
-                        return uitgevoerd;
-                    }
-                }
-            }
-        }
-
-        return false;
-    }
-
     private boolean isComputerZetGeldig(Pion pion, int rij, int kolom) {
         Pion oudePion = geselecteerdePion;
         int oudeRij = geselecteerdDoelRij;
@@ -1257,104 +1157,6 @@ public class SahkkuModel {
             }
         }
         return null;
-    }
-
-
-    public boolean voerKoningClaimZetUitAlsMogelijk() {
-        if (huidigSpel == null || huidigSpel.getHuidigeSpeler() == null || koning == null) {
-            return false;
-        }
-
-        Speler huidigeSpeler = huidigSpel.getHuidigeSpeler();
-
-        for (Pion pion : huidigeSpeler.getPionnen()) {
-            if (!pion.isStatus() && getLaatsteWorp() != 1) {
-                continue;
-            }
-
-            if (isComputerZetGeldig(pion, koning.getRij(), koning.getKolom())) {
-                geselecteerdePion = pion;
-                geselecteerdDoelRij = koning.getRij();
-                geselecteerdDoelKolom = koning.getKolom();
-
-                boolean uitgevoerd = voerGeselecteerdeZetUit();
-                resetSelectieNaZet();
-                return uitgevoerd;
-            }
-        }
-
-        return false;
-    }
-
-    public boolean voerSlaZetUitAlsMogelijk() {
-        if (huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
-            return false;
-        }
-
-        Speler huidigeSpeler = huidigSpel.getHuidigeSpeler();
-
-        for (Pion pion : huidigeSpeler.getPionnen()) {
-            if (!pion.isStatus()) {
-                continue; // slaan alleen met actieve pion
-            }
-
-            int doelPositie = berekenDoelPositieMetOverslaan(pion, getLaatsteWorp());
-            if (doelPositie == -1) {
-                continue;
-            }
-
-            int[][] pad = getPadVoorPion(pion);
-            int doelRij = pad[doelPositie][0];
-            int doelKolom = pad[doelPositie][1];
-
-            Pion pionOpDoelvak = getPionOpVak(doelRij, doelKolom, pion);
-
-            if (pionOpDoelvak != null && pionOpDoelvak.getEigenaar() != pion.getEigenaar()) {
-                geselecteerdePion = pion;
-                geselecteerdDoelRij = doelRij;
-                geselecteerdDoelKolom = doelKolom;
-
-                boolean uitgevoerd = voerGeselecteerdeZetUit();
-                resetSelectieNaZet();
-                return uitgevoerd;
-            }
-        }
-
-        return false;
-    }
-
-    public boolean voerActivatieZetUitAlsMogelijk() {
-        if (huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
-            return false;
-        }
-
-        if (getLaatsteWorp() != 1) {
-            return false;
-        }
-
-        Speler huidigeSpeler = huidigSpel.getHuidigeSpeler();
-
-        for (Pion pion : huidigeSpeler.getPionnen()) {
-            if (pion.isStatus()) {
-                continue;
-            }
-
-            int[][] pad = getPadVoorPion(pion);
-            int startRij = pad[0][0];
-            int startKolom = pad[0][1];
-
-            if (isComputerZetGeldig(pion, startRij, startKolom)) {
-                geselecteerdePion = pion;
-                geselecteerdDoelRij = startRij;
-                geselecteerdDoelKolom = startKolom;
-
-                boolean uitgevoerd = voerGeselecteerdeZetUit();
-                resetSelectieNaZet();
-                return uitgevoerd;
-            }
-        }
-
-        return false;
     }
 
     private void updateLooprichtingOpBasisVanPad(Pion pion) {
@@ -1707,13 +1509,6 @@ public class SahkkuModel {
 
         return true;
     }
-
-
-    public List<String[]> getOnvoltooideSpellen() {
-        SpelDAO spelDAO = new SpelDAO();
-        return spelDAO.findPausedGames();
-    }
-
 
     private void laadPionnenUitState(java.util.List<SpelPion> pionStates) {
         verwijderKoningClaimVanAllePionnen();

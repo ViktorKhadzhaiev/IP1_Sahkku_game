@@ -3,7 +3,6 @@ package com.kdg.sahkku.model;
 import java.util.Random;
 
 public class Dobbelsteenworp {
-    private int dobbelsteenId;
     private final Random random;
     private int willekeurigeGetal;
 

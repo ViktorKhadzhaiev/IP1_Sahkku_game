@@ -4,19 +4,19 @@ import com.kdg.sahkku.model.SahkkuModel;
 import javafx.stage.Stage;
 
 public class SpelregelsPresenter {
-    private SahkkuModel sahkkuModel;
-    private SpelregelsView spelregelsView;
+    private SahkkuModel model;
+    private SpelregelsView view;
 
-    public SpelregelsPresenter(SahkkuModel sahkkuModel, SpelregelsView spelregelsView) {
-        this.spelregelsView = spelregelsView;
-        this.sahkkuModel = sahkkuModel;
+    public SpelregelsPresenter(SahkkuModel model, SpelregelsView view) {
+        this.view = view;
+        this.model = model;
         addEventHandlers();
         updateView();
     }
 
     private void addEventHandlers() {
-        spelregelsView.getBtnTerug().setOnAction(event -> {
-            Stage stage = (Stage) spelregelsView.getScene().getWindow();
+        view.getBtnTerug().setOnAction(event -> {
+            Stage stage = (Stage) view.getScene().getWindow();
             stage.close();
         });
     }
