@@ -679,95 +679,87 @@ public class SahkkuModel {
     }
 
     private int[][] maakPadVoorSpeler1() {
-        int kolommen = getAantalKolommen();
-        int[][] pad = new int[(kolommen * 6) - 3][2];
-        int index = 0;
-
-        // heen
-        for (int kolom = 0; kolom < kolommen; kolom++) {
-            pad[index][0] = 0;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
-            pad[index][0] = 1;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        for (int kolom = 0; kolom < kolommen; kolom++) {
-            pad[index][0] = 2;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        // terug (zonder laatste vak dubbel toe te voegen)
-        for (int kolom = kolommen - 2; kolom >= 0; kolom--) {
-            pad[index][0] = 2;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        for (int kolom = 1; kolom < kolommen; kolom++) {
-            pad[index][0] = 1;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        for (int kolom = kolommen - 2; kolom >= 0; kolom--) {
-            pad[index][0] = 0;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        return pad;
+        return new int[][]{
+                {0, 0},
+                {1, 0},
+                {1, 1},
+                {1, 2},
+                {1, 3},
+                {1, 4},
+                {1, 5},
+                {1, 6},
+                {1, 7},
+                {1, 8},
+                {2, 8},
+                {2, 7},
+                {2, 6},
+                {2, 5},
+                {2, 4},
+                {2, 3},
+                {2, 2},
+                {2, 1},
+                {2, 0},
+                {1, 0},
+                {1, 1},
+                {1, 2},
+                {1, 3},
+                {1, 4},
+                {1, 5},
+                {1, 6},
+                {1, 7},
+                {1, 8},
+                {0, 8},
+                {0, 7},
+                {0, 6},
+                {0, 5},
+                {0, 4},
+                {0, 3},
+                {0, 2},
+                {0, 1},
+                {0, 0}
+        };
     }
 
     private int[][] maakPadVoorSpeler2() {
-        int kolommen = getAantalKolommen();
-        int[][] pad = new int[(kolommen * 6) - 3][2];
-        int index = 0;
-
-        // heen
-        for (int kolom = 0; kolom < kolommen; kolom++) {
-            pad[index][0] = 2;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
-            pad[index][0] = 1;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        for (int kolom = 0; kolom < kolommen; kolom++) {
-            pad[index][0] = 0;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        // terug
-        for (int kolom = kolommen - 2; kolom >= 0; kolom--) {
-            pad[index][0] = 0;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        for (int kolom = 1; kolom < kolommen; kolom++) {
-            pad[index][0] = 1;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        for (int kolom = kolommen - 2; kolom >= 0; kolom--) {
-            pad[index][0] = 2;
-            pad[index][1] = kolom;
-            index++;
-        }
-
-        return pad;
+        return new int[][]{
+                {2, 8},
+                {1, 8},
+                {1, 7},
+                {1, 6},
+                {1, 5},
+                {1, 4},
+                {1, 3},
+                {1, 2},
+                {1, 1},
+                {1, 0},
+                {0, 0},
+                {0, 1},
+                {0, 2},
+                {0, 3},
+                {0, 4},
+                {0, 5},
+                {0, 6},
+                {0, 7},
+                {0, 8},
+                {1, 8},
+                {1, 7},
+                {1, 6},
+                {1, 5},
+                {1, 4},
+                {1, 3},
+                {1, 2},
+                {1, 1},
+                {1, 0},
+                {2, 0},
+                {2, 1},
+                {2, 2},
+                {2, 3},
+                {2, 4},
+                {2, 5},
+                {2, 6},
+                {2, 7},
+                {2, 8}
+        };
     }
 
     private boolean heeftSpelerNogSoldaten(Speler speler) {
@@ -1268,7 +1260,7 @@ public class SahkkuModel {
             doelPositie++;
 
             if (doelPositie >= pad.length) {
-                doelPositie = 0; // terug naar begin van pad
+                doelPositie = 0;
             }
         }
 
