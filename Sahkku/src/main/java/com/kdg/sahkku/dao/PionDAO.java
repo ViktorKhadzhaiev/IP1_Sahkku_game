@@ -1,15 +1,13 @@
 package com.kdg.sahkku.dao;
 
-import com.kdg.sahkku.model.SpelPion;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SpelPionDAO {
+public class PionDAO {
     private final DatabaseConnection databaseConnection;
 
-    public SpelPionDAO() {
+    public PionDAO() {
         this.databaseConnection = new DatabaseConnection();
     }
 
@@ -23,10 +21,10 @@ public class SpelPionDAO {
      * @param spelId het ID van het spel waarvan de pionnen opgeslagen worden
      * @param pionStates de lijst met piontoestanden die opgeslagen moet worden
      */
-    public void vervangAllePionnenVanSpel(int spelId, List<SpelPion> pionStates) {
-        String deleteSql = "DELETE FROM spel_pion WHERE spel_id = ?";
+    public void vervangAllePionnenVanSpel(int spelId, List<Object[]> pionStates) {
+        String deleteSql = "DELETE FROM pion WHERE spel_id = ?";
         String insertSql = """
-                INSERT INTO spel_pion
+                INSERT INTO pion
                 (spel_id, speler_id, pion_index, pion_type, looprichting_pion, gender_pion,
                  bord_rij, bord_kolom, positie_op_pad, is_actief, is_uit_spel, bestuurt_koning)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -47,35 +45,35 @@ public class SpelPionDAO {
                 deleteStatement.setInt(1, spelId);
                 deleteStatement.executeUpdate();
 
-                for (SpelPion state : pionStates) {
+                for (Object[] state : pionStates) {
                     insertStatement.setInt(1, spelId);
-                    insertStatement.setInt(2, state.getSpelerId());
-                    insertStatement.setInt(3, state.getPionIndex());
-                    insertStatement.setString(4, state.getPionType());
-                    insertStatement.setString(5, state.getLooprichtingPion());
-                    insertStatement.setString(6, state.getGenderPion());
+                    insertStatement.setInt(2, (Integer) state[0]);
+                    insertStatement.setInt(3, (Integer) state[1]);
+                    insertStatement.setString(4, (String) state[2]);
+                    insertStatement.setString(5, (String) state[3]);
+                    insertStatement.setString(6, (String) state[4]);
 
-                    if (state.getBordRij() == null) {
+                    if (state[5] == null) {
                         insertStatement.setNull(7, Types.INTEGER);
                     } else {
-                        insertStatement.setInt(7, state.getBordRij());
+                        insertStatement.setInt(7, (Integer) state[5]);
                     }
 
-                    if (state.getBordKolom() == null) {
+                    if (state[6] == null) {
                         insertStatement.setNull(8, Types.INTEGER);
                     } else {
-                        insertStatement.setInt(8, state.getBordKolom());
+                        insertStatement.setInt(8, (Integer) state[6]);
                     }
 
-                    if (state.getPositieOpPad() == null) {
+                    if (state[7] == null) {
                         insertStatement.setNull(9, Types.INTEGER);
                     } else {
-                        insertStatement.setInt(9, state.getPositieOpPad());
+                        insertStatement.setInt(9, (Integer) state[7]);
                     }
 
-                    insertStatement.setBoolean(10, state.isActief());
-                    insertStatement.setBoolean(11, state.isUitSpel());
-                    insertStatement.setBoolean(12, state.isBestuurtKoning());
+                    insertStatement.setBoolean(10, (Boolean) state[8]);
+                    insertStatement.setBoolean(11, (Boolean) state[9]);
+                    insertStatement.setBoolean(12, (Boolean) state[10]);
                     insertStatement.addBatch();
                 }
 
@@ -84,22 +82,20 @@ public class SpelPionDAO {
 
             } catch (SQLException e) {
                 connection.rollback();
-                System.err.println("Spel_pion opslaan mislukt");
+                System.err.println("Pion opslaan mislukt");
                 System.err.println(e.getMessage());
             } finally {
                 connection.setAutoCommit(true);
             }
 
         } catch (SQLException e) {
-            System.err.println("Spel_pion databankfout");
+            System.err.println("Pion databankfout");
             System.err.println(e.getMessage());
         }
     }
 
-    public List<SpelPion> findBySpelId(int spelId) {
-        List<SpelPion> pionnen = new ArrayList<>();
-
-        String sql = """
+    public List<Object[]> findBySpelId(int spelId) {
+        List<Object[]> pionnen = new ArrayList<>();String sql = """
             SELECT speler_id,
                    pion_index,
                    pion_type,
@@ -111,10 +107,12 @@ public class SpelPionDAO {
                    is_actief,
                    is_uit_spel,
                    bestuurt_koning
-            FROM spel_pion
+            FROM pion
             WHERE spel_id = ?
             ORDER BY speler_id, pion_index
-            """;try (Connection connection = databaseConnection.getConnection()) {
+            """;
+
+        try (Connection connection = databaseConnection.getConnection()) {
             if (connection == null) {
                 System.err.println("Geen databankconnectie");
                 return pionnen;
@@ -125,7 +123,7 @@ public class SpelPionDAO {
 
                 try (ResultSet rs = statement.executeQuery()) {
                     while (rs.next()) {
-                        pionnen.add(new SpelPion(
+                        pionnen.add(new Object[]{
                                 rs.getInt("speler_id"),
                                 rs.getInt("pion_index"),
                                 rs.getString("pion_type"),
@@ -137,7 +135,7 @@ public class SpelPionDAO {
                                 rs.getBoolean("is_actief"),
                                 rs.getBoolean("is_uit_spel"),
                                 rs.getBoolean("bestuurt_koning")
-                        ));
+                        });
                     }
                 }
             }

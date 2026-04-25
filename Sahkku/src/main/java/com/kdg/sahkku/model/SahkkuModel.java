@@ -1356,16 +1356,16 @@ public class SahkkuModel {
             return;
         }
 
-        SpelPionDAO spelPionDAO = new SpelPionDAO();
-        List<SpelPion> pionStates = new ArrayList<>();
+        PionDAO pionDAO = new PionDAO();
+        List<Object[]> pionStates = new ArrayList<>();
 
         voegPionStatesToeVanSpeler(pionStates, speler1, Gender.MANNEN.name());
         voegPionStatesToeVanSpeler(pionStates, speler2, Gender.VROUWEN.name());
 
-        spelPionDAO.vervangAllePionnenVanSpel(huidigSpel.getSpelId(), pionStates);
+        pionDAO.vervangAllePionnenVanSpel(huidigSpel.getSpelId(), pionStates);
     }
 
-    private void voegPionStatesToeVanSpeler(List<SpelPion> pionStates,
+    private void voegPionStatesToeVanSpeler(List<Object[]> pionStates,
                                             Speler speler,
                                             String spelerGender) {
         for (int i = 0; i < speler.getPionnen().size(); i++) {
@@ -1375,7 +1375,7 @@ public class SahkkuModel {
             Integer bordKolom = pion.isStatus() ? pion.getKolom() : null;
             Integer positieOpPad = pion.getPositie() >= 0 ? pion.getPositie() : null;
 
-            pionStates.add(new SpelPion(
+            pionStates.add(new Object[]{
                     speler.getSpelerId(),
                     i,
                     pion.getPionType().name(),
@@ -1387,7 +1387,7 @@ public class SahkkuModel {
                     pion.isStatus(),
                     pion.isUitSpel(),
                     pion.isBestuurtKoning()
-            ));
+            });
         }
     }
 
@@ -1483,7 +1483,7 @@ public class SahkkuModel {
         SpelDAO spelDAO = new SpelDAO();
         SpelerDAO spelerDAO = new SpelerDAO();
         SpelerSpelInfoDAO spelerSpelInfoDAO = new SpelerSpelInfoDAO();
-        SpelPionDAO spelPionDAO = new SpelPionDAO();
+        PionDAO pionDAO = new PionDAO();
 
         Spel opgeslagenSpel = spelDAO.findById(spelId);
         if (opgeslagenSpel == null) {
@@ -1497,7 +1497,7 @@ public class SahkkuModel {
             return false;
         }
 
-        List<SpelPion> pionStates = spelPionDAO.findBySpelId(spelId);
+        List<Object[]> pionStates = pionDAO.findBySpelId(spelId);
         if (pionStates == null || pionStates.isEmpty()) {
             return false;
         }
@@ -1592,31 +1592,42 @@ public class SahkkuModel {
         return true;
     }
 
-    private void laadPionnenUitState(java.util.List<SpelPion> pionStates) {
+    private void laadPionnenUitState(List<Object[]> pionStates) {
         verwijderKoningClaimVanAllePionnen();
 
-        for (SpelPion state : pionStates) {
+        for (Object[] state : pionStates) {
             Pion pion = new Pion();
-            pion.setEigenaar(state.getSpelerId() == speler1.getSpelerId() ? speler1 : speler2);
-            pion.setPionType(PionType.valueOf(state.getPionType()));
 
-            if (state.isActief()) {
+            int spelerId = (Integer) state[0];
+            String pionType = (String) state[2];
+            String looprichting = (String) state[3];
+            Integer bordRij = (Integer) state[5];
+            Integer bordKolom = (Integer) state[6];
+            Integer positieOpPad = (Integer) state[7];
+            boolean isActief = (Boolean) state[8];
+            boolean isUitSpel = (Boolean) state[9];
+            boolean bestuurtKoning = (Boolean) state[10];
+
+            pion.setEigenaar(spelerId == speler1.getSpelerId() ? speler1 : speler2);
+            pion.setPionType(PionType.valueOf(pionType));
+
+            if (isActief) {
                 pion.setStatus(true);
             } else {
                 pion.deactiveerPion();
             }
 
-            pion.setUitSpel(state.isUitSpel());
+            pion.setUitSpel(isUitSpel);
 
-            if (state.getLooprichtingPion() != null && !state.getLooprichtingPion().isEmpty()) {
-                pion.setLooprichting(state.getLooprichtingPion().charAt(0));
+            if (looprichting != null && !looprichting.isEmpty()) {
+                pion.setLooprichting(looprichting.charAt(0));
             }
 
-            pion.setPositie(state.getPositieOpPad() == null ? -1 : state.getPositieOpPad());
-            pion.setRij(state.getBordRij() == null ? -1 : state.getBordRij());
-            pion.setKolom(state.getBordKolom() == null ? -1 : state.getBordKolom());
+            pion.setPositie(positieOpPad == null ? -1 : positieOpPad);
+            pion.setRij(bordRij == null ? -1 : bordRij);
+            pion.setKolom(bordKolom == null ? -1 : bordKolom);
 
-            if (state.isBestuurtKoning()) {
+            if (bestuurtKoning) {
                 pion.claimKoning();
             }
 
