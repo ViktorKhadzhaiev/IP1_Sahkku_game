@@ -22,7 +22,7 @@ public class BordView extends BorderPane {
     private Label lblTijdSpeler1;
     private Label lblTijdSpeler2;
     private Label lblHuidigeSpeler;
-    private Label lblDobbelResultaat;
+    private ImageView imgDobbelsteen;
     private Label lblKoningStatus;
     private Label lblWinnaar;
     private Label lblValidatieTekst;
@@ -70,7 +70,9 @@ public class BordView extends BorderPane {
         lblValidatieTekst = new Label();
         spelBordContainer = new StackPane();
         bordPane = new Pane();
-        lblDobbelResultaat = new Label("Laatste worp: -");
+        imgDobbelsteen = new ImageView();
+        imgDobbelsteen.setFitWidth(110);
+        imgDobbelsteen.setFitHeight(40);
         lblKoningStatus = new Label("Koning: niemand");
         lblTimer = new Label("Timer: ");
         lblHuidigeSpeler = new Label("Huidige speler: ");
@@ -109,7 +111,7 @@ public class BordView extends BorderPane {
         spelBordContainer.getChildren().addAll(imgViewSpelBord, bordPane);
         bordPane.setPickOnBounds(false);
 
-        VBox middenInfo = new VBox(lblValidatieTekst, lblTimer, lblDobbelResultaat, spelBordContainer, lblWinnaar);
+        VBox middenInfo = new VBox(lblValidatieTekst, lblTimer, imgDobbelsteen, spelBordContainer, lblWinnaar);
         middenInfo.setAlignment(Pos.CENTER);
         middenInfo.setSpacing(15);
         middenInfo.setPadding(new Insets(30));
@@ -414,8 +416,9 @@ public class BordView extends BorderPane {
         this.onVakGekozen = onVakGekozen;
     }
 
-    void setDobbelResultaatTekst(String tekst) {
-        lblDobbelResultaat.setText(tekst);
+    void setDobbelsteenAfbeelding(String imagePad) {
+        Image image = new Image(getClass().getResourceAsStream(imagePad));
+        imgDobbelsteen.setImage(image);
     }
 
     int getGeselecteerdVakRij() {
@@ -465,5 +468,9 @@ public class BordView extends BorderPane {
 
     Label getLblValidatieTekst() {
         return lblValidatieTekst;
+    }
+
+    ImageView getImgDobbelsteen() {
+        return imgDobbelsteen;
     }
 }

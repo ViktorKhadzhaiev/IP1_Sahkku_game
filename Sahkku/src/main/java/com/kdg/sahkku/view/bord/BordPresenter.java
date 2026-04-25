@@ -5,6 +5,7 @@ import com.kdg.sahkku.view.spelregels.SpelregelsPresenter;
 import com.kdg.sahkku.view.spelregels.SpelregelsView;
 import com.kdg.sahkku.view.startScherm.StartPresenter;
 import com.kdg.sahkku.view.startScherm.StartView;
+import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -187,16 +188,18 @@ public class BordPresenter {
         }
 
         int worp = model.getLaatsteWorp();
-        if (worp == 0) {
-            view.setDobbelResultaatTekst("Laatste worp: -");
+        if (worp == 1) {
+            view.setDobbelsteenAfbeelding("/dobbelsteen1.png");
+            speelDobbelAnimatie();
+        } else if (worp == 2) {
+            view.setDobbelsteenAfbeelding("/dobbelsteen2.png");
+            speelDobbelAnimatie();
+        } else if (worp == 3) {
+            view.setDobbelsteenAfbeelding("/dobbelsteen3.png");
+            speelDobbelAnimatie();
         } else {
-            view.setDobbelResultaatTekst("Laatste worp: " + worp);
-        }
-
-        if (model.isTimerModus()) {
-            view.setTimerTekst("Timer: " + formatteerTimer(model.getResterendeTimerSeconden()));
-        } else {
-            view.setTimerTekst("Timer: --:--");
+            view.setDobbelsteenAfbeelding("/dobbelsteenX.png");
+            speelDobbelAnimatie();
         }
 
         updateDobbelKnoppen();
@@ -353,5 +356,10 @@ public class BordPresenter {
         verwerkComputerBeurtAlsNodig();
     }
 
-
+    private void speelDobbelAnimatie() {
+        FadeTransition fade = new FadeTransition(Duration.millis(500), view.getImgDobbelsteen());
+        fade.setFromValue(0.2);
+        fade.setToValue(1.0);
+        fade.play();
+    }
 }
