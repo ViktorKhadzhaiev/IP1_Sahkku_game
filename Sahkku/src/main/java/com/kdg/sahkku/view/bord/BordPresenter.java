@@ -49,7 +49,7 @@ public class BordPresenter {
                 srStage.setScene(new Scene(srview));
                 srStage.setHeight(250);
                 srStage.setWidth(500);
-                srStage.setTitle("1- to 100-Sided Dice -- Results");
+                srStage.setTitle("Spelregels");
                 srStage.showAndWait();
 
             }

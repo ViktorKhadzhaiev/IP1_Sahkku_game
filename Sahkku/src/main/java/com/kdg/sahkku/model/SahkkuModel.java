@@ -137,7 +137,9 @@ public class SahkkuModel {
     }
 
     private void maakStartPionnenVoorSpeler(Speler speler) {
-        for (int i = 0; i < 5; i++) {
+        int aantalPionnen = getAantalStartPionnen();
+
+        for (int i = 0; i < aantalPionnen; i++) {
             Pion pion = new Pion();
             pion.setEigenaar(speler);
             pion.setPionType(PionType.SOLDAAT);
@@ -1676,5 +1678,13 @@ public class SahkkuModel {
                 huidigeBeurt.getDuurInSeconden(),
                 beurtScore
         );
+    }
+
+    private int getAantalStartPionnen() {
+        return switch (bordGrootte) {
+            case KLEIN -> 5;
+            case NORMAAL -> 9;
+            case GROOT -> 15;
+        };
     }
 }

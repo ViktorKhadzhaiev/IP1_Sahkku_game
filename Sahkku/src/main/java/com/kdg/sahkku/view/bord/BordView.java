@@ -161,61 +161,81 @@ public class BordView extends BorderPane {
         double vakBreedte = bordBreedte / aantalKolommen;
         double vakHoogte = bordHoogte / aantalRijen;
 
-        int reserveIndex = 0;
+        List<Pion> reservePionnen = new java.util.ArrayList<>();
 
         for (Pion pion : pionnen) {
             if (pion.isUitSpel()) {
                 continue;
             }
+
+            if (!pion.isStatus()) {
+                reservePionnen.add(pion);
+                continue;
+            }
+
+            int rij = pion.getRij();
+            int kolom = pion.getKolom();
+
+            double centerX = kolom * vakBreedte + vakBreedte / 2;
+            double centerY = rij * vakHoogte + vakHoogte / 2;
+
+            tekenPionAfbeelding(pion, isSpeler1, geselecteerdePion, centerX, centerY);
+        }
+
+        int maxZichtbareReserve = 5;
+        int aantalTeTonen = Math.min(reservePionnen.size(), maxZichtbareReserve);
+
+        for (int i = 0; i < aantalTeTonen; i++) {
+            Pion pion = reservePionnen.get(i);
+
             double centerX;
             double centerY;
 
-            if (pion.isStatus()) {
-                int rij = pion.getRij();
-                int kolom = pion.getKolom();
-
-                centerX = kolom * vakBreedte + vakBreedte / 2;
-                centerY = rij * vakHoogte + vakHoogte / 2;
+            if (isSpeler1) {
+                centerX = -25;
+                centerY = 40 + i * 45;
             } else {
-                // reserveplaats voor niet-actieve pionnen
-                if (isSpeler1) {
-                    centerX = -25;
-                    centerY = 40 + reserveIndex * 45;
-                } else {
-                    centerX = bordBreedte + 25;
-                    centerY = 40 + reserveIndex * 45;
-                }
-                reserveIndex++;
+                centerX = bordBreedte + 40;
+                centerY = 40 + i * 45;
             }
 
-            if (pion == geselecteerdePion) {
-                Rectangle selectieKader = new Rectangle(42, 42);
-                selectieKader.setFill(Color.TRANSPARENT);
-                selectieKader.setStroke(Color.LIMEGREEN);
-                selectieKader.setStrokeWidth(3);
-                selectieKader.setLayoutX(centerX - 21);
-                selectieKader.setLayoutY(centerY - 21);
-
-                bordPane.getChildren().add(selectieKader);
-            }
-
-            String imagePad = bepaalAfbeeldingPad(pion, isSpeler1);
-            Image image = new Image(getClass().getResourceAsStream(imagePad));
-            ImageView imageView = new ImageView(image);
-
-            imageView.setFitWidth(36);
-            imageView.setFitHeight(36);
-            imageView.setLayoutX(centerX - 18);
-            imageView.setLayoutY(centerY - 18);
-
-            imageView.setOnMouseClicked(mouseEvent -> {
-                if (onPionClicked != null) {
-                    onPionClicked.accept(pion);
-                }
-            });
-
-            bordPane.getChildren().add(imageView);
+            tekenPionAfbeelding(pion, isSpeler1, geselecteerdePion, centerX, centerY);
         }
+    }
+
+
+    private void tekenPionAfbeelding(Pion pion,
+                                     boolean isSpeler1,
+                                     Pion geselecteerdePion,
+                                     double centerX,
+                                     double centerY) {
+        if (pion == geselecteerdePion) {
+            Rectangle selectieKader = new Rectangle(42, 42);
+            selectieKader.setFill(Color.TRANSPARENT);
+            selectieKader.setStroke(Color.LIMEGREEN);
+            selectieKader.setStrokeWidth(3);
+            selectieKader.setLayoutX(centerX - 21);
+            selectieKader.setLayoutY(centerY - 21);
+
+            bordPane.getChildren().add(selectieKader);
+        }
+
+        String imagePad = bepaalAfbeeldingPad(pion, isSpeler1);
+        Image image = new Image(getClass().getResourceAsStream(imagePad));
+        ImageView imageView = new ImageView(image);
+
+        imageView.setFitWidth(36);
+        imageView.setFitHeight(36);
+        imageView.setLayoutX(centerX - 18);
+        imageView.setLayoutY(centerY - 18);
+
+        imageView.setOnMouseClicked(mouseEvent -> {
+            if (onPionClicked != null) {
+                onPionClicked.accept(pion);
+            }
+        });
+
+        bordPane.getChildren().add(imageView);
     }
 
     public void tekenKoning(Pion koning, List<Pion> pionnenSpeler1, List<Pion> pionnenSpeler2) {
