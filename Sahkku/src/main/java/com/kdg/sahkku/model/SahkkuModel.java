@@ -679,87 +679,55 @@ public class SahkkuModel {
     }
 
     private int[][] maakPadVoorSpeler1() {
-        return new int[][]{
-                {0, 0},
-                {1, 0},
-                {1, 1},
-                {1, 2},
-                {1, 3},
-                {1, 4},
-                {1, 5},
-                {1, 6},
-                {1, 7},
-                {1, 8},
-                {2, 8},
-                {2, 7},
-                {2, 6},
-                {2, 5},
-                {2, 4},
-                {2, 3},
-                {2, 2},
-                {2, 1},
-                {2, 0},
-                {1, 0},
-                {1, 1},
-                {1, 2},
-                {1, 3},
-                {1, 4},
-                {1, 5},
-                {1, 6},
-                {1, 7},
-                {1, 8},
-                {0, 8},
-                {0, 7},
-                {0, 6},
-                {0, 5},
-                {0, 4},
-                {0, 3},
-                {0, 2},
-                {0, 1},
-                {0, 0}
-        };
+        int kolommen = getAantalKolommen();
+        List<int[]> pad = new ArrayList<>();
+
+        pad.add(new int[]{0, 0});
+        pad.add(new int[]{1, 0});
+
+        for (int kolom = 1; kolom < kolommen; kolom++) {
+            pad.add(new int[]{1, kolom});
+        }
+
+        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
+            pad.add(new int[]{2, kolom});
+        }
+
+        for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad.add(new int[]{1, kolom});
+        }
+
+        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
+            pad.add(new int[]{0, kolom});
+        }
+
+        return pad.toArray(new int[0][0]);
     }
 
     private int[][] maakPadVoorSpeler2() {
-        return new int[][]{
-                {2, 8},
-                {1, 8},
-                {1, 7},
-                {1, 6},
-                {1, 5},
-                {1, 4},
-                {1, 3},
-                {1, 2},
-                {1, 1},
-                {1, 0},
-                {0, 0},
-                {0, 1},
-                {0, 2},
-                {0, 3},
-                {0, 4},
-                {0, 5},
-                {0, 6},
-                {0, 7},
-                {0, 8},
-                {1, 8},
-                {1, 7},
-                {1, 6},
-                {1, 5},
-                {1, 4},
-                {1, 3},
-                {1, 2},
-                {1, 1},
-                {1, 0},
-                {2, 0},
-                {2, 1},
-                {2, 2},
-                {2, 3},
-                {2, 4},
-                {2, 5},
-                {2, 6},
-                {2, 7},
-                {2, 8}
-        };
+        int kolommen = getAantalKolommen();
+        List<int[]> pad = new ArrayList<>();
+
+        pad.add(new int[]{2, kolommen - 1});
+        pad.add(new int[]{1, kolommen - 1});
+
+        for (int kolom = kolommen - 2; kolom >= 0; kolom--) {
+            pad.add(new int[]{1, kolom});
+        }
+
+        for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad.add(new int[]{0, kolom});
+        }
+
+        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
+            pad.add(new int[]{1, kolom});
+        }
+
+        for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad.add(new int[]{2, kolom});
+        }
+
+        return pad.toArray(new int[0][0]);
     }
 
     private boolean heeftSpelerNogSoldaten(Speler speler) {
