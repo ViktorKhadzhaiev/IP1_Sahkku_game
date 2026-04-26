@@ -3,6 +3,8 @@ package com.kdg.sahkku.view.statistiek;
 import com.kdg.sahkku.model.SahkkuModel;
 import com.kdg.sahkku.view.leaderbord.LeaderbordPresenter;
 import com.kdg.sahkku.view.leaderbord.LeaderbordView;
+import com.kdg.sahkku.view.startScherm.StartPresenter;
+import com.kdg.sahkku.view.startScherm.StartView;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -22,8 +24,11 @@ public class StatistiekPresenter {
 
     private void addEventHandlers() {
         view.getBtnTerug().setOnAction(event -> {
-            Stage stage = (Stage) view.getScene().getWindow();
-            stage.close();
+            StartView startView = new StartView();
+            new StartPresenter(model, startView);
+
+            view.getScene().setRoot(startView);
+            startView.getScene().getWindow().sizeToScene();
         });
         view.getBtnLeaderbord().setOnAction(new EventHandler<ActionEvent>() {
             @Override

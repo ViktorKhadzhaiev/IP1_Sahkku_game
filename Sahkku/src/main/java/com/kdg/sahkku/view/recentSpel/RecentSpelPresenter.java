@@ -1,10 +1,7 @@
 package com.kdg.sahkku.view.recentSpel;
 
 import com.kdg.sahkku.dao.SpelDAO;
-import com.kdg.sahkku.dao.LeaderbordDAO;
-import com.kdg.sahkku.model.Leaderbord;
 import com.kdg.sahkku.model.SahkkuModel;
-import com.kdg.sahkku.model.Sorteren;
 import com.kdg.sahkku.view.startScherm.StartPresenter;
 import com.kdg.sahkku.view.startScherm.StartView;
 import javafx.collections.FXCollections;
@@ -12,11 +9,8 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Alert;
-
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 

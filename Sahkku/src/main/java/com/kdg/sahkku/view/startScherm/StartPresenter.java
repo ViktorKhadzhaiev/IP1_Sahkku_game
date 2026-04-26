@@ -75,17 +75,11 @@ public class StartPresenter {
                 StatistiekView statistiekView = new StatistiekView();
                 new StatistiekPresenter(model, statistiekView);
 
-                Stage statistiekStage = new Stage();
-                statistiekStage.setWidth(650);
-                statistiekStage.setHeight(500);
-                statistiekStage.setTitle("Statistieken");
-                statistiekStage.getIcons().add(new Image("/IconGame.png")); // Icon voor een game
+                view.getScene().setRoot(statistiekView);
+                statistiekView.getScene().getWindow().sizeToScene();
+                statistiekView.getScene().getWindow().setWidth(650);
+                statistiekView.getScene().getWindow().setHeight(500);
 
-                Scene scene = new Scene(statistiekView);
-                scene.getStylesheets().add("/style.css");
-
-                statistiekStage.setScene(scene);
-                statistiekStage.showAndWait();
             }
         });
 

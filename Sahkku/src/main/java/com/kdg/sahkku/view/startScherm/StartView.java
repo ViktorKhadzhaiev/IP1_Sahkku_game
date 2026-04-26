@@ -23,7 +23,7 @@ public class StartView extends BorderPane {
 
     private void initialiseNodes() {
         btnStart = new Button("Start");
-        btnSpelregels = new Button ("spelregels");
+        btnSpelregels = new Button ("Spelregels");
         btnRecentSpel = new Button("Recente spellen");
         btnStatistiek = new Button("Statistieken");
         btnAfsluiten = new Button("Afsluiten");
