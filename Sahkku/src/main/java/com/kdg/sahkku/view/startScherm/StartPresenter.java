@@ -60,25 +60,45 @@ public class StartPresenter {
         view.getBtnRecentSpel().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                RecentSpelView recentSpelView = new RecentSpelView();
-                new RecentSpelPresenter(model, recentSpelView);
 
-                view.getScene().setRoot(recentSpelView);
-                recentSpelView.getScene().getWindow().sizeToScene();
-                recentSpelView.getScene().getWindow().setWidth(770);
+                if (model.isDatabankBeschikbaar()) {
+                    RecentSpelView recentSpelView = new RecentSpelView();
+                    new RecentSpelPresenter(model, recentSpelView);
+
+                    view.getScene().setRoot(recentSpelView);
+                    recentSpelView.getScene().getWindow().sizeToScene();
+                    recentSpelView.getScene().getWindow().setWidth(770);
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Databank waarschuwing");
+                    alert.setHeaderText("Recente spellen zijn niet beschikbaar!");
+                    alert.setContentText("De databank is momenteel niet bereikbaar. Je kan wel verder spelen.");
+                    alert.showAndWait();
+                }
+
+
             }
         });
 
         view.getBtnStatistiek().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                StatistiekView statistiekView = new StatistiekView();
-                new StatistiekPresenter(model, statistiekView);
 
-                view.getScene().setRoot(statistiekView);
-                statistiekView.getScene().getWindow().sizeToScene();
-                statistiekView.getScene().getWindow().setWidth(650);
-                statistiekView.getScene().getWindow().setHeight(500);
+                if (model.isDatabankBeschikbaar()) {
+                    StatistiekView statistiekView = new StatistiekView();
+                    new StatistiekPresenter(model, statistiekView);
+
+                    view.getScene().setRoot(statistiekView);
+                    statistiekView.getScene().getWindow().sizeToScene();
+                    statistiekView.getScene().getWindow().setWidth(650);
+                    statistiekView.getScene().getWindow().setHeight(500);
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.WARNING);
+                    alert.setTitle("Databank waarschuwing");
+                    alert.setHeaderText("Statistieken zijn niet beschikbaar!");
+                    alert.setContentText("De databank is momenteel niet bereikbaar. Je kan wel verder spelen.");
+                    alert.showAndWait();
+                }
 
             }
         });
