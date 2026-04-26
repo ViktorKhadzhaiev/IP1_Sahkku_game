@@ -87,6 +87,9 @@ public class SahkkuModel {
 
         this.speler1 = speler1;
         this.speler2 = speler2;
+        if (speler1 == null || speler2 == null || startSpeler == null) {
+            throw new SahkkuException("Nieuw spel kan niet gestart worden zonder geldige spelers.");
+        }
         this.bordGrootte = bordGrootte;
         this.modus = modus;
         this.moeilijkheidsgraad = moeilijkheidsgraad;
@@ -158,6 +161,10 @@ public class SahkkuModel {
     }
 
     private void updatePionVakOpBasisVanPositie(Pion pion) {
+        if (pion == null) {
+            throw new SahkkuException("Pion mag niet null zijn.");
+        }
+
         int[][] pad = getPadVoorPion(pion);
         int positie = pion.getPositie();
 
@@ -512,6 +519,10 @@ public class SahkkuModel {
     }
 
     private int[][] getPadVoorPion(Pion pion) {
+        if (bordGrootte == null) {
+            throw new SahkkuException("Bordgrootte is niet ingesteld.");
+        }
+
         if (pion == null) {
             return maakPadVoorSpeler1();
         }
@@ -617,8 +628,12 @@ public class SahkkuModel {
     }
 
     public void startNieuweBeurt() {
-        if (huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
-            return;
+        if (huidigSpel == null) {
+            throw new SahkkuException("Kan geen beurt starten zonder huidig spel.");
+        }
+
+        if (huidigSpel.getHuidigeSpeler() == null) {
+            throw new SahkkuException("Kan geen beurt starten zonder huidige speler.");
         }
 
         beurtScore = 0;
@@ -1436,6 +1451,10 @@ public class SahkkuModel {
      * @return true als het spel geladen is, anders false
      */
     public boolean laadOpgeslagenSpel(int spelId) {
+        if (spelId <= 0) {
+            throw new IllegalArgumentException("spelId moet groter zijn dan 0");
+        }
+
         if (!isDatabankBeschikbaar()) {
             return false;
         }
