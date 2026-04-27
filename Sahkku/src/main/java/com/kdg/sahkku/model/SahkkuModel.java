@@ -150,10 +150,10 @@ public class SahkkuModel {
             pion.setPositie(-1);
             pion.setUitSpel(false);
 
-            if (speler == speler2) {
-                pion.setLooprichting('L');
-            } else {
+            if (i % 2 == 0) {
                 pion.setLooprichting('R');
+            } else {
+                pion.setLooprichting('L');
             }
 
             speler.voegPionToe(pion);
@@ -388,16 +388,13 @@ public class SahkkuModel {
             return false;
         }
 
-        int[][] pad = getPadVoorPion(geselecteerdePion);
-
-        boolean juistStartVak = geselecteerdDoelRij == pad[0][0]
-                && geselecteerdDoelKolom == pad[0][1];
-
-        if (!juistStartVak) {
+        int[] startVak = getEersteVrijeStartVak(geselecteerdePion.getEigenaar());
+        if (startVak == null) {
             return false;
         }
 
-        return getPionOpVak(geselecteerdDoelRij, geselecteerdDoelKolom, geselecteerdePion) == null;
+        return geselecteerdDoelRij == startVak[0]
+                && geselecteerdDoelKolom == startVak[1];
     }
 
     private boolean isGeldigeVerplaatsZet() {
@@ -451,18 +448,63 @@ public class SahkkuModel {
     }
 
     private void voerActivatieZetUit() {
-        int startPositie = getStartPositieVoorGeselecteerdePion();
+        int[] startVak = getEersteVrijeStartVak(geselecteerdePion.getEigenaar());
 
-        if (startPositie == -1) {
+        if (startVak == null) {
             return;
         }
 
         verhoogScoreVoorPion(geselecteerdePion, 10);
 
         geselecteerdePion.activeerPion();
-        geselecteerdePion.setPositie(startPositie);
-        updatePionVakOpBasisVanPositie(geselecteerdePion);
-        updateLooprichtingOpBasisVanPad(geselecteerdePion);
+        geselecteerdePion.setRij(startVak[0]);
+        geselecteerdePion.setKolom(startVak[1]);
+        geselecteerdePion.setPositie(-1);
+    }
+
+    private boolean staatPionOpStartVak(Pion pion) {
+        if (pion == null || pion.getEigenaar() == null) {
+            return false;
+        }
+
+        int[][] startVakken = getStartVakkenVoorSpeler(pion.getEigenaar());
+
+        for (int[] vak : startVakken) {
+            if (pion.getRij() == vak[0] && pion.getKolom() == vak[1]) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private int berekenEerstePadPositieVanafStartVak(Pion pion) {
+        if (pion == null) {
+            return -1;
+        }
+
+        int kolom = pion.getKolom();
+        int[][] pad = getPadVoorPion(pion);
+
+        for (int i = 0; i < pad.length; i++) {
+            if (pad[i][0] == 1 && pad[i][1] == kolom) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    private int berekenPositieVanVak(Pion pion, int rij, int kolom) {
+        int[][] pad = getPadVoorPion(pion);
+
+        for (int i = 0; i < pad.length; i++) {
+            if (pad[i][0] == rij && pad[i][1] == kolom) {
+                return i;
+            }
+        }
+
+        return -1;
     }
 
     private void voerVerplaatsZetUit() {
@@ -1231,9 +1273,15 @@ public class SahkkuModel {
         }
 
         int[][] pad = getPadVoorPion(pion);
-        int huidigePositie = pion.getPositie();
+        int huidigePositie;
 
-        if (huidigePositie < 0) {
+        if (staatPionOpStartVak(pion) && pion.getPositie() == -1) {
+            huidigePositie = berekenEerstePadPositieVanafStartVak(pion) - 1;
+        } else {
+            huidigePositie = pion.getPositie();
+        }
+
+        if (huidigePositie < -1) {
             return -1;
         }
 
@@ -1676,5 +1724,40 @@ public class SahkkuModel {
             case NORMAAL -> 9;
             case GROOT -> 15;
         };
+    }
+
+    private int[][] getStartVakkenVoorSpeler(Speler speler) {
+        int kolommen = getAantalKolommen();
+        int aantalPionnen = getAantalStartPionnen();
+        int[][] startVakken = new int[aantalPionnen][2];
+
+        if (speler == speler1) {
+            for (int i = 0; i < aantalPionnen; i++) {
+                startVakken[i][0] = 0;
+                startVakken[i][1] = i;
+            }
+        } else {
+            for (int i = 0; i < aantalPionnen; i++) {
+                startVakken[i][0] = 2;
+                startVakken[i][1] = kolommen - 1 - i;
+            }
+        }
+
+        return startVakken;
+    }
+
+    private int[] getEersteVrijeStartVak(Speler speler) {
+        int[][] startVakken = getStartVakkenVoorSpeler(speler);
+
+        for (int[] startVak : startVakken) {
+            int rij = startVak[0];
+            int kolom = startVak[1];
+
+            if (getPionOpVak(rij, kolom, null) == null) {
+                return startVak;
+            }
+        }
+
+        return null;
     }
 }
