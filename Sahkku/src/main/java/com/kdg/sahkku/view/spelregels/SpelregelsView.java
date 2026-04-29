@@ -90,15 +90,16 @@ public class SpelregelsView extends BorderPane {
                 Uitleg voor de verschillende gamemodussen kunnen gevonden worden op het game-instellingen scherm door op de ?-knop te drukken.
                 """);
 
-        txtSpelAttributen.setStyle("-fx-font-size: 24px;");
-        txtVoorStartSpel.setStyle("-fx-font-size: 24px;");
-        txtVerloopSpel.setStyle("-fx-font-size: 24px;");
-        txtGamemodussen.setStyle("-fx-font-size: 24px;");
+        txtSpelAttributen.getStyleClass().add("spelregelTitel");
+        txtVoorStartSpel.getStyleClass().add("spelregelTitel");
+        txtVerloopSpel.getStyleClass().add("spelregelTitel");
+        txtGamemodussen.getStyleClass().add("spelregelTitel");
 
-        txtSpelAttributenText.setStyle("-fx-font-size: 15px;");
-        txtVoorStartSpelText.setStyle("-fx-font-size: 15px;");
-        txtVerloopSpelText.setStyle("-fx-font-size: 15px;");
-        txtGamemodussenText.setStyle("-fx-font-size: 15px;");
+        txtSpelAttributenText.getStyleClass().add("spelregel");
+        txtVoorStartSpelText.getStyleClass().add("spelregel");
+        txtVerloopSpelText.getStyleClass().add("spelregel");
+        txtGamemodussenText.getStyleClass().add("spelregel");
+
 
         textFlowAttributen = new TextFlow(txtSpelAttributen, txtSpelAttributenText);
         textFlowStartSpel = new TextFlow(txtVoorStartSpel, txtVoorStartSpelText);

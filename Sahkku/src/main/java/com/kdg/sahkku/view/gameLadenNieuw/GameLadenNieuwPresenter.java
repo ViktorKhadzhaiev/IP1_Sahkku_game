@@ -21,8 +21,7 @@ public class GameLadenNieuwPresenter {
     }
 
     private void addEventHandlers() {
-        view.getBtnTerug().setOnAction(event ->
-        {
+        view.getBtnTerug().setOnAction(event -> {
             StartView startView = new StartView();
             new StartPresenter(model, startView);
             view.getScene().setRoot(startView);
@@ -30,18 +29,17 @@ public class GameLadenNieuwPresenter {
 
 
         view.getBtnNieuwSpel().setOnAction(event -> {
-                GameInstellingenView gameInstellingenView = new GameInstellingenView();
-                new GameInstellingenPresenter(model, gameInstellingenView);
-                view.getScene().setRoot(gameInstellingenView);
+            GameInstellingenView gameInstellingenView = new GameInstellingenView();
+            new GameInstellingenPresenter(model, gameInstellingenView);
+            view.getScene().setRoot(gameInstellingenView);
         });
 
-        // MOET NOG GELINKT WORDEN MET SPEL_LADEN KLASSE (BESTAAT NU NOG NIET)
         view.getBtnLadenSpel().setOnAction(event -> {
-
             if (model.isDatabankBeschikbaar()) {
                 GameLadenView gameLadenView = new GameLadenView();
                 new GameLadenPresenter(model, gameLadenView);
                 view.getScene().setRoot(gameLadenView);
+                gameLadenView.getScene().getWindow().sizeToScene();
             } else {
                 Alert alert = new Alert(Alert.AlertType.WARNING);
                 alert.setTitle("Databank waarschuwing");

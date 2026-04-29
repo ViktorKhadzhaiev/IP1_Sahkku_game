@@ -259,30 +259,38 @@ public class SpelDAO {
      *
      * @return een lijst met gepauzeerde spellen
      */
-    public List<String[]> findPausedGames() {
-        List<String[]> pausedGames = new ArrayList<>();
+    public List<GepauzeerdSpel> findPausedGames() {
+        List<GepauzeerdSpel> pausedGames = new ArrayList<>();
 
         String sql = """
-            SELECT s.spel_id,
-                   s.datum_spel,
-                   s.modus_naam,
-                   s.bord_grootte,
-                   p1.speler_naam AS speler1_naam,
-                   p2.speler_naam AS speler2_naam
-            FROM spel s
-            JOIN speler p1 ON p1.speler_id = (
-                SELECT MIN(ssi.speler_id)
-                FROM speler_spel_info ssi
-                WHERE ssi.spel_id = s.spel_id
-            )
-            JOIN speler p2 ON p2.speler_id = (
-                SELECT MAX(ssi.speler_id)
-                FROM speler_spel_info ssi
-                WHERE ssi.spel_id = s.spel_id
-            )
-            WHERE s.spel_status = 'GEPAUZEERD'
-            ORDER BY s.datum_spel DESC, s.spel_id DESC
-            """;
+                SELECT s.spel_id,
+                       s.datum_spel,
+                       s.modus_naam,
+                       s.bord_grootte,
+                       s.moeilijkheid_naam,
+                       s.speel_tijd,
+                       start.speler_naam AS startSpeler_naam,
+                       p1.speler_naam AS speler1_naam,
+                       p2.speler_naam AS speler2_naam,
+                       info1.totale_score AS speler1_score,
+                       info2.totale_score AS speler2_score
+                FROM spel s
+                JOIN speler start ON start.speler_id = s.start_speler_id
+                JOIN speler p1 ON p1.speler_id = (
+                    SELECT MIN(ssi.speler_id)
+                    FROM speler_spel_info ssi
+                    WHERE ssi.spel_id = s.spel_id
+                )
+                JOIN speler p2 ON p2.speler_id = (
+                    SELECT MAX(ssi.speler_id)
+                    FROM speler_spel_info ssi
+                    WHERE ssi.spel_id = s.spel_id
+                )
+                JOIN speler_spel_info info1 ON info1.spel_id = s.spel_id AND info1.speler_id = p1.speler_id
+                JOIN speler_spel_info info2 ON info2.spel_id = s.spel_id AND info2.speler_id = p2.speler_id
+                WHERE s.spel_status = 'GEPAUZEERD'
+                ORDER BY s.datum_spel DESC, s.spel_id DESC
+                """;
 
         try (Connection connection = databaseConnection.getConnection()) {
             if (connection == null) {
@@ -294,14 +302,20 @@ public class SpelDAO {
                  ResultSet resultSet = statement.executeQuery()) {
 
                 while (resultSet.next()) {
-                    String[] row = new String[6];
-                    row[0] = String.valueOf(resultSet.getInt("spel_id"));
-                    row[1] = String.valueOf(resultSet.getDate("datum_spel"));
-                    row[2] = resultSet.getString("speler1_naam");
-                    row[3] = resultSet.getString("speler2_naam");
-                    row[4] = resultSet.getString("modus_naam");
-                    row[5] = resultSet.getString("bord_grootte");
-                    pausedGames.add(row);
+                    GepauzeerdSpel spel = new GepauzeerdSpel(
+                            resultSet.getInt("spel_id"),
+                            resultSet.getString("speler1_naam"),
+                            resultSet.getString("speler2_naam"),
+                            resultSet.getString("startSpeler_naam"),
+                            resultSet.getString("bord_grootte"),
+                            resultSet.getString("modus_naam"),
+                            resultSet.getString("moeilijkheid_naam"),
+                            resultSet.getInt("speler1_score"),
+                            resultSet.getInt("speler2_score"),
+                            resultSet.getTime("speel_tijd").toLocalTime(),
+                            resultSet.getDate("datum_spel").toLocalDate());
+
+                    pausedGames.add(spel);
                 }
             }
         } catch (SQLException e) {

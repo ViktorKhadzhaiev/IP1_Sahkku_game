@@ -18,6 +18,7 @@ public class LeaderbordPresenter {
     private final LeaderbordView view;
     private final ObservableList<String> leaderbordstring = FXCollections.observableArrayList();
     private ArrayList<Leaderbord> leaderbord = new ArrayList<>();
+
     // constructor
     public LeaderbordPresenter(SahkkuModel model, LeaderbordView view) {
         this.model = model;
@@ -28,15 +29,12 @@ public class LeaderbordPresenter {
     }
 
     private void updateView() {
-
         view.getListview().setItems(leaderbordString());
     }
 
-    private ObservableList<String> leaderbordString()
-    {
+    private ObservableList<String> leaderbordString() {
         leaderbordstring.clear();
-        for(Leaderbord l : leaderbord)
-        {
+        for (Leaderbord l : leaderbord) {
             leaderbordstring.add(l.toString());
         }
         return leaderbordstring;
@@ -104,6 +102,7 @@ public class LeaderbordPresenter {
                     );
                     leaderbord.add(entry);
                 }
+                resultSet.close();
             } catch (SQLException e) {
                 System.out.println("Fout bij ophalen leaderbord: " + e.getMessage());
             }
