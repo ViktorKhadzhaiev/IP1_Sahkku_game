@@ -216,7 +216,9 @@ public class BordPresenter {
         view.tekenKoning(
                 model.getKoning(),
                 model.getSpeler1().getPionnen(),
-                model.getSpeler2().getPionnen()
+                model.getSpeler2().getPionnen(),
+                model.getKoningAfbeeldingPad(),
+                model.getGeselecteerdePion()
         );
 
         view.setKoningStatus(model.getKoningStatusTekst());

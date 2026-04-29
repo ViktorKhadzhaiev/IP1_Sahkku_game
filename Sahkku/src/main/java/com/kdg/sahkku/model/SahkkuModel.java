@@ -32,6 +32,7 @@ public class SahkkuModel {
     private int geselecteerdDoelKolom = -1;
     private Pion geselecteerdePion;
     private Pion koning;
+    private Speler koningEigenaar;
     private Beurt huidigeBeurt;
     private int laatsteBeurtTijdSpeler1;
     private int laatsteBeurtTijdSpeler2;
@@ -113,6 +114,7 @@ public class SahkkuModel {
 
         this.dobbelsteenworp = new Dobbelsteenworp();
         this.geselecteerdePion = null;
+        this.koningEigenaar = null;
         resetGeselecteerdDoelvak();
 
         initialiseerPionnen();
@@ -222,6 +224,15 @@ public class SahkkuModel {
             return false;
         }
 
+        if (pion == koning) {
+            if (koningEigenaar != huidigSpel.getHuidigeSpeler()) {
+                return false;
+            }
+
+            geselecteerdePion = pion;
+            return true;
+        }
+
         if (pion.isUitSpel()) {
             return false;
         }
@@ -250,48 +261,29 @@ public class SahkkuModel {
             return;
         }
 
+        if (pion == koning) {
+            return;
+        }
+
         if (!pion.isStatus()) {
             return;
         }
 
         if (pion.getRij() == koning.getRij() && pion.getKolom() == koning.getKolom()) {
-            verwijderKoningClaimVanAllePionnen();
-            pion.claimKoning();
+            koningEigenaar = pion.getEigenaar();
         }
     }
 
     private void verwijderKoningClaimVanAllePionnen() {
-        for (Pion pion : speler1.getPionnen()) {
-            pion.verliesKoning();
-        }
-
-        for (Pion pion : speler2.getPionnen()) {
-            pion.verliesKoning();
-        }
+        koningEigenaar = null;
     }
 
     public Pion getPionMetKoningClaim() {
-        for (Pion pion : speler1.getPionnen()) {
-            if (pion.isBestuurtKoning()) {
-                return pion;
-            }
-        }
-
-        for (Pion pion : speler2.getPionnen()) {
-            if (pion.isBestuurtKoning()) {
-                return pion;
-            }
-        }
-
         return null;
     }
 
     public Speler getSpelerMetKoningClaim() {
-        Pion pion = getPionMetKoningClaim();
-        if (pion == null) {
-            return null;
-        }
-        return pion.getEigenaar();
+        return koningEigenaar;
     }
 
 
@@ -372,6 +364,10 @@ public class SahkkuModel {
             return false;
         }
 
+        if (geselecteerdePion == koning) {
+            return isGeldigeKoningZet();
+        }
+
         if (geselecteerdePion.getEigenaar() != huidigSpel.getHuidigeSpeler()) {
             return false;
         }
@@ -434,7 +430,9 @@ public class SahkkuModel {
             return false;
         }
 
-        if (!geselecteerdePion.isStatus()) {
+        if (geselecteerdePion == koning) {
+            voerKoningZetUit();
+        } else if (!geselecteerdePion.isStatus()) {
             voerActivatieZetUit();
         } else {
             voerVerplaatsZetUit();
@@ -1178,6 +1176,14 @@ public class SahkkuModel {
 
         gooiDobbelsteen();
 
+        //    40% kans dat computer eerst de koning probeert, lukt het niet, dan gaat hij verder met gewone pionlogica
+        if (magComputerKoningGebruiken() && Math.random() < 0.4) {
+            if (probeerComputerKoningZet()) {
+                beurtAfrondenNaComputerZet();
+                return true;
+            }
+        }
+
         // 1. als worp 1: probeer eerst een pion te activeren
         if (getLaatsteWorp() == 1) {
             Pion teActiveren = zoekEersteInactievePionVanHuidigeSpeler();
@@ -1326,6 +1332,37 @@ public class SahkkuModel {
         geselecteerdDoelKolom = oudeKolom;
 
         return geldig;
+    }
+
+    private boolean magComputerKoningGebruiken() {
+        return koning != null
+                && koningEigenaar != null
+                && huidigSpel != null
+                && huidigSpel.getHuidigeSpeler() == koningEigenaar
+                && huidigSpel.getHuidigeSpeler().getSpelerType() == SpelerType.COMPUTER;
+    }
+
+    private boolean probeerComputerKoningZet() {
+        if (!magComputerKoningGebruiken()) {
+            return false;
+        }
+
+        int worp = getLaatsteWorp();
+
+        for (int rij = 0; rij < 3; rij++) {
+            for (int kolom = 0; kolom < getAantalKolommen(); kolom++) {
+                geselecteerdePion = koning;
+                geselecteerdDoelRij = rij;
+                geselecteerdDoelKolom = kolom;
+
+                if (isGeldigeKoningZet()) {
+                    voerKoningZetUit();
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
 
@@ -1620,6 +1657,8 @@ public class SahkkuModel {
     }
 
     private void laadPionnenUitState(List<Object[]> pionStates) {
+        koningEigenaar = null;
+
         verwijderKoningClaimVanAllePionnen();
 
         for (Object[] state : pionStates) {
@@ -1655,7 +1694,7 @@ public class SahkkuModel {
             pion.setKolom(bordKolom == null ? -1 : bordKolom);
 
             if (bestuurtKoning) {
-                pion.claimKoning();
+                koningEigenaar = pion.getEigenaar();
             }
 
             if (pion.getEigenaar() == speler1) {
@@ -1759,5 +1798,78 @@ public class SahkkuModel {
         }
 
         return null;
+    }
+
+    // koning logica
+    public String getKoningAfbeeldingPad() {
+        if (koningEigenaar == null) {
+            return "/pionnen/wit-koning.png";
+        }
+
+        if (koningEigenaar == speler1) {
+            return "/pionnen/man-koning.png";
+        }
+
+        return "/pionnen/vrouw-koning.png";
+    }
+
+    private boolean isGeldigeKoningZet() {
+        if (koning == null || huidigSpel == null || huidigSpel.getHuidigeSpeler() == null) {
+            return false;
+        }
+
+        if (koningEigenaar != huidigSpel.getHuidigeSpeler()) {
+            return false;
+        }
+
+        if (!isVakBinnenBord(geselecteerdDoelRij, geselecteerdDoelKolom)) {
+            return false;
+        }
+
+        int worp = getLaatsteWorp();
+        if (worp <= 0) {
+            return false;
+        }
+
+        int verschilRij = Math.abs(koning.getRij() - geselecteerdDoelRij);
+        int verschilKolom = Math.abs(koning.getKolom() - geselecteerdDoelKolom);
+
+        int afstand = verschilRij + verschilKolom;
+
+        if (afstand < 1 || afstand > worp) {
+            return false;
+        }
+
+        Pion pionOpDoelvak = getPionOpVak(geselecteerdDoelRij, geselecteerdDoelKolom, koning);
+
+        if (pionOpDoelvak != null && pionOpDoelvak.getEigenaar() == huidigSpel.getHuidigeSpeler()) {
+            return false;
+        }
+
+        return true;
+    }
+
+    private boolean isVakBinnenBord(int rij, int kolom) {
+        return rij >= 0 && rij < 3 && kolom >= 0 && kolom < getAantalKolommen();
+    }
+
+    private void voerKoningZetUit() {
+        Pion pionOpDoelvak = getPionOpVak(geselecteerdDoelRij, geselecteerdDoelKolom, koning);
+
+        if (pionOpDoelvak != null && pionOpDoelvak.getEigenaar() != huidigSpel.getHuidigeSpeler()) {
+            verwijderPionVanBord(pionOpDoelvak);
+            verhoogScoreVoorPion(koningAlsPseudopion(), 20);
+        } else {
+            verhoogScoreVoorPion(koningAlsPseudopion(), 10);
+        }
+
+        koning.setRij(geselecteerdDoelRij);
+        koning.setKolom(geselecteerdDoelKolom);
+    }
+
+    private Pion koningAlsPseudopion() {
+        Pion pseudo = new Pion();
+        pseudo.setEigenaar(huidigSpel.getHuidigeSpeler());
+        return pseudo;
     }
 }

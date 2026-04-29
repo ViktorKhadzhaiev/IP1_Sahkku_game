@@ -240,7 +240,11 @@ public class BordView extends BorderPane {
         bordPane.getChildren().add(imageView);
     }
 
-    public void tekenKoning(Pion koning, List<Pion> pionnenSpeler1, List<Pion> pionnenSpeler2) {
+    public void tekenKoning(Pion koning,
+                            List<Pion> pionnenSpeler1,
+                            List<Pion> pionnenSpeler2,
+                            String imagePad,
+                            Pion geselecteerdePion) {
         if (koning == null || imgViewSpelBord.getImage() == null) {
             return;
         }
@@ -258,12 +262,28 @@ public class BordView extends BorderPane {
         double centerX = koning.getKolom() * vakBreedte + vakBreedte / 2;
         double centerY = koning.getRij() * vakHoogte + vakHoogte / 2;
 
-        Image image = new Image(getClass().getResourceAsStream("/pionnen/wit-koning.png"));
+        if (koning == geselecteerdePion) {
+            Rectangle selectieKader = new Rectangle(46, 46);
+            selectieKader.setFill(Color.TRANSPARENT);
+            selectieKader.setStroke(Color.LIMEGREEN);
+            selectieKader.setStrokeWidth(3);
+            selectieKader.setLayoutX(centerX - 23);
+            selectieKader.setLayoutY(centerY - 23);
+            bordPane.getChildren().add(selectieKader);
+        }
+
+        Image image = new Image(getClass().getResourceAsStream(imagePad));
         ImageView imageView = new ImageView(image);
         imageView.setFitWidth(42);
         imageView.setFitHeight(42);
         imageView.setLayoutX(centerX - 21);
         imageView.setLayoutY(centerY - 21);
+
+        imageView.setOnMouseClicked(mouseEvent -> {
+            if (onPionClicked != null) {
+                onPionClicked.accept(koning);
+            }
+        });
 
         bordPane.getChildren().add(imageView);
     }
