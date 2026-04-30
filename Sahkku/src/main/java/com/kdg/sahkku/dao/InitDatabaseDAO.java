@@ -67,7 +67,7 @@ public class InitDatabaseDAO {
         SpelDAO spelDAO = new SpelDAO();
 
         Spel spel = new Spel(spelers.get(0), LocalDate.of(2026, 3, 30), Modus.VEROVERING, Grootte.NORMAAL, Moeilijkheidsgraad.SPELER);
-        spel.setSpelTijd(LocalTime.of(0, 30, 11));
+        spel.setSpelTijd(LocalTime.of(19, 1, 11));
         spel.setGewonnenSpeler(spelers.get(0));
         spel.setHuidigeSpeler(spelers.get(2));
         spelDAO.create(spel, 4, 0);
@@ -75,7 +75,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(1), LocalDate.of(2026, 3, 25), Modus.VEROVERING, Grootte.NORMAAL, Moeilijkheidsgraad.SPELER);
-        spel.setSpelTijd(LocalTime.of(0, 20, 50));
+        spel.setSpelTijd(LocalTime.of(20, 0, 5));
         spel.setGewonnenSpeler(spelers.get(3));
         spel.setHuidigeSpeler(spelers.get(3));
         spelDAO.create(spel, 3, 0);
@@ -83,7 +83,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(0), LocalDate.of(2026, 3, 22), Modus.VEROVERING, Grootte.KLEIN, Moeilijkheidsgraad.SPELER);
-        spel.setSpelTijd(LocalTime.of(0, 10, 15));
+        spel.setSpelTijd(LocalTime.of(14, 37, 45));
         spel.setGewonnenSpeler(spelers.get(2));
         spel.setHuidigeSpeler(spelers.get(2));
         spelDAO.create(spel, 2, 0);
@@ -91,7 +91,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(3), LocalDate.of(2026, 3, 20), Modus.VEROVERING, Grootte.KLEIN, Moeilijkheidsgraad.SPELER);
-        spel.setSpelTijd(LocalTime.of(0, 15, 40));
+        spel.setSpelTijd(LocalTime.of(18, 15, 27));
         spel.setGewonnenSpeler(spelers.get(2));
         spel.setHuidigeSpeler(spelers.get(2));
         spelDAO.create(spel, 5, 0);
@@ -99,7 +99,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(2), LocalDate.of(2026, 3, 31), Modus.VEROVERING, Grootte.GROOT, Moeilijkheidsgraad.SPELER);
-        spel.setSpelTijd(LocalTime.of(1, 5, 20));
+        spel.setSpelTijd(LocalTime.of(10, 50, 52));
         spel.setGewonnenSpeler(spelers.get(0));
         spel.setHuidigeSpeler(spelers.get(0));
         spelDAO.create(spel, 6, 0);
@@ -107,7 +107,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(3), LocalDate.of(2026, 3, 21), Modus.VEROVERING, Grootte.GROOT, Moeilijkheidsgraad.SPELER);
-        spel.setSpelTijd(LocalTime.of(1, 2, 55));
+        spel.setSpelTijd(LocalTime.of(21, 53, 25));
         spel.setGewonnenSpeler(spelers.get(1));
         spel.setHuidigeSpeler(spelers.get(1));
         spelDAO.create(spel, 1, 0);
@@ -115,7 +115,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(4), LocalDate.of(2026, 3, 23), Modus.KINGS_QUEST, Grootte.NORMAAL, Moeilijkheidsgraad.MAKKELIJK);
-        spel.setSpelTijd(LocalTime.of(0, 30, 0));
+        spel.setSpelTijd(LocalTime.of(22, 30, 43));
         spel.setGewonnenSpeler(spelers.get(1));
         spel.setHuidigeSpeler(spelers.get(1));
         spelDAO.create(spel, 2, 0);
@@ -123,7 +123,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(0), LocalDate.of(2026, 3, 26), Modus.KINGS_QUEST, Grootte.GROOT, Moeilijkheidsgraad.NORMAAL);
-        spel.setSpelTijd(LocalTime.of(0, 50, 0));
+        spel.setSpelTijd(LocalTime.of(13, 1, 49));
         spel.setGewonnenSpeler(spelers.get(4));
         spel.setHuidigeSpeler(spelers.get(4));
         spelDAO.create(spel, 4, 0);
@@ -131,7 +131,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(3), LocalDate.of(2026, 3, 25), Modus.KINGS_QUEST, Grootte.NORMAAL, Moeilijkheidsgraad.MOEILIJK);
-        spel.setSpelTijd(LocalTime.of(0, 30, 0));
+        spel.setSpelTijd(LocalTime.of(21, 26, 19));
         spel.setGewonnenSpeler(spelers.get(4));
         spel.setHuidigeSpeler(spelers.get(4));
         spelDAO.create(spel, 3, 0);
@@ -139,7 +139,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(4), LocalDate.of(2026, 3, 23), Modus.KINGS_QUEST, Grootte.NORMAAL, Moeilijkheidsgraad.NORMAAL);
-        spel.setSpelTijd(LocalTime.of(0, 30, 0));
+        spel.setSpelTijd(LocalTime.of(9, 2, 32));
         spel.setGewonnenSpeler(spelers.get(1));
         spel.setHuidigeSpeler(spelers.get(1));
         spelDAO.create(spel, 1, 0);
@@ -147,7 +147,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(4), LocalDate.of(2026, 3, 30), Modus.KINGS_QUEST, Grootte.KLEIN, Moeilijkheidsgraad.MOEILIJK);
-        spel.setSpelTijd(LocalTime.of(0, 15, 0));
+        spel.setSpelTijd(LocalTime.of(8, 45, 32));
         spel.setGewonnenSpeler(spelers.get(2));
         spel.setHuidigeSpeler(spelers.get(2));
         spelDAO.create(spel, 6, 0);
@@ -155,7 +155,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(1), LocalDate.of(2026, 3, 21), Modus.TIME_RUN, Grootte.NORMAAL, Moeilijkheidsgraad.SPELER);
-        spel.setSpelTijd(LocalTime.of(0, 30, 0));
+        spel.setSpelTijd(LocalTime.of(7, 52, 33));
         spel.setGewonnenSpeler(spelers.get(3));
         spel.setHuidigeSpeler(spelers.get(3));
         spelDAO.create(spel, 5, 0);
@@ -163,7 +163,7 @@ public class InitDatabaseDAO {
         spellen.add(spel);
 
         spel = new Spel(spelers.get(2), LocalDate.of(2026, 3, 21), Modus.TIME_RUN, Grootte.GROOT, Moeilijkheidsgraad.SPELER);
-        spel.setSpelTijd(LocalTime.of(0, 50, 0));
+        spel.setSpelTijd(LocalTime.of(14, 38, 34));
         spel.setGewonnenSpeler(spelers.get(0));
         spel.setHuidigeSpeler(spelers.get(0));
         spelDAO.create(spel, 4, 0);
