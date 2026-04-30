@@ -1081,24 +1081,20 @@ public class SahkkuModel {
         return speler2;
     }
 
-    public boolean isSpeler1AanZet() {
+    public boolean isDobbelKnopSpeler1Actief() {
         return huidigSpel != null
                 && huidigSpel.isGestart()
-                && huidigSpel.getHuidigeSpeler() != null
-                && speler1 != null
-                && huidigSpel.getHuidigeSpeler().getSpelerId() == speler1.getSpelerId();
+                && huidigSpel.getHuidigeSpeler() == speler1;
     }
 
-    public boolean isSpeler2AanZet() {
+    public boolean isDobbelKnopSpeler2Actief() {
+        if (speler2 != null && speler2.getSpelerType() == SpelerType.COMPUTER) {
+            return false;
+        }
+
         return huidigSpel != null
                 && huidigSpel.isGestart()
-                && huidigSpel.getHuidigeSpeler() != null
-                && speler2 != null
-                && huidigSpel.getHuidigeSpeler().getSpelerId() == speler2.getSpelerId();
-    }
-
-    public boolean isSpeler2Computer() {
-        return speler2 != null && speler2.getSpelerType() == SpelerType.COMPUTER;
+                && huidigSpel.getHuidigeSpeler() == speler2;
     }
 
     public boolean isHuidigeSpelerComputer() {

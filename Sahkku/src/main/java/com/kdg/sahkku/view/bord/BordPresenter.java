@@ -247,18 +247,8 @@ public class BordPresenter {
     }
 
     private void updateDobbelKnoppen() {
-        if (model.getHuidigSpel() == null || !model.getHuidigSpel().isGestart()) {
-            view.getBtnDobbelSpeler1().setDisable(true);
-            view.getBtnDobbelSpeler2().setDisable(true);
-            return;
-        }
-
-        view.getBtnDobbelSpeler1().setDisable(!model.isSpeler1AanZet());
-        view.getBtnDobbelSpeler2().setDisable(!model.isSpeler2AanZet());
-
-        if (model.isSpeler2Computer()) {
-            view.getBtnDobbelSpeler2().setDisable(true);
-        }
+        view.getBtnDobbelSpeler1().setDisable(!model.isDobbelKnopSpeler1Actief());
+        view.getBtnDobbelSpeler2().setDisable(!model.isDobbelKnopSpeler2Actief());
     }
 
     private void verwerkComputerBeurtAlsNodig() {

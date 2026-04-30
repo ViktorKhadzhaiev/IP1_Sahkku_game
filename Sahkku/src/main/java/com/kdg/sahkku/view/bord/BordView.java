@@ -197,7 +197,7 @@ public class BordView extends BorderPane {
                 centerX = -25;
                 centerY = 40 + i * 45;
             } else {
-                centerX = bordBreedte + 40;
+                centerX = bordBreedte + 25;
                 centerY = 40 + i * 45;
             }
 
