@@ -1427,7 +1427,7 @@ public class SahkkuModel {
             return;
         }
 
-        if (speler1 == null || speler2 == null) {
+        if (speler1 == null || speler2 == null || koning == null) {
             return;
         }
 
@@ -1440,6 +1440,26 @@ public class SahkkuModel {
 
         voegPionStatesToeVanSpeler(pionStates, speler1, Gender.MANNEN.name());
         voegPionStatesToeVanSpeler(pionStates, speler2, Gender.VROUWEN.name());
+
+        Integer koningSpelerId = null;
+        if (koningEigenaar != null) {
+            koningSpelerId = koningEigenaar.getSpelerId();
+        }
+
+        // de koning opslagen in game state
+        pionStates.add(new Object[]{
+                koningSpelerId,              // speler_id
+                -1,                          // pion_index
+                PionType.KONING.name(),      // pion_type
+                null,                        // looprichting_pion
+                null,                        // gender_pion
+                koning.getRij(),             // bord_rij
+                koning.getKolom(),           // bord_kolom
+                null,                        // positie_op_pad
+                true,                        // is_actief
+                false,                       // is_uit_spel
+                false                        // bestuurt_koning
+        });
 
         pionDAO.vervangAllePionnenVanSpel(huidigSpel.getSpelId(), pionStates);
     }
@@ -1678,12 +1698,8 @@ public class SahkkuModel {
     private void laadPionnenUitState(List<Object[]> pionStates) {
         koningEigenaar = null;
 
-        verwijderKoningClaimVanAllePionnen();
-
         for (Object[] state : pionStates) {
-            Pion pion = new Pion();
-
-            int spelerId = (Integer) state[0];
+            Integer spelerId = (Integer) state[0];
             String pionType = (String) state[2];
             String looprichting = (String) state[3];
             Integer bordRij = (Integer) state[5];
@@ -1693,7 +1709,29 @@ public class SahkkuModel {
             boolean isUitSpel = (Boolean) state[9];
             boolean bestuurtKoning = (Boolean) state[10];
 
-            pion.setEigenaar(spelerId == speler1.getSpelerId() ? speler1 : speler2);
+            if (PionType.KONING.name().equals(pionType)) {
+                koning.setPionType(PionType.KONING);
+                koning.setStatus(true);
+                koning.setUitSpel(false);
+                koning.setPositie(-1);
+                koning.setRij(bordRij == null ? 1 : bordRij);
+                koning.setKolom(bordKolom == null ? getAantalKolommen() / 2 : bordKolom);
+
+                if (spelerId == null) {
+                    koningEigenaar = null;
+                } else if (spelerId == speler1.getSpelerId()) {
+                    koningEigenaar = speler1;
+                } else if (spelerId == speler2.getSpelerId()) {
+                    koningEigenaar = speler2;
+                } else {
+                    koningEigenaar = null;
+                }
+
+                continue;
+            }
+
+            Pion pion = new Pion();
+            pion.setEigenaar(spelerId != null && spelerId == speler1.getSpelerId() ? speler1 : speler2);
             pion.setPionType(PionType.valueOf(pionType));
 
             if (isActief) {
@@ -1712,10 +1750,6 @@ public class SahkkuModel {
             pion.setRij(bordRij == null ? -1 : bordRij);
             pion.setKolom(bordKolom == null ? -1 : bordKolom);
 
-            if (bestuurtKoning) {
-                koningEigenaar = pion.getEigenaar();
-            }
-
             if (pion.getEigenaar() == speler1) {
                 speler1.voegPionToe(pion);
             } else {
@@ -1723,7 +1757,6 @@ public class SahkkuModel {
             }
         }
     }
-
     /**
      * Slaat het huidige spel op met status {@code GEPAUZEERD}.
      *

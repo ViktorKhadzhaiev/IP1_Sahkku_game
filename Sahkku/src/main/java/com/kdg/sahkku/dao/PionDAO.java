@@ -47,7 +47,14 @@ public class PionDAO {
 
                 for (Object[] state : pionStates) {
                     insertStatement.setInt(1, spelId);
-                    insertStatement.setInt(2, (Integer) state[0]);
+
+                    // not null toelaten voor speler_id als er nog geen enkele speler de koning bestuurt
+                    if (state[0] == null) {
+                        insertStatement.setNull(2, Types.INTEGER);
+                    } else {
+                        insertStatement.setInt(2, (Integer) state[0]);
+                    }
+
                     insertStatement.setInt(3, (Integer) state[1]);
                     insertStatement.setString(4, (String) state[2]);
                     insertStatement.setString(5, (String) state[3]);
