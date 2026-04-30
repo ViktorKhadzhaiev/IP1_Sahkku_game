@@ -34,6 +34,8 @@ public class GameLadenPresenter {
             GameLadenNieuwView gameLadenNieuwView = new GameLadenNieuwView();
             new GameLadenNieuwPresenter(model, gameLadenNieuwView);
             view.getScene().setRoot(gameLadenNieuwView);
+            gameLadenNieuwView.getScene().getWindow().sizeToScene();
+            gameLadenNieuwView.getScene().getWindow().setHeight(450);
         });
     }
 
@@ -89,7 +91,7 @@ public class GameLadenPresenter {
             System.out.println("Spel laden: " + s.getSpel_id());
             model.laadOpgeslagenSpel(s.getSpel_id());
             BordView bordView = new BordView();
-            BordPresenter presenter = new BordPresenter(model, bordView);
+            new BordPresenter(model, bordView);
             Stage spelLadenStage = new Stage();
             Scene spelLadenScene = new Scene(bordView);
             spelLadenStage.setScene(spelLadenScene);
