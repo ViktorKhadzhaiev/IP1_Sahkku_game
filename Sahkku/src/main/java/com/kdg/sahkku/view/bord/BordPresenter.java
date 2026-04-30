@@ -306,6 +306,7 @@ public class BordPresenter {
         modusTimerTimeline = new Timeline(
                 new KeyFrame(Duration.seconds(1), event -> {
                     model.tickModusTimer();
+                    controleerTimerEindeEnStopSpel();
                     updateView();
                 })
         );
@@ -317,6 +318,29 @@ public class BordPresenter {
     private void stopModusTimerAlsNodig() {
         if (modusTimerTimeline != null) {
             modusTimerTimeline.stop();
+        }
+    }
+
+    private void controleerTimerEindeEnStopSpel() {
+        if (!model.isTimerModus()) {
+            return;
+        }
+
+        if (!model.isTimerVerlopen()) {
+            return;
+        }
+
+        model.verwerkTimerEinde();
+        model.voltooiHuidigSpel();
+        stopModusTimerAlsNodig();
+
+        if (model.getModus() == com.kdg.sahkku.model.Modus.TIME_RUN
+                && model.getHuidigSpel().getGewonnenSpeler() == null) {
+            view.setWinnaarTekst("Gelijkspel");
+        } else if (model.getHuidigSpel().getGewonnenSpeler() != null) {
+            view.setWinnaarTekst("Winnaar: " + model.getHuidigSpel().getGewonnenSpeler().getSpelerNaam());
+        } else {
+            view.setWinnaarTekst("Geen winnaar");
         }
     }
 

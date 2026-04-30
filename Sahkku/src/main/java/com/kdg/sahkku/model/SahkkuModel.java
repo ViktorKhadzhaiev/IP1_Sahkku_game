@@ -207,6 +207,10 @@ public class SahkkuModel {
         return koning;
     }
 
+    public Modus getModus() {
+        return modus;
+    }
+
 
     //methoden
     public void gooiDobbelsteen() {
