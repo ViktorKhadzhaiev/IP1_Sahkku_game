@@ -3,7 +3,6 @@ package com.kdg.sahkku.dao;
 import com.kdg.sahkku.model.*;
 
 import java.sql.*;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,9 +26,8 @@ public class SpelDAO {
                 spel_status,
                 huidige_speler_id,
                 laatste_worp,
-                resterende_timer_seconden,
-                tijd_spel
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                resterende_timer_seconden
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
         try (Connection connection = databaseConnection.getConnection()) {
@@ -65,7 +63,6 @@ public class SpelDAO {
                 } else {
                     statement.setNull(11, Types.INTEGER);
                 }
-                statement.setTime(12,Time.valueOf(LocalTime.now()));
                 statement.executeUpdate();
 
                 try (ResultSet resultSet = statement.getGeneratedKeys()) {
