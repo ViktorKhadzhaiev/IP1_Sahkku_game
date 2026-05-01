@@ -40,8 +40,8 @@ public class SpelregelsView extends BorderPane {
         // spelregels nog niet klaar
         txtSpelAttributen = new Text("Spel Attributen: \n");
         txtSpelAttributenText = new Text("""
-                - 2 lange dobbelstenen (met 4 zijden)
-                - 7 soldaten per speler (7 mannelijke soldaten en 7 vrouwelijke soldaten)
+                - 1 lange dobbelsteen (met 4 zijden)
+                - 5,9,15 soldaten per speler: dit aantal wordt bepaald door de gekozen bordgrootte.
                 - 1 koning
                 	-> een pion kan een soldaat of de koning zijn
                 - 1 koning chip om duidelijk te maken wie de koning bestuurd
@@ -58,20 +58,19 @@ public class SpelregelsView extends BorderPane {
                 -> De speler kiest welke speler als eerste de dobbelstenen mag gooien. (Speler1 = de speler zelf, Speler2 = de andere speler of de computer)
                 -> Vervolgens kiest de speler de grootte van het bord (3x15, 3x9 of 3x5). De grootte van het bord bepaald mee hoe lang het spel zal duren.
                 -> De speler selecteert daarna welke gamemodus hij wil spelen. De speler heeft keuze uit verovering, king's quest en time run. Meer uitleg over de gamemodussen is verkrijgbaar bij het kiezen van de gamemodussen zelf.
-                -> Als laatste kan de speler aanvinken of hij tijdens het spelen van het spel tips wilt ontvangen of niet.
                 """);
 
         txtVerloopSpel = new Text("Verloop van het spel: \n");
         txtVerloopSpelText = new Text("""
-                - De speler die start rolt de 2 dobbelstenen. Als er een van de dobbelstenen op 1 valt, dan kan de speler een soldaat activeren. Als de speler met geen enkele dobbelsteen een 1 gooit zullen de gegooide waarden vervallen en zal zijn beurt verlopen. Vervolgens zal de beurt van de andere speler starten. De andere speler zal op zijn beurt de beide dobbelstenen rollen.
+                - De speler die start rolt de dobbelsteen. Als er een van de dobbelstenen op 1 valt, dan kan de speler een soldaat activeren. Als de speler met geen enkele dobbelsteen een 1 gooit zullen de gegooide waarden vervallen en zal zijn beurt verlopen. Vervolgens zal de beurt van de andere speler starten. De andere speler zal op zijn beurt de dobbelsteen rollen.
                 - Dit proces blijft zich herhalen totdat een speler een waarde van 1 gooit.
                 - Als een speler een 1 gooit kan hij een soldaat activeren.
                     Als een soldaat geactiveerd wordt, zal die op het bord gezet worden en kan de speler vanaf dan die soldaat vakken voortbewegen op basis van de gerolde waarden.
                     De speler kan een niet geactiveerde soldaat niet bewegen, behalve als de speler een 1 gooit en daarmee de soldaat actief maakt.
                     Als de speler twee keer een 1 heeft gegooid kan de speler 5 verschillende dingen doen namelijk: 2 soldaten activeren, een soldaat activeren en diezelfde soldaat nog een extra vak verder bewegen, een soldaat activeren en een andere soldaat verder bewegen, de waarden aan een geactiveerde soldaat geven om die te bewegen of de waarden aan 2 geactiveerde soldaten geven om die te bewegen.
                     De bewegingsrichting is standaard vooruit. Dit kan veranderen. Hierover later meer uitleg.
-                - Als de speler minstens 1 actieve soldaat heeft zullen de gerolde waarden, dat groter dan 1 zijn, niet meer verloren gaan en kan de speler die waarden gebruiken om actieve soldaten vooruit te bewegen.
-                    De speler heeft de keuze om dezelfde pion 2 keer te bewegen of (als de speler minstens 2 actieve pionnen heeft) 2 pionnen te bewegen door de waarde van elk individueel dobbelsteen aan een pion te geven.
+                - Als de speler minstens 1 actieve soldaat heeft, zal een gegooide waarde groter dan 1 niet meer verloren gaan. De speler kan die waarde gebruiken om één actieve soldaat vooruit te bewegen.
+                    De speler kan per beurt slechts één pion bewegen met de gegooide waarde.
                 - Een soldaat of de koning kan niet landen op een vak als er al een pion van de huidige speler op staat. Het is wel mogelijk om over deze pionnen te springen en de soldaat of koning op een vak na de blokkerende pion te plaatsen. Dit is alleen mogelijk als de speler een waarde heeft gerold dat hoog genoeg is om de vakken tussen de bewegende pion en de blokkerende pion te dichten en vervolgens nog genoeg waarden over heeft om op een vrij vak na de blokkerende pion te landen.
                 - In het midden van het spelbord staat de koning. In het begin van het spel behoort de koning nog tot geen enkele speler. De koning is dan inactief.
                     Als een soldaat van een speler perfect op het vak van de inactieve koning land zal de soldaat de koning veroveren. Als een niet geactiveerde koning verovert wordt zal de koning geactiveerd worden en zal de speler die de koning verovert de koning chip ontvangen.
