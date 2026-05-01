@@ -12,6 +12,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -41,18 +42,22 @@ public class BordPresenter {
         view.getBtnSpelregels().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
+                SpelregelsView spelregelsView = new SpelregelsView();
+                new SpelregelsPresenter(model, spelregelsView);
 
-                SpelregelsView srview = new SpelregelsView();
-                new SpelregelsPresenter(model, srview);
-                Stage srStage = new Stage();
-                srStage.initOwner(view.getScene().getWindow());
-                srStage.initModality(Modality.APPLICATION_MODAL);
-                srStage.setScene(new Scene(srview));
-                srStage.setHeight(250);
-                srStage.setWidth(500);
-                srStage.setTitle("Spelregels");
-                srStage.showAndWait();
+                Stage spelregelsStage = new Stage();
+                spelregelsStage.getIcons().add(new Image("/IconGame.png")); // Icon voor een game
+                spelregelsStage.setTitle("Spelregels");
 
+                Scene scene = new Scene(spelregelsView);
+                scene.getStylesheets().add("/style.css");
+
+                spelregelsStage.initOwner(view.getScene().getWindow());
+                spelregelsStage.initModality(Modality.APPLICATION_MODAL);
+                spelregelsStage.setHeight(500);
+                spelregelsStage.setWidth(750);
+                spelregelsStage.setScene(scene);
+                spelregelsStage.showAndWait();
             }
         });
         view.getBtnStoppen().setOnAction(new EventHandler<ActionEvent>() {
