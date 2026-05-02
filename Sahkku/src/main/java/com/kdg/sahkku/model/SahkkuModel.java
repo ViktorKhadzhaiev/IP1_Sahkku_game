@@ -1171,12 +1171,19 @@ public class SahkkuModel {
     /**
      * Verwerkt automatisch de beurt van de computertegenstander.
      *
-     * <p>De computer gooit eerst de dobbelstenen en probeert daarna:
-     * <ol>
-     *     <li>een inactieve pion te activeren als de worp gelijk is aan 1,</li>
-     *     <li>anders een eerste geldige verplaatsing uit te voeren,</li>
-     *     <li>of de beurt over te slaan als er geen geldige zet mogelijk is.</li>
-     * </ol>
+     * <p>De computer gooit eerst de dobbelsteen en kiest daarna een zet
+     * op basis van de ingestelde moeilijkheidsgraad.
+     *
+     * <p>Afhankelijk van het niveau kan de computer onder andere:
+     * <ul>
+     *     <li>een winnende zet uitvoeren,</li>
+     *     <li>een pion van de tegenstander slaan,</li>
+     *     <li>de koning claimen of gebruiken,</li>
+     *     <li>een nieuwe pion activeren bij een worp van 1,</li>
+     *     <li>of een gewone geldige zet uitvoeren.</li>
+     * </ul>
+     *
+     * <p>Als er geen geldige zet mogelijk is, slaat de computer zijn beurt over.
      *
      * @return {@code true} als de computerbeurt verwerkt werd, anders {@code false}
      */
@@ -1191,35 +1198,153 @@ public class SahkkuModel {
 
         gooiDobbelsteen();
 
-        // 20% kans dat computer eerst de koning probeert
-        if (magComputerKoningGebruiken() && Math.random() < 0.2) {
+        if (moeilijkheidsgraad == null) {
+            return verwerkMakkelijkeComputerBeurt();
+        }
+
+        switch (moeilijkheidsgraad) {
+            case MAKKELIJK:
+                return verwerkMakkelijkeComputerBeurt();
+            case NORMAAL:
+                return verwerkNormaleComputerBeurt();
+            case MOEILIJK:
+                return verwerkMoeilijkeComputerBeurt();
+            default:
+                return verwerkMakkelijkeComputerBeurt();
+        }
+    }
+
+    private boolean verwerkMakkelijkeComputerBeurt() {
+        if (magComputerKoningGebruiken() && Math.random() < 0.15) {
             if (probeerComputerKoningZet()) {
                 beurtAfrondenNaComputerZet();
                 return true;
             }
         }
 
-        // Als worp 1: probeer eerst een nieuwe pion te activeren op het volgende startvak
-        if (getLaatsteWorp() == 1) {
-            Pion teActiveren = zoekEersteInactievePionVanHuidigeSpeler();
+        if (getLaatsteWorp() == 1 && probeerActivatieZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
 
-            if (teActiveren != null) {
-                int[] startVak = getVolgendStartVak(huidigSpel.getHuidigeSpeler());
+        if (probeerEersteGewoneGeldigeZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
 
-                if (startVak != null) {
-                    geselecteerdePion = teActiveren;
-                    geselecteerdDoelRij = startVak[0];
-                    geselecteerdDoelKolom = startVak[1];
+        beurtOverslaanComputer();
+        return true;
+    }
 
-                    if (voerGeselecteerdeZetUit()) {
-                        beurtAfrondenNaComputerZet();
-                        return true;
-                    }
-                }
+    private boolean verwerkNormaleComputerBeurt() {
+        if (probeerSlaZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
+
+        if (probeerKoningClaimZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
+
+        if (magComputerKoningGebruiken() && Math.random() < 0.25) {
+            if (probeerComputerKoningZet()) {
+                beurtAfrondenNaComputerZet();
+                return true;
             }
         }
 
-        // Anders: probeer eerste actieve pion die kan bewegen
+        if (getLaatsteWorp() == 1 && probeerActivatieZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
+
+        if (probeerEersteGewoneGeldigeZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
+
+        beurtOverslaanComputer();
+        return true;
+    }
+
+    private boolean verwerkMoeilijkeComputerBeurt() {
+        // als de computer meteen kan winnen, doet hij dat direct
+        if (probeerWinnendeZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
+
+        // als de computer een pion van de tegenstander kan slaan,
+        // kiest hij die zet
+        if (probeerSlaZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
+
+        // als de computer de koning kan claimen,
+        // doet hij dat vóór een gewone zet
+        if (probeerKoningClaimZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
+
+        // als de computer al de koning bestuurt,
+        // probeert hij de koning actief te gebruiken
+        if (magComputerKoningGebruiken()) {
+            if (probeerComputerKoningZet()) {
+                beurtAfrondenNaComputerZet();
+                return true;
+            }
+        }
+
+        // bij een worp van 1 probeert de computer
+        // eerst een nieuwe pion in het spel te brengen
+        if (getLaatsteWorp() == 1 && probeerActivatieZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
+
+        // als geen sterkere strategie mogelijk is,
+        // kiest de computer een normale geldige zet
+        if (probeerEersteGewoneGeldigeZet()) {
+            beurtAfrondenNaComputerZet();
+            return true;
+        }
+
+        // als echt geen enkele zet mogelijk is,
+        // wordt de beurt overgeslagen
+        beurtOverslaanComputer();
+        return true;
+    }
+
+    private void beurtOverslaanComputer() {
+        huidigSpel.wisselVanSpeler();
+        resetDobbelStatusVoorNieuweBeurt();
+        startNieuweBeurt();
+        resetSelectieNaZet();
+    }
+
+    private boolean probeerActivatieZet() {
+        Pion teActiveren = zoekEersteInactievePionVanHuidigeSpeler();
+
+        if (teActiveren == null) {
+            return false;
+        }
+
+        int[] startVak = getVolgendStartVak(huidigSpel.getHuidigeSpeler());
+        if (startVak == null) {
+            return false;
+        }
+
+        geselecteerdePion = teActiveren;
+        geselecteerdDoelRij = startVak[0];
+        geselecteerdDoelKolom = startVak[1];
+
+        return voerGeselecteerdeZetUit();
+    }
+
+    private boolean probeerEersteGewoneGeldigeZet() {
         for (Pion pion : huidigSpel.getHuidigeSpeler().getPionnen()) {
             if (!pion.isStatus() || pion.isUitSpel()) {
                 continue;
@@ -1231,22 +1356,134 @@ public class SahkkuModel {
             }
 
             int[][] pad = getPadVoorPion(pion);
+
             geselecteerdePion = pion;
             geselecteerdDoelRij = pad[doelPositie][0];
             geselecteerdDoelKolom = pad[doelPositie][1];
 
             if (voerGeselecteerdeZetUit()) {
-                beurtAfrondenNaComputerZet();
                 return true;
             }
         }
 
-        // Geen zet mogelijk -> beurt overslaan
-        huidigSpel.wisselVanSpeler();
-        resetDobbelStatusVoorNieuweBeurt();
-        startNieuweBeurt();
-        resetSelectieNaZet();
-        return true;
+        return false;
+    }
+
+    private boolean probeerSlaZet() {
+        for (Pion pion : huidigSpel.getHuidigeSpeler().getPionnen()) {
+            if (!pion.isStatus() || pion.isUitSpel()) {
+                continue;
+            }
+
+            int doelPositie = berekenDoelPositieMetOverslaan(pion, getLaatsteWorp());
+            if (doelPositie == -1) {
+                continue;
+            }
+
+            int[][] pad = getPadVoorPion(pion);
+            int doelRij = pad[doelPositie][0];
+            int doelKolom = pad[doelPositie][1];
+
+            Pion pionOpDoelvak = getPionOpVak(doelRij, doelKolom, pion);
+
+            if (pionOpDoelvak != null && pionOpDoelvak.getEigenaar() != pion.getEigenaar()) {
+                geselecteerdePion = pion;
+                geselecteerdDoelRij = doelRij;
+                geselecteerdDoelKolom = doelKolom;
+
+                if (voerGeselecteerdeZetUit()) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private boolean probeerKoningClaimZet() {
+        if (koning == null) {
+            return false;
+        }
+
+        for (Pion pion : huidigSpel.getHuidigeSpeler().getPionnen()) {
+            if (!pion.isStatus() || pion.isUitSpel()) {
+                continue;
+            }
+
+            int doelPositie = berekenDoelPositieMetOverslaan(pion, getLaatsteWorp());
+            if (doelPositie == -1) {
+                continue;
+            }
+
+            int[][] pad = getPadVoorPion(pion);
+            int doelRij = pad[doelPositie][0];
+            int doelKolom = pad[doelPositie][1];
+
+            if (doelRij == koning.getRij() && doelKolom == koning.getKolom()) {
+                geselecteerdePion = pion;
+                geselecteerdDoelRij = doelRij;
+                geselecteerdDoelKolom = doelKolom;
+
+                if (voerGeselecteerdeZetUit()) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private boolean probeerWinnendeZet() {
+        if (modus != Modus.VEROVERING) {
+            return false;
+        }
+
+        // controleer voor elke actieve pion of de computer
+        // met deze zet de laatste vijandelijke pion kan slaan
+        for (Pion pion : huidigSpel.getHuidigeSpeler().getPionnen()) {
+            if (!pion.isStatus() || pion.isUitSpel()) {
+                continue;
+            }
+
+            int doelPositie = berekenDoelPositieMetOverslaan(pion, getLaatsteWorp());
+            if (doelPositie == -1) {
+                continue;
+            }
+
+            int[][] pad = getPadVoorPion(pion);
+            int doelRij = pad[doelPositie][0];
+            int doelKolom = pad[doelPositie][1];
+
+            Pion pionOpDoelvak = getPionOpVak(doelRij, doelKolom, pion);
+
+            if (pionOpDoelvak != null && pionOpDoelvak.getEigenaar() != pion.getEigenaar()) {
+                if (isLaatsteVijandelijkePion(pionOpDoelvak.getEigenaar())) {
+                    geselecteerdePion = pion;
+                    geselecteerdDoelRij = doelRij;
+                    geselecteerdDoelKolom = doelKolom;
+
+                    if (voerGeselecteerdeZetUit()) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private boolean isLaatsteVijandelijkePion(Speler speler) {
+        int aantal = 0;
+
+        for (Pion pion : speler.getPionnen()) {
+            if (!pion.isUitSpel()) {
+                aantal++;
+            }
+        }
+
+        // als er nog maar 1 pion over is, dan is slaan van die pion
+        // meteen een winnende zet
+        return aantal == 1;
     }
 
     private void beurtAfrondenNaComputerZet() {
