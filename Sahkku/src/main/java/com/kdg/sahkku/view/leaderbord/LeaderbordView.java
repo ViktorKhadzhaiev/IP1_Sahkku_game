@@ -4,6 +4,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -13,7 +14,7 @@ import javafx.scene.layout.VBox;
 public class LeaderbordView extends BorderPane {
     private Button btnTerug;
     private Label lblLeaderbord;
-    private ListView<String> listView;
+    private ListView listView;
     private Button btnNaam;
     private Button btnGespeeld;
     private Button btnGewonnen;
@@ -43,6 +44,53 @@ public class LeaderbordView extends BorderPane {
         btnGemZetten = new Button("gem aantal zetten");
         btnGemTijdZet = new Button("gem tijd/zet");
         btnTotaalScore = new Button("totaalscore");
+
+        listView.setCellFactory(lv -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    String[] delen = item.split(";");
+
+                    Label lblNaam = maakKolomLabel(neemWaarde(delen, 0), 110);
+                    Label lblGespeeld = maakKolomLabel(neemWaarde(delen, 1), 100);
+                    Label lblGewonnen = maakKolomLabel(neemWaarde(delen, 2), 80);
+                    Label lblVerloren = maakKolomLabel(neemWaarde(delen, 3), 80);
+                    Label lblWinst = maakKolomLabel(neemWaarde(delen, 4), 80);
+                    Label lblTotaleTijd = maakKolomLabel(neemWaarde(delen, 5), 120);
+                    Label lblGemZetten = maakKolomLabel(neemWaarde(delen, 6), 110);
+                    Label lblGemTijdZet = maakKolomLabel(neemWaarde(delen, 7), 100);
+                    Label lblTotaalScore = maakKolomLabel(neemWaarde(delen, 8), 100);
+
+                    HBox.setMargin(lblVerloren, new Insets(0, 0, 0, -30));
+                    HBox.setMargin(lblWinst, new Insets(0, 0, 0, -30));
+                    HBox.setMargin(lblTotaleTijd, new Insets(0, 0, 0, -30));
+                    HBox.setMargin(lblGemZetten, new Insets(0, 0, 0, -10));
+                    HBox.setMargin(lblGemTijdZet, new Insets(0, 0, 0, -30));
+                    HBox.setMargin(lblTotaalScore, new Insets(0, 0, 0, -20));
+
+                    HBox rij = new HBox(
+                            lblNaam,
+                            lblGespeeld,
+                            lblGewonnen,
+                            lblVerloren,
+                            lblWinst,
+                            lblTotaleTijd,
+                            lblGemZetten,
+                            lblGemTijdZet,
+                            lblTotaalScore
+                    );
+                    rij.setSpacing(5);
+
+                    setText(null);
+                    setGraphic(rij);
+                }
+            }
+        });
     }
 
     private void layoutNodes() {
@@ -65,6 +113,19 @@ public class LeaderbordView extends BorderPane {
         tabel.getChildren().addAll(knoppen, listView);
         tabel.setAlignment(Pos.CENTER);
         this.setCenter(tabel);
+    }
+
+    private Label maakKolomLabel(String tekst, double breedte) {
+        Label label = new Label(tekst);
+        label.setMinWidth(breedte);
+        return label;
+    }
+
+    private String neemWaarde(String[] delen, int index) {
+        if (index < delen.length && delen[index] != null && !delen[index].isBlank()) {
+            return delen[index];
+        }
+        return "-";
     }
 
     Button getBtnTerug() {return btnTerug;}

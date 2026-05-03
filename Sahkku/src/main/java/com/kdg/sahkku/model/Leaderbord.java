@@ -29,7 +29,7 @@ public class Leaderbord {
     public double getWinPercentage() { return (double) gewonnen / spellenGespeeld * 100;}
     public double getgemZetten() { return gemZetten; }
     public LocalTime getGemTijdZet() { return gemTijdZet; }
-    public Integer getVerloren() { return spellenGespeeld - gewonnen; }
+    public Integer getVerloren() { return Math.max(0, spellenGespeeld - gewonnen); }
 
     public String toString() {
         return String.format("%-30s %-25d %-21d %-15d %-17.0f %-30s %-22.1s %-20s %d",

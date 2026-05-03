@@ -33,11 +33,24 @@ public class LeaderbordPresenter {
     }
 
     private ObservableList<String> leaderbordString() {
-        leaderbordstring.clear();
+        ObservableList<String> items = FXCollections.observableArrayList();
+
         for (Leaderbord l : leaderbord) {
-            leaderbordstring.add(l.toString());
+            String rij =
+                    l.getSpeler() + ";" +
+                            l.getSpellenGespeeld() + ";" +
+                            l.getGewonnen() + ";" +
+                            l.getVerloren() + ";" +
+                            l.getWinPercentage() + ";" +
+                            l.getTotaalGespeeld() + ";" +
+                            l.getgemZetten() + ";" +
+                            l.getGemTijdZet() + ";" +
+                            l.getTotaalScore();
+
+            items.add(rij);
         }
-        return leaderbordstring;
+
+        return items;
     }
 
     private void addEventHandlers() {
