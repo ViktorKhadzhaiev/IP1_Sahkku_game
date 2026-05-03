@@ -4,6 +4,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -41,7 +42,7 @@ public class RecentSpelView extends VBox {
         spelmodus = new Button("spelmodus");
         datum = new Button("datum");
 
-        lijst = new ListView();
+        lijst = new ListView<>();
     }
 
     private void layoutNodes(){
@@ -63,8 +64,63 @@ public class RecentSpelView extends VBox {
 
         titelBalk.getStyleClass().add("header");
         this.getChildren().addAll(titelBalk,hbKnoppen,lijst);
+
+        lijst.setCellFactory(lv -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                    return;
+                }
+
+                String[] delen = item.split(";");
+
+                Label lblNaamP1 = maakKolomLabel(neemWaarde(delen, 0), 90);
+                Label lblScoreP1 = maakKolomLabel(neemWaarde(delen, 1), 50);
+                Label lblNaamP2 = maakKolomLabel(neemWaarde(delen, 2), 90);
+                Label lblScoreP2 = maakKolomLabel(neemWaarde(delen, 3), 50);
+                Label lblBord = maakKolomLabel(neemWaarde(delen, 4), 90);
+                Label lblStart = maakKolomLabel(neemWaarde(delen, 5), 90);
+                Label lblWinnaar = maakKolomLabel(neemWaarde(delen, 6), 90);
+                Label lblModus = maakKolomLabel(neemWaarde(delen, 7), 90);
+                Label lblDatum = maakKolomLabel(neemWaarde(delen, 8), 110);
+
+                HBox.setMargin(lblModus, new Insets(0, 0, 0, -30));
+
+                HBox rij = new HBox(
+                        lblNaamP1,
+                        lblScoreP1,
+                        lblNaamP2,
+                        lblScoreP2,
+                        lblBord,
+                        lblStart,
+                        lblWinnaar,
+                        lblModus,
+                        lblDatum
+                );
+                rij.setSpacing(5);
+
+                setText(null);
+                setGraphic(rij);
+            }
+        });
+    }
+    private Label maakKolomLabel(String tekst, double breedte) {
+        Label label = new Label(tekst);
+        label.setMinWidth(breedte);
+        return label;
     }
 
+    private String neemWaarde(String[] delen, int index) {
+        if (index < delen.length && delen[index] != null && !delen[index].isBlank()) {
+            return delen[index];
+        }
+        return "-";
+    }
+    
     Button getBtnTerug(){return btnTerug; }
     Button getNaamP1(){return naamP1;}
     Button getScoreP1(){return scoreP1; }

@@ -77,106 +77,145 @@ public class SpelDAO {
             System.err.println(e.getMessage());
         }
     }
-    public List<String> retreiveAll()throws SQLException{
+    public List<String> retrieveAll() throws SQLException {
         List<String> spellen = new ArrayList<>();
         Connection connection = databaseConnection.getConnection();
-        if(connection == null){
-            throw new SQLException("geen databank gevonden");
-        }else {
-            Statement statement = connection.createStatement();
-            Statement statement2 = connection.createStatement();
-            try {
-                ResultSet results;
-                results = statement.executeQuery("SELECT speler1.speler_naam as naamP1, speler2.speler_naam as naamP2,speler1.score as scoreP1, speler2.score as scoreP2 ,  s.spel_id, bord_grootte,w.speler_naam as winnaar,st.speler_naam as startspeler,modus_naam,datum_spel FROM spel s " +
-                        "INNER JOIN speler w on s.gewonnen_speler_id = speler_id " +
-                        "INNER JOIN speler st on s.start_speler_id = st.speler_id " +
-                        "LEFT JOIN (SELECT ssi2.spel_id,speler_naam,totale_score as score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id WHERE speler_gender = 'MANNEN' ) speler1 on speler1.spel_id = s.spel_id " +
-                        "LEFT JOIN(SELECT ssi2.spel_id,speler_naam, totale_score as score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id WHERE speler_gender = 'VROUWEN') speler2 on speler2.spel_id = s.spel_id ");
-                while(results.next()){
-                    String res = "";
-                    int spelId = results.getInt("spel_id");
-                    // grootte bord, startspeler, winnaar, modus, datum
 
+        if (connection == null) {
+            throw new SQLException("geen databank gevonden");
+        } else {
+            Statement statement = connection.createStatement();
+            try {
+                ResultSet results = statement.executeQuery(
+                        "SELECT speler1.speler_naam as naamP1, speler2.speler_naam as naamP2, " +
+                                "speler1.score as scoreP1, speler2.score as scoreP2, " +
+                                "s.spel_id, bord_grootte, w.speler_naam as winnaar, " +
+                                "st.speler_naam as startspeler, modus_naam, datum_spel " +
+                                "FROM spel s " +
+                                "LEFT JOIN speler w on s.gewonnen_speler_id = w.speler_id " +
+                                "INNER JOIN speler st on s.start_speler_id = st.speler_id " +
+                                "LEFT JOIN (SELECT ssi2.spel_id, speler_naam, totale_score as score " +
+                                "           FROM speler_spel_info ssi2 " +
+                                "           INNER JOIN speler sp on ssi2.speler_id = sp.speler_id " +
+                                "           WHERE speler_gender = 'MANNEN') speler1 on speler1.spel_id = s.spel_id " +
+                                "LEFT JOIN (SELECT ssi2.spel_id, speler_naam, totale_score as score " +
+                                "           FROM speler_spel_info ssi2 " +
+                                "           INNER JOIN speler sp on ssi2.speler_id = sp.speler_id " +
+                                "           WHERE speler_gender = 'VROUWEN') speler2 on speler2.spel_id = s.spel_id " +
+                                "WHERE s.datum_spel >= CURRENT_DATE - INTERVAL '3 days' " +
+                                "ORDER BY s.datum_spel DESC"
+                );
+
+                while (results.next()) {
                     String bordgrootte = results.getString("bord_grootte");
                     String winnaar = results.getString("winnaar");
                     String startspeler = results.getString("startspeler");
                     String modus = results.getString("modus_naam");
                     Date datumSpel = results.getDate("datum_spel");
-                    if (datumSpel == null){
-                        datumSpel = Date.valueOf("2000-1-1");
+
+                    if (datumSpel == null) {
+                        datumSpel = Date.valueOf("2000-01-01");
                     }
+
                     String naamP1 = results.getString("naamP1");
                     String naamP2 = results.getString("naamP2");
                     int scoreP1 = results.getInt("scoreP1");
                     int scoreP2 = results.getInt("scoreP2");
 
-                    res += String.format(" %-23s %-14d %-23s %-14d %-20s %-25s %-23s %-21s %s",naamP1,scoreP1,naamP2,scoreP2, bordgrootte,startspeler,winnaar,modus,datumSpel.toString());
+                    if (naamP1 == null) naamP1 = "-";
+                    if (naamP2 == null) naamP2 = "-";
+                    if (winnaar == null) winnaar = "N/B";
+                    if (startspeler == null) startspeler = "-";
+                    if (modus == null) modus = "-";
+                    if (bordgrootte == null) bordgrootte = "-";
+
+                    String res = naamP1 + ";" + scoreP1 + ";" + naamP2 + ";" + scoreP2 + ";" +
+                            bordgrootte + ";" + startspeler + ";" + winnaar + ";" + modus + ";" + datumSpel;
                     spellen.add(res);
 
+                    spellen.add(res);
                 }
 
-            }catch (SQLException e){
-                System.err.println("probleem met databank -- retreiveAll, SpelDAO" + e.getMessage());
+            } catch (SQLException e) {
+                System.err.println("Er is een probleem met het ophalen van recente spellen" + e.getMessage());
             }
         }
+
         return spellen;
     }
-    public List<String> retreiveAllSorted(String volgorde, boolean asc) throws SQLException{
+    public List<String> retrieveAllSorted(String volgorde, boolean asc) throws SQLException {
         List<String> spellen = new ArrayList<>();
         Connection connection = databaseConnection.getConnection();
-        if(connection == null){
-            throw new SQLException("geen databank gevonden");
-        }else {
-            Statement statement = connection.createStatement();
-            String volgInQuery = switch (volgorde){
-                    case "naamP1" -> "naamP1";
-                    case "naamP2" -> "naamP2";
-                    case "scoreP1" -> "scoreP1";
-                    case "scoreP2" -> "scoreP2";
-                    case "bordgrootte" -> "bord_grootte";
-                    case "winnaar" -> "winnaar";
-                    case "startspeler" -> "startspeler";
-                    case "modus" -> "modus_naam";
-                    case "datum" -> "datum_spel";
-                    default -> throw new SQLException("Intern probleem met sortering");
-                };
-            try {
-                ResultSet results;
-                results = statement.executeQuery("SELECT speler1.speler_naam as naamP1, speler2.speler_naam as naamP2,speler1.score as scoreP1, speler2.score as scoreP2 ,  s.spel_id, bord_grootte,w.speler_naam as winnaar,st.speler_naam as startspeler,modus_naam,datum_spel FROM spel s " +
-                        "INNER JOIN speler w on s.gewonnen_speler_id = speler_id " +
-                        "INNER JOIN speler st on s.start_speler_id = st.speler_id " +
-                        "LEFT JOIN (SELECT ssi2.spel_id,speler_naam,totale_score as score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id WHERE speler_gender = 'MANNEN' ) speler1 on speler1.spel_id = s.spel_id " +
-                        "LEFT JOIN(SELECT ssi2.spel_id,speler_naam, totale_score as score FROM speler_spel_info ssi2 INNER JOIN speler sp on ssi2.speler_id = sp.speler_id WHERE speler_gender = 'VROUWEN') speler2 on speler2.spel_id = s.spel_id "+
-                        "order by " + volgInQuery + (asc?" asc":" desc"));
-                while(results.next()){
-                    String res = "";
-                    int spelId = results.getInt("spel_id");
-                    // grootte bord, startspeler, winnaar, modus, datum
 
+        if (connection == null) {
+            throw new SQLException("geen databank gevonden");
+        } else {
+            Statement statement = connection.createStatement();
+
+            String volgInQuery = switch (volgorde) {
+                case "naamP1" -> "naamP1";
+                case "naamP2" -> "naamP2";
+                case "scoreP1" -> "scoreP1";
+                case "scoreP2" -> "scoreP2";
+                case "bordgrootte" -> "bord_grootte";
+                case "winnaar" -> "winnaar";
+                case "startspeler" -> "startspeler";
+                case "modus" -> "modus_naam";
+                case "datum" -> "datum_spel";
+                default -> throw new SQLException("Intern probleem met sortering");
+            };
+
+            try {
+                ResultSet results = statement.executeQuery(
+                        "SELECT speler1.speler_naam as naamP1, speler2.speler_naam as naamP2, " +
+                                "speler1.score as scoreP1, speler2.score as scoreP2, " +
+                                "s.spel_id, bord_grootte, w.speler_naam as winnaar, " +
+                                "st.speler_naam as startspeler, modus_naam, datum_spel " +
+                                "FROM spel s " +
+                                "LEFT JOIN speler w on s.gewonnen_speler_id = w.speler_id " +
+                                "INNER JOIN speler st on s.start_speler_id = st.speler_id " +
+                                "LEFT JOIN (SELECT ssi2.spel_id, speler_naam, totale_score as score " +
+                                "           FROM speler_spel_info ssi2 " +
+                                "           INNER JOIN speler sp on ssi2.speler_id = sp.speler_id " +
+                                "           WHERE speler_gender = 'MANNEN') speler1 on speler1.spel_id = s.spel_id " +
+                                "LEFT JOIN (SELECT ssi2.spel_id, speler_naam, totale_score as score " +
+                                "           FROM speler_spel_info ssi2 " +
+                                "           INNER JOIN speler sp on ssi2.speler_id = sp.speler_id " +
+                                "           WHERE speler_gender = 'VROUWEN') speler2 on speler2.spel_id = s.spel_id " +
+                                "WHERE s.datum_spel >= CURRENT_DATE - INTERVAL '3 days' " +
+                                "ORDER BY " + volgInQuery + (asc ? " ASC" : " DESC")
+                );
+
+                while (results.next()) {
                     String bordgrootte = results.getString("bord_grootte");
                     String winnaar = results.getString("winnaar");
                     String startspeler = results.getString("startspeler");
                     String modus = results.getString("modus_naam");
                     Date datumSpel = results.getDate("datum_spel");
-                    if (datumSpel == null){
-                        datumSpel = Date.valueOf("2000-1-1");
-                    }
                     String naamP1 = results.getString("naamP1");
                     String naamP2 = results.getString("naamP2");
                     int scoreP1 = results.getInt("scoreP1");
                     int scoreP2 = results.getInt("scoreP2");
 
-                    res += String.format("%-21s %-12d %-21s %-12d %-19s %-21s %-21s %-21s %-30s",naamP1,scoreP1,naamP2,scoreP2, bordgrootte,startspeler,winnaar,modus,datumSpel.toString());
+                    if (naamP1 == null) naamP1 = "-";
+                    if (naamP2 == null) naamP2 = "-";
+                    if (winnaar == null) winnaar = "N/B";
+                    if (startspeler == null) startspeler = "-";
+                    if (modus == null) modus = "-";
+                    if (bordgrootte == null) bordgrootte = "-";
+
+                    String res = naamP1 + ";" + scoreP1 + ";" + naamP2 + ";" + scoreP2 + ";" +
+                            bordgrootte + ";" + startspeler + ";" + winnaar + ";" + modus + ";" + datumSpel;
                     spellen.add(res);
 
+                    spellen.add(res);
                 }
 
-            }catch (SQLException e){
-                System.err.println("probleem met databank -- retreiveAll, SpelDAO" + e.getMessage());
+            } catch (SQLException e) {
+                System.err.println("Er is een probleem met het ophalen van recente spellen" + e.getMessage());
             }
-
-
         }
+
         return spellen;
     }
 

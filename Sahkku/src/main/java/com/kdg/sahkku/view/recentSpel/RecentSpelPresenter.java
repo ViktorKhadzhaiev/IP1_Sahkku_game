@@ -141,7 +141,7 @@ public class RecentSpelPresenter {
             if(!spellen.isEmpty()){
                 spellen.clear();
             }
-            spellen = dao.retreiveAll();
+            spellen = dao.retrieveAll();
             ObservableList<String> observableList = FXCollections.observableArrayList(spellen);
             view.getLijst().setItems(observableList);
 
@@ -158,7 +158,7 @@ public class RecentSpelPresenter {
             if(!spellen.isEmpty()){
                 spellen.clear();
             }
-            spellen = dao.retreiveAllSorted(sorteren, asc);
+            spellen = dao.retrieveAllSorted(sorteren, asc);
             ObservableList<String> observableList = FXCollections.observableArrayList(spellen);
             view.getLijst().setItems(observableList);
         }catch (SQLException e){
