@@ -278,14 +278,6 @@ public class SahkkuModel {
         }
     }
 
-    private void verwijderKoningClaimVanAllePionnen() {
-        koningEigenaar = null;
-    }
-
-    public Pion getPionMetKoningClaim() {
-        return null;
-    }
-
     public Speler getSpelerMetKoningClaim() {
         return koningEigenaar;
     }
@@ -567,13 +559,6 @@ public class SahkkuModel {
     public void resetSelectieNaZet() {
         geselecteerdePion = null;
         resetGeselecteerdDoelvak();
-    }
-
-    private int getStartPositieVoorGeselecteerdePion() {
-        if (geselecteerdePion == null) {
-            return -1;
-        }
-        return 0;
     }
 
     private int[][] getPadVoorPion(Pion pion) {
@@ -2072,21 +2057,6 @@ public class SahkkuModel {
         }
 
         return startVakken;
-    }
-
-    private int[] getEersteVrijeStartVak(Speler speler) {
-        int[][] startVakken = getStartVakkenVoorSpeler(speler);
-
-        for (int[] startVak : startVakken) {
-            int rij = startVak[0];
-            int kolom = startVak[1];
-
-            if (getPionOpVak(rij, kolom, null) == null) {
-                return startVak;
-            }
-        }
-
-        return null;
     }
 
     // koning logica
