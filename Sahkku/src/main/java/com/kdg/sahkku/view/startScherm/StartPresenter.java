@@ -116,6 +116,8 @@ public class StartPresenter {
                 ButtonType neen = new ButtonType("Neen");
                 ButtonType ja = new ButtonType("Ja");
                 alert.getButtonTypes().addAll(neen, ja);
+                Stage stage = (Stage) alert.getDialogPane().getScene().getWindow();
+                stage.getIcons().add(new Image("/IconGame.png"));
                 alert.showAndWait();
 
                 if (alert.getResult() == null || alert.getResult().equals(neen)) {
@@ -141,6 +143,8 @@ public class StartPresenter {
                 ButtonType neen = new ButtonType("Neen");
                 ButtonType ja = new ButtonType("Ja");
                 alert.getButtonTypes().addAll(neen, ja);
+                Stage stage = (Stage) alert.getDialogPane().getScene().getWindow();
+                stage.getIcons().add(new Image("/IconGame.png"));
                 alert.showAndWait();
 
                 if (alert.getResult() == null || alert.getResult().equals(neen)) {
