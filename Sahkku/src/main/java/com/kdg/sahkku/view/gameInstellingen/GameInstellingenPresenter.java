@@ -9,6 +9,9 @@ import com.kdg.sahkku.view.gamemodus.GamemodusPresenter;
 import com.kdg.sahkku.view.gamemodus.GamemodusView;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.stage.Stage;
 
 
 public class GameInstellingenPresenter {
@@ -44,7 +47,15 @@ public class GameInstellingenPresenter {
                 GamemodusView gamemodusView = new GamemodusView();
                 new GamemodusPresenter(model, gamemodusView);
 
-                view.getScene().setRoot(gamemodusView);
+                Stage spelregelStage = new Stage();
+                spelregelStage.getIcons().add(new Image("/SpelregelsFoto.png"));
+                spelregelStage.setTitle("Spelregels");
+
+                Scene scene = new Scene(gamemodusView);
+                scene.getStylesheets().add("/style.css");
+
+                spelregelStage.setScene(scene);
+                spelregelStage.showAndWait();
             }});
 
         view.getBtnStartSpel().setOnAction(new EventHandler<ActionEvent>() {
