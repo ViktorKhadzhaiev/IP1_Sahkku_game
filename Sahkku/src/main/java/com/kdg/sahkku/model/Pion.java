@@ -10,8 +10,10 @@ public class Pion {
     private int positie;
     private int rij;
     private int kolom;
+    private boolean verslagen;
 
     public Pion() {
+        verslagen = false;
     }
 
     public Speler getEigenaar() {
@@ -89,6 +91,12 @@ public class Pion {
     public void deactiveerPion() {
         this.status = false;
         this.positie = -1;
+    }
+    public void verslaagPion(){
+        this.verslagen = true;
+    }
+    public boolean getVerslagen(){
+        return verslagen;
     }
 
     public void claimKoning() {

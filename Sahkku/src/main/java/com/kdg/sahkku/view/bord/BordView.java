@@ -132,7 +132,6 @@ public class BordView extends BorderPane {
     }
 
 
-
     public void tekenPionnen(List<Pion> pionnenSpeler1,
                              List<Pion> pionnenSpeler2,
                              Pion geselecteerdePion) {

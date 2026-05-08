@@ -26,8 +26,8 @@ public class PionDAO {
         String insertSql = """
                 INSERT INTO pion
                 (spel_id, speler_id, pion_index, pion_type, looprichting_pion, gender_pion,
-                 bord_rij, bord_kolom, positie_op_pad, is_actief, is_uit_spel, bestuurt_koning)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 bord_rij, bord_kolom, positie_op_pad, is_actief, is_uit_spel, bestuurt_koning,is_verslagen)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)
                 """;
 
         try (Connection connection = databaseConnection.getConnection()) {
@@ -81,6 +81,8 @@ public class PionDAO {
                     insertStatement.setBoolean(10, (Boolean) state[8]);
                     insertStatement.setBoolean(11, (Boolean) state[9]);
                     insertStatement.setBoolean(12, (Boolean) state[10]);
+                    insertStatement.setBoolean(13, (Boolean) state[11]);
+
                     insertStatement.addBatch();
                 }
 
@@ -113,7 +115,8 @@ public class PionDAO {
                    positie_op_pad,
                    is_actief,
                    is_uit_spel,
-                   bestuurt_koning
+                   bestuurt_koning,
+                   is_verslagen
             FROM pion
             WHERE spel_id = ?
             ORDER BY speler_id, pion_index
@@ -141,7 +144,8 @@ public class PionDAO {
                                 (Integer) rs.getObject("positie_op_pad"),
                                 rs.getBoolean("is_actief"),
                                 rs.getBoolean("is_uit_spel"),
-                                rs.getBoolean("bestuurt_koning")
+                                rs.getBoolean("bestuurt_koning"),
+                                rs.getBoolean("is_verslagen")
                         });
                     }
                 }

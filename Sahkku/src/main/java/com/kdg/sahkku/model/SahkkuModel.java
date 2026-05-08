@@ -614,6 +614,7 @@ public class SahkkuModel {
             return;
         }
 
+        pion.verslaagPion();
         pion.deactiveerPion();
         pion.setPositie(-1);
         pion.setRij(-1);
@@ -1680,7 +1681,8 @@ public class SahkkuModel {
                 null,                        // positie_op_pad
                 true,                        // is_actief
                 false,                       // is_uit_spel
-                false                        // bestuurt_koning
+                false,                       // bestuurt_koning
+                false                        // verslagen
         });
 
         pionDAO.vervangAllePionnenVanSpel(huidigSpel.getSpelId(), pionStates);
@@ -1707,7 +1709,8 @@ public class SahkkuModel {
                     positieOpPad,
                     pion.isStatus(),
                     pion.isUitSpel(),
-                    pion.isBestuurtKoning()
+                    pion.isBestuurtKoning(),
+                    pion.getVerslagen()
             });
         }
     }
@@ -1930,6 +1933,7 @@ public class SahkkuModel {
             boolean isActief = (Boolean) state[8];
             boolean isUitSpel = (Boolean) state[9];
             boolean bestuurtKoning = (Boolean) state[10];
+            boolean isVerslagen = (Boolean) state[11];
 
             if (PionType.KONING.name().equals(pionType)) {
                 koning.setPionType(PionType.KONING);
@@ -1960,6 +1964,9 @@ public class SahkkuModel {
                 pion.setStatus(true);
             } else {
                 pion.deactiveerPion();
+            }
+            if(isVerslagen){
+                pion.verslaagPion();
             }
 
             pion.setUitSpel(isUitSpel);
@@ -2131,13 +2138,15 @@ public class SahkkuModel {
         pseudo.setEigenaar(huidigSpel.getHuidigeSpeler());
         return pseudo;
     }
-
     // reserveer pionnen start plaats
     private int[] getVolgendStartVak(Speler speler) {
         int aantalGestartePionnen = 0;
 
         for (Pion pion : speler.getPionnen()) {
             if (pion.isStatus() && !pion.isUitSpel()) {
+                aantalGestartePionnen++;
+            }
+            if(pion.getVerslagen()){
                 aantalGestartePionnen++;
             }
         }
