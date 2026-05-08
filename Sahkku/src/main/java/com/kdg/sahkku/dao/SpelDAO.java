@@ -8,6 +8,7 @@ import java.util.List;
 
 public class SpelDAO {
     private final DatabaseConnection databaseConnection;
+    private boolean heeftRecenteSpellen;
 
     public SpelDAO() {
         this.databaseConnection = new DatabaseConnection();
@@ -105,8 +106,8 @@ public class SpelDAO {
                                 "WHERE s.datum_spel >= CURRENT_DATE - INTERVAL '3 days' " +
                                 "ORDER BY s.datum_spel DESC"
                 );
-
                 while (results.next()) {
+                    heeftRecenteSpellen = true;
                     String bordgrootte = results.getString("bord_grootte");
                     String winnaar = results.getString("winnaar");
                     String startspeler = results.getString("startspeler");
@@ -132,8 +133,9 @@ public class SpelDAO {
                     String res = naamP1 + ";" + scoreP1 + ";" + naamP2 + ";" + scoreP2 + ";" +
                             bordgrootte + ";" + startspeler + ";" + winnaar + ";" + modus + ";" + datumSpel;
                     spellen.add(res);
-
-                    spellen.add(res);
+                }
+                if (!heeftRecenteSpellen) {
+                    spellen.add("Geen recente spellen gevonden. Niemand heeft gespeeld in de laatste 3 dagen.");
                 }
 
             } catch (SQLException e) {
@@ -185,8 +187,8 @@ public class SpelDAO {
                                 "WHERE s.datum_spel >= CURRENT_DATE - INTERVAL '3 days' " +
                                 "ORDER BY " + volgInQuery + (asc ? " ASC" : " DESC")
                 );
-
                 while (results.next()) {
+                    heeftRecenteSpellen = true;
                     String bordgrootte = results.getString("bord_grootte");
                     String winnaar = results.getString("winnaar");
                     String startspeler = results.getString("startspeler");
@@ -208,7 +210,9 @@ public class SpelDAO {
                             bordgrootte + ";" + startspeler + ";" + winnaar + ";" + modus + ";" + datumSpel;
                     spellen.add(res);
 
-                    spellen.add(res);
+                }
+                if (!heeftRecenteSpellen) {
+                    spellen.add("Geen recente spellen gevonden. Niemand heeft gespeeld in de laatste 3 dagen.");
                 }
 
             } catch (SQLException e) {

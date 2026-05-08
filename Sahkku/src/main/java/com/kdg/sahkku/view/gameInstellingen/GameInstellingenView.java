@@ -8,10 +8,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
-// De view klassen erven over van een Pane (kies zelf welke er het beste past)
-// Voorlopig gebruiken we Pane
 public class GameInstellingenView extends BorderPane {
-    // attibuten, deze private!
     private Label lblGameInstellingen;
     private Button btnTerug;
     private Label lblSpeler1;
@@ -20,21 +17,21 @@ public class GameInstellingenView extends BorderPane {
     private Label lblBordGrootte;
     private Label lblGameModus;
     private Label lblValidatieMelding;
-    private TextField tfSpeler1; //naamSpeler1
-    private TextField tfSpeler2; //naamSpeler2
+    private TextField tfSpeler1;
+    private TextField tfSpeler2;
     private CheckBox cbTegenComputer;
     private CheckBox cbTipsSpel;
     private ToggleButton btnStartSpeler1;
     private ToggleButton btnStartSpeler2;
-    private ToggleButton btnMakkelijk; //moeilijkheidsgraad
-    private ToggleButton btnNormaal; //moeilijkheidsgraad
-    private ToggleButton btnMoeilijk; //moeilijkheidsgraad
-    private ToggleButton btnBordGrootte1; //3x15
-    private ToggleButton btnBordGrootte2; //3x8
-    private ToggleButton btnBordGrootte3; //3x5
-    private ToggleButton btnGameModus1; //verovering
-    private ToggleButton btnGameModus2; //king's quest
-    private ToggleButton btnGameModus3; //time run
+    private ToggleButton btnMakkelijk;
+    private ToggleButton btnNormaal;
+    private ToggleButton btnMoeilijk;
+    private ToggleButton btnBordGrootte1;
+    private ToggleButton btnBordGrootte2;
+    private ToggleButton btnBordGrootte3;
+    private ToggleButton btnGameModus1;
+    private ToggleButton btnGameModus2;
+    private ToggleButton btnGameModus3;
     private ToggleGroup groupMoeilijkheid;
     private ToggleGroup groupStartSpeler;
     private ToggleGroup groupBordGrootte;
@@ -48,7 +45,6 @@ public class GameInstellingenView extends BorderPane {
     }
 
     private void initialiseNodes() {
-        // aanmaken van nodige nodes
         lblGameInstellingen = new Label("Game instellingen");
         btnTerug = new Button("Terug");
         lblSpeler1 = new Label("naam speler 1:");
@@ -60,7 +56,6 @@ public class GameInstellingenView extends BorderPane {
         lblGameModus = new Label("gamemodus:");
         lblValidatieMelding = new Label();
 
-        // Moeilijkheidsgraad
         groupMoeilijkheid = new ToggleGroup();
         btnMakkelijk = new ToggleButton("makkelijk");
         btnNormaal = new ToggleButton("normaal");
@@ -69,14 +64,12 @@ public class GameInstellingenView extends BorderPane {
         btnNormaal.setToggleGroup(groupMoeilijkheid);
         btnMoeilijk.setToggleGroup(groupMoeilijkheid);
 
-        // Startspeler
         groupStartSpeler = new ToggleGroup();
         btnStartSpeler1 = new ToggleButton("speler 1");
         btnStartSpeler2 = new ToggleButton("speler 2");
         btnStartSpeler1.setToggleGroup(groupStartSpeler);
         btnStartSpeler2.setToggleGroup(groupStartSpeler);
 
-        // Bordgrootte
         groupBordGrootte = new ToggleGroup();
         btnBordGrootte1 = new ToggleButton("3x15");
         btnBordGrootte2 = new ToggleButton("3x9");
@@ -85,7 +78,6 @@ public class GameInstellingenView extends BorderPane {
         btnBordGrootte2.setToggleGroup(groupBordGrootte);
         btnBordGrootte3.setToggleGroup(groupBordGrootte);
 
-        // Game Modus
         groupGameModus = new ToggleGroup();
         btnGameModus1 = new ToggleButton("verovering");
         btnGameModus2 = new ToggleButton("king's quest");
@@ -101,9 +93,6 @@ public class GameInstellingenView extends BorderPane {
     }
 
     private void layoutNodes() {
-        // positioneren in je Pane met juiste margin, padding, spacing,...
-
-        // Top: Titel in het midden, terugknop rechtsboven.
         StackPane topDingen = new StackPane();
         topDingen.setPadding(new Insets(10));
         topDingen.getChildren().addAll(this.lblGameInstellingen, this.btnTerug);
@@ -111,7 +100,6 @@ public class GameInstellingenView extends BorderPane {
         StackPane.setAlignment(this.btnTerug, Pos.TOP_RIGHT);
         this.setTop(topDingen);
 
-        // Linker-sectie: Alle spelinstellingen verticaal onder elkaar geplaatst.
         HBox hboxMoeilijkheidsgraad = new HBox(btnMakkelijk, btnNormaal, btnMoeilijk);
         hboxMoeilijkheidsgraad.setSpacing(5);
         VBox vboxComputerOpties = new VBox(cbTegenComputer, hboxMoeilijkheidsgraad);
@@ -131,22 +119,17 @@ public class GameInstellingenView extends BorderPane {
         vboxSpelers.setPadding(new Insets(20));
         this.setLeft(vboxSpelers);
 
-        // Bottom: Gecentreerde startknop onderaan het scherm.
         HBox hboxBottomDingen = new HBox(btnStartSpel);
         hboxBottomDingen.setAlignment(Pos.BOTTOM_CENTER);
         hboxBottomDingen.setPadding(new Insets(10));
         this.setBottom(hboxBottomDingen);
 
-        // CSS toepassen voor styling.
         vboxSpelers.getStyleClass().add("spelers-sectie");
         btnStartSpel.getStyleClass().add("buttons");
         topDingen.getStyleClass().add("header");
         lblValidatieMelding.setId("validatie-label");
 
     }
-
-    //getters!! => package private
-    //bv:  Button getBtnOk(){return btnOk;}
 
     ToggleButton getBtnGameModus2() {
         return btnGameModus2;

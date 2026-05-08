@@ -14,7 +14,7 @@ import javafx.scene.layout.VBox;
 public class LeaderbordView extends BorderPane {
     private Button btnTerug;
     private Label lblLeaderbord;
-    private ListView listView;
+    private ListView<String> listView;
     private Button btnNaam;
     private Button btnGespeeld;
     private Button btnGewonnen;
@@ -45,7 +45,7 @@ public class LeaderbordView extends BorderPane {
         btnGemTijdZet = new Button("gem tijd/zet");
         btnTotaalScore = new Button("totaalscore");
 
-        listView.setCellFactory(lv -> new ListCell<String>() {
+        listView.setCellFactory(lv -> new ListCell<>() {
             @Override
             protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);

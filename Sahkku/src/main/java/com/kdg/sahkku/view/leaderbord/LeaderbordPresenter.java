@@ -19,7 +19,6 @@ public class LeaderbordPresenter {
     private final ObservableList<String> leaderbordstring = FXCollections.observableArrayList();
     private ArrayList<Leaderbord> leaderbord = new ArrayList<>();
 
-    // constructor
     public LeaderbordPresenter(SahkkuModel model, LeaderbordView view) {
         this.model = model;
         this.view = view;

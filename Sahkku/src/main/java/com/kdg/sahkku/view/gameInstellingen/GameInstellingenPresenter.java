@@ -15,11 +15,9 @@ import javafx.stage.Stage;
 
 
 public class GameInstellingenPresenter {
-    // attributen zijn altijd model en view
     private final SahkkuModel model;
     private final GameInstellingenView view;
 
-    // constructor
     public GameInstellingenPresenter(SahkkuModel model, GameInstellingenView view) {
         this.model = model;
         this.view = view;
@@ -28,10 +26,6 @@ public class GameInstellingenPresenter {
     }
 
     private void addEventHandlers() {
-// Koppelt event handlers (anon. inner klassen)
-// aan de controls uit de view.
-// Event handlers: roepen methodes aan uit het
-// model en zorgen voor een update van de view.
         view.getBtnTerug().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -122,7 +116,6 @@ public class GameInstellingenPresenter {
         }
 
     private void updateView() {
-// Vult de view met data uit model
         if (!view.getCbTegenComputer().isSelected()) {
             view.getBtnMakkelijk().setDisable(true);
             view.getBtnNormaal().setDisable(true);
@@ -131,7 +124,5 @@ public class GameInstellingenPresenter {
     }
 
     public void addWindowEventHandlers() {
-// Window event handlers (anon. inner klassen)
-// Koppeling via view.getScene().getWindow()
     }
 }

@@ -23,7 +23,6 @@ public class StartPresenter {
     private final SahkkuModel model;
     private final StartView view;
 
-    // constructor
     public StartPresenter(SahkkuModel model, StartView view) {
         this.model = model;
         this.view = view;

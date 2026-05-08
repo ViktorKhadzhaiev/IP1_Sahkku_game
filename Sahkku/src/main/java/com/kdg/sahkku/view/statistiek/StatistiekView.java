@@ -22,9 +22,9 @@ public class StatistiekView extends BorderPane {
     private Label lblKingsQuest;
     private Label lblTimeRun;
 
-    private Label lblTotalSpellen1, lblGewonnen1, lblVerloren1, lblWinVerlies1, lblGemZetTijd1, lblGemAantalZetten1, lblGemScore1, lblTotaalScore1; // verovering
-    private Label lblTotalSpellen2, lblGewonnen2, lblVerloren2, lblWinVerlies2, lblGemZetTijd2, lblGemAantalZetten2, lblGemScore2, lblTotaalScore2; // king's quest
-    private Label lblTotalSpellen3, lblGewonnen3, lblVerloren3, lblWinVerlies3, lblGemZetTijd3, lblGemAantalZetten3, lblGemScore3, lblTotaalScore3; // time run
+    private Label lblTotalSpellen1, lblGewonnen1, lblVerloren1, lblWinVerlies1, lblGemZetTijd1, lblGemAantalZetten1, lblGemScore1, lblTotaalScore1;
+    private Label lblTotalSpellen2, lblGewonnen2, lblVerloren2, lblWinVerlies2, lblGemZetTijd2, lblGemAantalZetten2, lblGemScore2, lblTotaalScore2;
+    private Label lblTotalSpellen3, lblGewonnen3, lblVerloren3, lblWinVerlies3, lblGemZetTijd3, lblGemAantalZetten3, lblGemScore3, lblTotaalScore3;
 
 
 
@@ -73,7 +73,6 @@ public class StatistiekView extends BorderPane {
     }
 
     private void layoutNodes() {
-        //TOP
         StackPane spelStatistieken = new StackPane();
         spelStatistieken.getChildren().addAll(this.lblStatistieken, this.btnLeaderbord, this.btnTerug);
         spelStatistieken.setPadding(new Insets(10));
@@ -82,13 +81,11 @@ public class StatistiekView extends BorderPane {
         StackPane.setAlignment(this.btnTerug, Pos.TOP_RIGHT);
         this.setTop(spelStatistieken);
 
-        // CENTER - speler kiezen
         HBox retrieveSpeler = new HBox(listSpelers);
         retrieveSpeler.setPadding(new Insets(10));
         retrieveSpeler.setSpacing(5);
         retrieveSpeler.setAlignment(Pos.CENTER_LEFT);
 
-        // statistieken
         VBox verovering = new VBox();
         verovering.getChildren().addAll(lblVerovering, lblTotalSpellen1, lblGewonnen1, lblVerloren1, lblWinVerlies1, lblGemZetTijd1, lblGemAantalZetten1, lblGemScore1, lblTotaalScore1);
         verovering.setPadding(new Insets(20));
@@ -115,7 +112,6 @@ public class StatistiekView extends BorderPane {
         this.setCenter(statistiek);
 
 
-        // styling
         spelStatistieken.getStyleClass().add("header");
 
         verovering.getStyleClass().add("stats-card");

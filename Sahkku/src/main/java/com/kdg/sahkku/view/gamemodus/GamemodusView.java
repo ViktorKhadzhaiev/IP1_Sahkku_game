@@ -73,7 +73,6 @@ public class GamemodusView extends BorderPane{
         modus.setPadding(new Insets(20));
         this.setCenter(modus);
 
-        // styling
         spelModussen.getStyleClass().add("header");
         verovering.getStyleClass().add("game-modussen");
         king.getStyleClass().add("game-modussen");

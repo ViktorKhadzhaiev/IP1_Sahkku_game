@@ -22,7 +22,7 @@ public class RecentSpelView extends VBox {
     private Button winnaar;
     private Button spelmodus;
     private Button datum;
-    private ListView lijst;
+    private ListView<String> lijst;
 
     public RecentSpelView(){
         initialiseNodes();
@@ -65,7 +65,7 @@ public class RecentSpelView extends VBox {
         titelBalk.getStyleClass().add("header");
         this.getChildren().addAll(titelBalk,hbKnoppen,lijst);
 
-        lijst.setCellFactory(lv -> new ListCell<String>() {
+        lijst.setCellFactory(lv -> new ListCell<>() {
             @Override
             protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);
@@ -131,5 +131,5 @@ public class RecentSpelView extends VBox {
     Button getWinnaar(){return winnaar;}
     Button getSpelmodus(){return spelmodus;}
     Button getDatum(){return datum;}
-    ListView getLijst(){return lijst;}
+    ListView<String> getLijst(){return lijst;}
 }

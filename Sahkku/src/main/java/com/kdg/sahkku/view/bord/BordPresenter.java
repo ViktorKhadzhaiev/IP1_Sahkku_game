@@ -19,12 +19,10 @@ import javafx.util.Duration;
 
 
 public class BordPresenter {
-    // attributen zijn altijd model en bordView
     private final SahkkuModel model;
     private final BordView view;
     private Timeline modusTimerTimeline;
 
-    // constructor
     public BordPresenter(SahkkuModel model, BordView view) {
         this.model = model;
         this.view = view;
@@ -46,7 +44,7 @@ public class BordPresenter {
                 new SpelregelsPresenter(model, spelregelsView);
 
                 Stage spelregelsStage = new Stage();
-                spelregelsStage.getIcons().add(new Image("/IconGame.png")); // Icon voor een game
+                spelregelsStage.getIcons().add(new Image("/IconGame.png"));
                 spelregelsStage.setTitle("Spelregels");
 
                 Scene scene = new Scene(spelregelsView);
@@ -237,10 +235,6 @@ public class BordPresenter {
     }
 
     public void addWindowEventHandlers() {
-// Window event handlers (anon. inner klassen)
-// Koppeling via view.getScene().getWindow()
-
-        // spel op pauze zetten als op X wordt geklikt
         if (view.getScene() == null || view.getScene().getWindow() == null) {
             return;
         }

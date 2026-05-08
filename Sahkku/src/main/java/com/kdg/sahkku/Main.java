@@ -9,10 +9,6 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
-//Deze Main klasse erft over van Application.
-//Onze nieuwe psvm is nu de overgeërfde start methode
-//waarin we een eerste stage (window) meekrijgen.
-//Hiermee kunnen we aan de slag.
 public class Main extends Application {
     @Override
     public void start(Stage stage) {
@@ -23,19 +19,16 @@ public class Main extends Application {
             System.out.println(e.getMessage());
         }
 
-        //view klasse aanmaken
         StartView view = new StartView();
-        //model klasse aanmaken
         SahkkuModel model = new SahkkuModel();
-        //presenter klasse aanmaken die beide verbindt
         StartPresenter presenter = new StartPresenter(model, view);
-        Scene scene = new Scene(view); // We maken een scene object van de Scene klasse en we geven daarvoor de view mee
-        stage.setScene(scene); // We koppelen de scene aan een stage (onze eerste stage)
+        Scene scene = new Scene(view);
+        stage.setScene(scene);
         presenter.addWindowEventHandlers();
         stage.setTitle("Sáhkku");
-        stage.getIcons().add(new Image("/IconGame.png")); // Icon voor een game
-        scene.getStylesheets().add("/style.css"); //css styling toevoegen
+        stage.getIcons().add(new Image("/IconGame.png"));
+        scene.getStylesheets().add("/style.css");
         stage.setResizable(false);
-        stage.show(); // We tonen de stage (er verschijnt een window)
+        stage.show();
     }
 }

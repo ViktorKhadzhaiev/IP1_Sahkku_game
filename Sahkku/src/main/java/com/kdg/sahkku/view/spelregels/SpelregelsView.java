@@ -37,7 +37,6 @@ public class SpelregelsView extends BorderPane {
     private void initialiseNodes() {
         lblSpelregels = new Label("Spelregels");
         btnTerug = new Button("Terug");
-        // spelregels nog niet klaar
         txtSpelAttributen = new Text("Spel Attributen: \n");
         txtSpelAttributenText = new Text("""
                 - 1 lange dobbelsteen (met 4 zijden)

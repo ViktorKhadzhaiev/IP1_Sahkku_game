@@ -31,7 +31,6 @@ public class StartView extends BorderPane {
     }
 
     private void layoutNodes() {
-        // label Sahkku
         HBox header = new HBox(lblSahkku);
         header.setAlignment(Pos.CENTER);
         header.setPadding(new Insets(10));
@@ -50,7 +49,6 @@ public class StartView extends BorderPane {
         btnStatistiek.setMaxWidth(Double.MAX_VALUE);
         btnAfsluiten.setMaxWidth(Double.MAX_VALUE);
 
-        // styling
         btnStart.getStyleClass().add("buttons");
         btnSpelregels.getStyleClass().add("buttons");
         btnRecentSpel.getStyleClass().add("buttons");

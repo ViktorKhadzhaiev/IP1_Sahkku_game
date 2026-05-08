@@ -7,7 +7,6 @@ public class GamemodusPresenter {
     private final SahkkuModel model;
     private final GamemodusView view;
 
-    // constructor
     public GamemodusPresenter(SahkkuModel model, GamemodusView view) {
         this.model = model;
         this.view = view;

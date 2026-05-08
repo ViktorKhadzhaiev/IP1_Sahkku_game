@@ -51,16 +51,13 @@ public class BordView extends BorderPane {
     }
 
     private void initialiseNodes() {
-        //boven
         btnSpelregels = new Button("Spelregels");
         lblSahkku = new Label("Sáhkku");
         btnStoppen = new Button("Opslaan/pauzeren en stoppen");
-        //speler1
         lblSpeler1 = new Label("speler2");
         lblScoreSpeler1 = new Label("Score: 0");
         lblTijdSpeler1 = new Label("Tijd: 0 sec");
         btnDobbelSpeler1 = new Button("Dobbel");
-        //speler2
         lblSpeler2 = new Label("speler1");
         lblScoreSpeler2 = new Label("Score: 0");
         lblTijdSpeler2 = new Label("Tijd: 0 sec");
@@ -116,7 +113,6 @@ public class BordView extends BorderPane {
         middenInfo.setSpacing(15);
         middenInfo.setPadding(new Insets(30));
 
-        //in pane
         this.setTop(header);
         this.setCenter(middenInfo);
         this.setLeft(vboxContainerSpeler1);
@@ -381,11 +377,6 @@ public class BordView extends BorderPane {
         return false;
     }
 
-
-    //getters!! => package private
-    //bv:  Button getBtnOk(){return btnOk;}
-
-    //bovenkant+midden
     Button getBtnSpelregels() {
         return btnSpelregels;
     }
@@ -394,12 +385,10 @@ public class BordView extends BorderPane {
         return btnStoppen;
     }
 
-    //speler1
     Label getLblSpeler1() {
         return lblSpeler1;
     }
 
-    //speler2
     Label getLblSpeler2() {
         return lblSpeler2;
     }

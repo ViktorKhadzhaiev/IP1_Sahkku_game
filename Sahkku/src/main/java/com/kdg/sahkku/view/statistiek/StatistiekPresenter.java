@@ -38,7 +38,7 @@ public class StatistiekPresenter {
 
                 Stage leaderbordStage = new Stage();
                 leaderbordStage.setTitle("Leaderbord");
-                leaderbordStage.getIcons().add(new Image("/IconGame.png")); // Icon voor een game
+                leaderbordStage.getIcons().add(new Image("/IconGame.png"));
                 leaderbordStage.setResizable(false);
 
                 Scene scene = new Scene(leaderbordView);
