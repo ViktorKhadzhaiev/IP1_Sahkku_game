@@ -14,8 +14,10 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 
 public class StartPresenter {
     private final SahkkuModel model;
@@ -106,7 +108,44 @@ public class StartPresenter {
         view.getBtnAfsluiten().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                Platform.exit();
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setHeaderText("Hierdoor stopt het spel!");
+                alert.setContentText("Ben je zeker?");
+                alert.setTitle("Opgelet");
+                alert.getButtonTypes().clear();
+                ButtonType neen = new ButtonType("Neen");
+                ButtonType ja = new ButtonType("Ja");
+                alert.getButtonTypes().addAll(neen, ja);
+                alert.showAndWait();
+
+                if (alert.getResult() == null || alert.getResult().equals(neen)) {
+                    event.consume();
+                } else {
+                    Platform.exit();
+                }
+            }
+        });
+
+
+    }
+
+    public void addWindowEventHandlers() {
+        view.getScene().getWindow().setOnCloseRequest(new EventHandler<WindowEvent>() {
+            @Override
+            public void handle(WindowEvent event) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setHeaderText("Hierdoor stopt het spel!");
+                alert.setContentText("Ben je zeker?");
+                alert.setTitle("Opgelet");
+                alert.getButtonTypes().clear();
+                ButtonType neen = new ButtonType("Neen");
+                ButtonType ja = new ButtonType("Ja");
+                alert.getButtonTypes().addAll(neen, ja);
+                alert.showAndWait();
+
+                if (alert.getResult() == null || alert.getResult().equals(neen)) {
+                    event.consume();
+                }
             }
         });
     }

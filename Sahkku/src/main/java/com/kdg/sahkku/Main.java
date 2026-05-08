@@ -28,9 +28,10 @@ public class Main extends Application {
         //model klasse aanmaken
         SahkkuModel model = new SahkkuModel();
         //presenter klasse aanmaken die beide verbindt
-        new StartPresenter(model, view);
+        StartPresenter presenter = new StartPresenter(model, view);
         Scene scene = new Scene(view); // We maken een scene object van de Scene klasse en we geven daarvoor de view mee
         stage.setScene(scene); // We koppelen de scene aan een stage (onze eerste stage)
+        presenter.addWindowEventHandlers();
         stage.setTitle("Sáhkku");
         stage.getIcons().add(new Image("/IconGame.png")); // Icon voor een game
         scene.getStylesheets().add("/style.css"); //css styling toevoegen
