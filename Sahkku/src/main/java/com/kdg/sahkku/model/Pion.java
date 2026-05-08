@@ -3,7 +3,7 @@ package com.kdg.sahkku.model;
 public class Pion {
     private Speler eigenaar;
     private PionType pionType;
-    private char looprichting; // l=links r=rechts d=onder u=boven
+    private char looprichting;
     private boolean status;
     private boolean uitSpel;
     private boolean bestuurtKoning;

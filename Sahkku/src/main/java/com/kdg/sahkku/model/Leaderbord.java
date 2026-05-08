@@ -26,8 +26,16 @@ public class Leaderbord {
     public Integer getTotaalScore() { return totaalScore; }
     public Integer getGewonnen() { return gewonnen; }
     public LocalTime getTotaalGespeeld() { return totaalGespeeld; }
-    public double getWinPercentage() { return (double) gewonnen / spellenGespeeld * 100;}
-    public double getgemZetten() { return gemZetten; }
+    public double getWinPercentage() {
+        if (spellenGespeeld == 0) {
+            return 0;
+        }
+
+        return Math.round(((double) gewonnen / spellenGespeeld * 100) * 10.0) / 10.0;
+    }
+    public double getgemZetten() {
+        return Math.round(gemZetten * 10.0) / 10.0;
+    }
     public LocalTime getGemTijdZet() { return gemTijdZet; }
     public Integer getVerloren() { return Math.max(0, spellenGespeeld - gewonnen); }
 

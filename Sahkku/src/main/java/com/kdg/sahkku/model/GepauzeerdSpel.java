@@ -1,7 +1,5 @@
 package com.kdg.sahkku.model;
 
-import com.kdg.sahkku.model.Spel;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
 
