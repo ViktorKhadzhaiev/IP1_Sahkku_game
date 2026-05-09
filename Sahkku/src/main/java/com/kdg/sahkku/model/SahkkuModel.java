@@ -2138,10 +2138,11 @@ public class SahkkuModel {
         pseudo.setEigenaar(huidigSpel.getHuidigeSpeler());
         return pseudo;
     }
-    // reserveer pionnen start plaats
-    private int[] getVolgendStartVak(Speler speler) {
-        int aantalGestartePionnen = 0;
 
+    //Britt: tellen van gestarte pionnen (ook gebruikt om view de juiste kleur aan vakken te laten geven)
+    public int getAantalGestartePionnen(Speler speler)
+    {
+        int aantalGestartePionnen =0;
         for (Pion pion : speler.getPionnen()) {
             if (pion.isStatus() && !pion.isUitSpel()) {
                 aantalGestartePionnen++;
@@ -2151,6 +2152,14 @@ public class SahkkuModel {
             }
         }
 
+        return aantalGestartePionnen;
+    }
+
+    //Britt: tellen van gestarte pionnen apart getrokken zodat deze ook elders kan aangeroepen worden
+    // reserveer pionnen start plaats
+    public int[] getVolgendStartVak(Speler speler) {
+
+        int aantalGestartePionnen = getAantalGestartePionnen(speler);
         if (aantalGestartePionnen >= getAantalStartPionnen()) {
             return null;
         }

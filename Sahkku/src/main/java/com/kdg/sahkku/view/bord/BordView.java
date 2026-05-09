@@ -1,5 +1,6 @@
 package com.kdg.sahkku.view.bord;
 
+import com.kdg.sahkku.model.Gender;
 import com.kdg.sahkku.model.Pion;
 import com.kdg.sahkku.model.PionType;
 import javafx.geometry.Insets;
@@ -131,13 +132,10 @@ public class BordView extends BorderPane {
         bordPane.setMaxHeight(imgSpelBord.getHeight());
     }
 
-
+    // Britt: tekenKlikbareVakjes eruit gehaald zodat deze apart kan worden opgeroepen (public)
     public void tekenPionnen(List<Pion> pionnenSpeler1,
                              List<Pion> pionnenSpeler2,
                              Pion geselecteerdePion) {
-        bordPane.getChildren().clear();
-
-        tekenKlikbareVakjes();
 
         if (geselecteerdVakRij >= 0 && geselecteerdVakKolom >= 0) {
             tekenDoelvakSelectie(geselecteerdVakRij, geselecteerdVakKolom);
@@ -304,39 +302,67 @@ public class BordView extends BorderPane {
         }
     }
 
-    private void tekenKlikbareVakjes() {
+    // Britt: pionnenInHetSpel: eerste int = mannen, tweede is vrouwen
+    // vakjes getekend per rij zodat inactieve vakken voor mannen en vrouwen kunnen worden doorgegeven
+    public void tekenKlikbareVakjes(int[] pionnenInHetSpel) {
+        bordPane.getChildren().clear();
+
+        int pionnenManInHetSpel = pionnenInHetSpel[0];
+        int pionnenVrouwInHetSpel = pionnenInHetSpel[1];
+
         if (imgViewSpelBord.getImage() == null) {
             return;
         }
 
+        tekenRij(0, pionnenManInHetSpel);
+        tekenRij(1, aantalKolommen);
+        tekenRij(2, pionnenVrouwInHetSpel);
+    }
+
+    private void tekenRij(int rij, int kolommenActief) {
         double bordBreedte = imgViewSpelBord.getImage().getWidth();
         double bordHoogte = imgViewSpelBord.getImage().getHeight();
 
         double vakBreedte = bordBreedte / aantalKolommen;
         double vakHoogte = bordHoogte / aantalRijen;
 
-        for (int rij = 0; rij < aantalRijen; rij++) {
-            for (int kolom = 0; kolom < aantalKolommen; kolom++) {
-                Rectangle klikVak = new Rectangle(vakBreedte, vakHoogte);
-                klikVak.setFill(Color.TRANSPARENT);
-                klikVak.setLayoutX(kolom * vakBreedte);
-                klikVak.setLayoutY(rij * vakHoogte);
+        for (int kolom = 0; kolom < aantalKolommen; kolom++) {
+            Rectangle klikVak = new Rectangle(vakBreedte, vakHoogte);
+            klikVak.setFill(getVakKleur(rij, kolom, kolommenActief));
+            klikVak.setLayoutX(kolom * vakBreedte);
+            klikVak.setLayoutY(rij * vakHoogte);
 
-                final int gekozenRij = rij;
-                final int gekozenKolom = kolom;
+            final int gekozenRij = rij;
+            final int gekozenKolom = kolom;
 
-                klikVak.setOnMouseClicked(mouseEvent -> {
-                    geselecteerdVakRij = gekozenRij;
-                    geselecteerdVakKolom = gekozenKolom;
+            klikVak.setOnMouseClicked(mouseEvent -> {
+                geselecteerdVakRij = gekozenRij;
+                geselecteerdVakKolom = gekozenKolom;
 
-                    if (onVakGekozen != null) {
-                        onVakGekozen.run();
-                    }
-                });
+                if (onVakGekozen != null) {
+                    onVakGekozen.run();
+                }
+            });
 
-                bordPane.getChildren().add(klikVak);
-            }
+            bordPane.getChildren().add(klikVak);
         }
+    }
+
+    //Britt: bepaal kleur van vakje (inactieve vakken krijgen een kleur, actieve vakken zijn transparant)
+    private Color getVakKleur(int rij, int kolom, int actieveKolommen)
+    {
+        Color kleur = Color.TRANSPARENT;
+
+        switch (rij)
+        {
+            case 0:
+                if (kolom >= actieveKolommen) kleur = Color.SKYBLUE.desaturate();
+                break;
+            case 2:
+                if(aantalKolommen - kolom > actieveKolommen) kleur = Color.SALMON.desaturate();
+                break;
+        }
+        return kleur;
     }
 
     private void tekenDoelvakSelectie(int rij, int kolom) {

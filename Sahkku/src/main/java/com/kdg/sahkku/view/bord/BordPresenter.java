@@ -210,6 +210,9 @@ public class BordPresenter {
         view.setTijdSpeler1("Tijd: " + model.getLaatsteBeurtTijdSpeler1() + " sec");
         view.setTijdSpeler2("Tijd: " + model.getLaatsteBeurtTijdSpeler2() + " sec");
 
+        //Britt: bepaal aantal gestarte pionnen zodat inactieve kolommen kunnen ingekleurd worden
+        int[] pionnenInHetSpel = new int[]{model.getAantalGestartePionnen(model.getSpeler1()), model.getAantalGestartePionnen(model.getSpeler2())};
+        view.tekenKlikbareVakjes(pionnenInHetSpel);
         view.tekenPionnen(
                 model.getSpeler1().getPionnen(),
                 model.getSpeler2().getPionnen(),
