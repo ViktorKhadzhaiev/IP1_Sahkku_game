@@ -33,7 +33,7 @@ public class SpelerSpelInfoDAO {
                 statement.setInt(2, spelerId);
                 statement.setString(3, spelerGender);
                 statement.setInt(4, totaleScore);
-                statement.setTime(5, Time.valueOf(naarLocalTime(totaalTijd)));
+                statement.setTime(5, naarSqlTime(totaalTijd));
 
                 statement.executeUpdate();
             }
@@ -42,79 +42,6 @@ public class SpelerSpelInfoDAO {
             System.err.println("Speler_spel_info opslaan mislukt");
             System.err.println(e.getMessage());
         }
-    }
-
-    private LocalTime naarLocalTime(int totaalSeconden) {
-        int uren = totaalSeconden / 3600;
-        int minuten = (totaalSeconden % 3600) / 60;
-        int seconden = totaalSeconden % 60;
-
-        uren = uren % 24;
-
-        return LocalTime.of(uren, minuten, seconden);
-    }
-
-    public void update(int spelId,
-                       int spelerId,
-                       int totaleScore,
-                       int totaalTijd) {
-
-        String sql = """
-            UPDATE speler_spel_info
-            SET totale_score = ?,
-                totaal_tijd = ?
-            WHERE spel_id = ? AND speler_id = ?
-            """;
-
-        try (Connection connection = databaseConnection.getConnection()) {
-            if (connection == null) {
-                System.err.println("Geen databankconnectie");
-                return;
-            }
-
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setInt(1, totaleScore);
-                statement.setTime(2, java.sql.Time.valueOf(java.time.LocalTime.ofSecondOfDay(totaalTijd)));
-                statement.setInt(3, spelId);
-                statement.setInt(4, spelerId);
-
-                statement.executeUpdate();
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Speler_spel_info updaten mislukt");
-            System.err.println(e.getMessage());
-        }
-    }
-
-    public Integer findTotaleScore(int spelId, int spelerId) {
-        String sql = """
-            SELECT totale_score
-            FROM speler_spel_info
-            WHERE spel_id = ? AND speler_id = ?
-            """;
-
-        try (Connection connection = databaseConnection.getConnection()) {
-            if (connection == null) {
-                return null;
-            }
-
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setInt(1, spelId);
-                statement.setInt(2, spelerId);
-
-                try (ResultSet rs = statement.executeQuery()) {
-                    if (rs.next()) {
-                        return rs.getInt("totale_score");
-                    }
-                }
-            }
-        } catch (SQLException e) {
-            System.err.println("Totale score ophalen mislukt");
-            System.err.println(e.getMessage());
-        }
-
-        return null;
     }
 
     public void update(int spelId,
@@ -138,7 +65,7 @@ public class SpelerSpelInfoDAO {
             try (PreparedStatement statement = connection.prepareStatement(sql)) {
                 statement.setString(1, spelerGender);
                 statement.setInt(2, totaleScore);
-                statement.setTime(3, java.sql.Time.valueOf(java.time.LocalTime.ofSecondOfDay(totaalTijd)));
+                statement.setTime(3, naarSqlTime(totaalTijd));
                 statement.setInt(4, spelId);
                 statement.setInt(5, spelerId);
 
@@ -222,5 +149,9 @@ public class SpelerSpelInfoDAO {
         }
 
         return -1;
+    }
+
+    private Time naarSqlTime(int totaalSeconden) {
+        return Time.valueOf(LocalTime.ofSecondOfDay(totaalSeconden));
     }
 }

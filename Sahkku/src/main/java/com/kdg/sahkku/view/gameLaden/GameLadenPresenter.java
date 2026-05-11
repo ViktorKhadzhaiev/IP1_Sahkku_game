@@ -99,7 +99,7 @@ public class GameLadenPresenter {
             spelLadenStage.getIcons().add(new Image("/IconGame.png"));
             spelLadenScene.getStylesheets().add("/style.css");
             ((Stage) view.getScene().getWindow()).close();
-            spelLadenStage.showAndWait();
+            spelLadenStage.show();
         });
 
         return gridPane;

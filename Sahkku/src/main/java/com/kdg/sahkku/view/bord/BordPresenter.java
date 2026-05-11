@@ -26,8 +26,9 @@ public class BordPresenter {
     public BordPresenter(SahkkuModel model, BordView view) {
         this.model = model;
         this.view = view;
+        model.hervatGespeeldeTijd();
         addEventHandlers();
-        startModusTimerAlsNodig();
+        startSpelTimer();
         updateView();
 
         Platform.runLater(() -> {
@@ -62,6 +63,7 @@ public class BordPresenter {
             @Override
             public void handle(ActionEvent actionEvent) {
                 stopModusTimerAlsNodig();
+                model.pauzeerGespeeldeTijd();
                 model.slaHuidigSpelOpEnPauzeer();
 
                 StartView startView = new StartView();
@@ -244,6 +246,7 @@ public class BordPresenter {
 
         view.getScene().getWindow().setOnCloseRequest(event -> {
             stopModusTimerAlsNodig();
+            model.pauzeerGespeeldeTijd();
             model.slaHuidigSpelOpEnPauzeer();
         });
     }
@@ -307,6 +310,28 @@ public class BordPresenter {
         modusTimerTimeline.play();
     }
 
+    private void startSpelTimer() {
+        if (modusTimerTimeline != null) {
+            modusTimerTimeline.stop();
+        }
+
+        modusTimerTimeline = new Timeline(
+                new KeyFrame(Duration.seconds(1), event -> {
+                    model.tickGespeeldeTijd();
+
+                    if (model.isTimerModus()) {
+                        model.tickModusTimer();
+                        controleerTimerEindeEnStopSpel();
+                    }
+
+                    updateView();
+                })
+        );
+
+        modusTimerTimeline.setCycleCount(Timeline.INDEFINITE);
+        modusTimerTimeline.play();
+    }
+
     private void stopModusTimerAlsNodig() {
         if (modusTimerTimeline != null) {
             modusTimerTimeline.stop();
@@ -323,6 +348,7 @@ public class BordPresenter {
         }
 
         model.verwerkTimerEinde();
+        model.pauzeerGespeeldeTijd();
         model.voltooiHuidigSpel();
         stopModusTimerAlsNodig();
 
@@ -358,6 +384,7 @@ public class BordPresenter {
         model.stopEnBewaarHuidigeBeurt();
 
         if (model.heeftWinnaar()) {
+            model.pauzeerGespeeldeTijd();
             model.voltooiHuidigSpel();
         } else if (model.getHuidigSpel().isGestart()) {
             model.getHuidigSpel().wisselVanSpeler();

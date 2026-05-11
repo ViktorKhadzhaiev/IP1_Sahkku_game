@@ -39,6 +39,8 @@ public class SahkkuModel {
     private int scoreSpeler1;
     private int scoreSpeler2;
     private static final int DEFAULT_TIMER_SECONDS = 300; // 5 min
+    private int totaalGespeeldeTijd;
+    private boolean spelTijdActief;
     private int resterendeTimerSeconden;
     private boolean timerActief;
     private int beurtScore;
@@ -122,6 +124,8 @@ public class SahkkuModel {
 
         resetDobbelStatusVoorNieuweBeurt();
         resetModusTimer();
+        this.totaalGespeeldeTijd = 0;
+        this.spelTijdActief = true;
 
         this.huidigSpel.setHuidigeSpeler(startSpeler);
         startNieuweBeurt();
@@ -881,6 +885,24 @@ public class SahkkuModel {
         Speler winnaar = bepaalWinnaar();
         huidigSpel.setGewonnenSpeler(winnaar);
         huidigSpel.beeindigSpel();
+    }
+
+    public void tickGespeeldeTijd() {
+        if (spelTijdActief) {
+            totaalGespeeldeTijd++;
+        }
+    }
+
+    public int getTotaalGespeeldeTijd() {
+        return totaalGespeeldeTijd;
+    }
+
+    public void pauzeerGespeeldeTijd() {
+        spelTijdActief = false;
+    }
+
+    public void hervatGespeeldeTijd() {
+        spelTijdActief = true;
     }
 
 
@@ -1761,7 +1783,7 @@ public class SahkkuModel {
                 speler1.getSpelerId(),
                 Gender.MANNEN.name(),
                 scoreSpeler1,
-                laatsteBeurtTijdSpeler1
+                getTotaalGespeeldeTijd()
         );
 
         dao.update(
@@ -1769,7 +1791,7 @@ public class SahkkuModel {
                 speler2.getSpelerId(),
                 Gender.VROUWEN.name(),
                 scoreSpeler2,
-                laatsteBeurtTijdSpeler2
+                getTotaalGespeeldeTijd()
         );
     }
 
@@ -1882,8 +1904,8 @@ public class SahkkuModel {
         this.dobbelsteenworp = new Dobbelsteenworp();
         this.dobbelsteenworp.setWillekeurigeGetal(laatsteWorp);
 
-        this.worpBeschikbaar = laatsteWorp > 0;
-        this.heeftGedobbeldDezeBeurt = laatsteWorp > 0;
+        this.worpBeschikbaar = false;
+        this.heeftGedobbeldDezeBeurt = false;
 
         this.resterendeTimerSeconden = spelDAO.getResterendeTimerSeconden(spelId);
         this.timerActief = isTimerModus() && !isTimerVerlopen();
@@ -1913,9 +1935,9 @@ public class SahkkuModel {
         resetGeselecteerdDoelvak();
         this.huidigeBeurt = null;
 
-        if (!this.heeftGedobbeldDezeBeurt) {
-            startNieuweBeurt();
-        }
+        resetDobbelStatusVoorNieuweBeurt();
+        startNieuweBeurt();
+        hervatGespeeldeTijd();
 
         return true;
     }
