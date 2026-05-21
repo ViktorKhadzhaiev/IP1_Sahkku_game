@@ -39,7 +39,13 @@ public class Pion {
     public void setLooprichting(char looprichting) {
         this.looprichting = looprichting;
     }
-
+    public void wisselLooprichting(){
+        if(this.looprichting == 'L'){
+            this.looprichting = 'R';
+        }else {
+            this.looprichting = 'L';
+        }
+    }
     public boolean isStatus() {
         return status;
     }

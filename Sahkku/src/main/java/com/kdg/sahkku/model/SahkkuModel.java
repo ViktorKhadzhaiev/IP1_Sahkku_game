@@ -415,6 +415,52 @@ public class SahkkuModel {
         int verwachteRij = pad[doelPositie][0];
         int verwachteKolom = pad[doelPositie][1];
 
+        //omdraaien pion
+        if(verwachteRij == 0 && verwachteKolom > getVolgendStartVak(speler1)[1]-1){
+            geselecteerdePion.wisselLooprichting();
+            if(getAantalGestartePionnen(speler1) == 0){
+                verwachteRij = 1;
+                verwachteKolom = getLaatsteWorp();
+            }
+            else {
+                int mogelijkvak = getVolgendStartVak(speler1)[1]-1;
+                for (int i = 0; i < getLaatsteWorp(); i++) {
+                    if(verwachteKolom < mogelijkvak){
+                        verwachteKolom++;
+                    }else{
+                        verwachteKolom--;
+                    }
+
+                    if(verwachteKolom == 0){
+                        verwachteKolom = getAantalKolommen()-1;
+                        verwachteRij = 1;
+                    }
+                }
+            }
+        }
+        if(verwachteRij == 2 && verwachteKolom < getVolgendStartVak(speler2)[1]+1){
+            geselecteerdePion.wisselLooprichting();
+            if(getAantalGestartePionnen(speler2) == 0){
+                verwachteRij = 1;
+                verwachteKolom = getLaatsteWorp();
+            }
+            else {
+                int mogelijkVak = getVolgendStartVak(speler1)[1]+1;
+                for (int i = 0; i < getLaatsteWorp(); i++) {
+                    if(verwachteKolom > mogelijkVak){
+                        verwachteKolom--;
+                    }else{
+                        verwachteKolom++;
+                    }
+
+                    if(verwachteKolom == 0){
+                        verwachteKolom = getAantalKolommen()-1;
+                        verwachteRij = 1;
+                    }
+                }
+            }
+        }
+
         return geselecteerdDoelRij == verwachteRij && geselecteerdDoelKolom == verwachteKolom;
     }
 
@@ -529,6 +575,54 @@ public class SahkkuModel {
 
         int doelRij = pad[doelPositie][0];
         int doelKolom = pad[doelPositie][1];
+
+        //omdraaien pion
+        if(doelRij == 0 && doelKolom > getVolgendStartVak(speler1)[1]-1){
+            geselecteerdePion.wisselLooprichting();
+            if(getAantalGestartePionnen(speler1) == 0){
+                doelRij = 1;
+                doelKolom = getLaatsteWorp();
+            }
+            else {
+                int mogelijkvak = getVolgendStartVak(speler1)[1]-1;
+                for (int i = 0; i < getLaatsteWorp(); i++) {
+                    if(doelKolom < mogelijkvak){
+                        doelKolom++;
+                    }else{
+                        doelKolom--;
+                    }
+
+                    if(doelKolom == 0){
+                        doelKolom = getAantalKolommen()-1;
+                        doelRij = 1;
+                    }
+                }
+            }
+            doelPositie = doelRij*getAantalKolommen()+doelKolom;
+        }
+        if(doelRij == 2 && doelKolom < getVolgendStartVak(speler2)[1]+1){
+            geselecteerdePion.wisselLooprichting();
+            if(getAantalGestartePionnen(speler2) == 0){
+                doelRij = 1;
+                doelKolom = getLaatsteWorp();
+            }
+            else {
+                int mogelijkVak = getVolgendStartVak(speler1)[1]+1;
+                for (int i = 0; i < getLaatsteWorp(); i++) {
+                    if(doelKolom > mogelijkVak){
+                        doelKolom--;
+                    }else{
+                        doelKolom++;
+                    }
+
+                    if(doelKolom == 0){
+                        doelKolom = getAantalKolommen()-1;
+                        doelRij = 1;
+                    }
+                }
+            }
+            doelPositie = doelRij*getAantalKolommen()+doelKolom;
+        }
 
         Pion pionOpDoelvak = getPionOpVak(doelRij, doelKolom, geselecteerdePion);
 
@@ -760,9 +854,19 @@ public class SahkkuModel {
             pad.add(new int[]{2, kolom});
         }
 
-        // middenrij opnieuw: van links naar rechts
+        // onderste opnieuw: van links naar rechts
         for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad.add(new int[]{2, kolom});
+        }
+
+        // middenrij opnieuw: van rechts naar links
+        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
             pad.add(new int[]{1, kolom});
+        }
+
+        // bovenste rij opnieuw: van links naar rechts
+        for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad.add(new int[]{0, kolom});
         }
 
         return pad.toArray(new int[0][0]);
@@ -772,21 +876,23 @@ public class SahkkuModel {
         int kolommen = getAantalKolommen();
         List<int[]> pad = new ArrayList<>();
 
-        pad.add(new int[]{2, kolommen - 1});
-        pad.add(new int[]{1, kolommen - 1});
-
-        for (int kolom = kolommen - 2; kolom >= 0; kolom--) {
-            pad.add(new int[]{1, kolom});
-        }
-
+        //onderste: links naar rechts
         for (int kolom = 0; kolom < kolommen; kolom++) {
-            pad.add(new int[]{0, kolom});
+            pad.add(new int[]{2, kolom});
         }
-
+        //middenrij: rechts naar links
         for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
             pad.add(new int[]{1, kolom});
         }
-
+        //bovenste: links naar rechts
+        for (int kolom = 0; kolom < kolommen; kolom++) {
+            pad.add(new int[]{0, kolom});
+        }
+        //midden: rechts naar links
+        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
+            pad.add(new int[]{1, kolom});
+        }
+        //onderste: links naar rechts
         for (int kolom = 0; kolom < kolommen; kolom++) {
             pad.add(new int[]{2, kolom});
         }
@@ -1527,14 +1633,14 @@ public class SahkkuModel {
             return;
         }
 
-        int huidigeKolom = pad[positie][1];
+        /*int huidigeKolom = pad[positie][1];
         int volgendeKolom = pad[positie + 1][1];
 
         if (volgendeKolom > huidigeKolom) {
             pion.setLooprichting('R');
         } else if (volgendeKolom < huidigeKolom) {
             pion.setLooprichting('L');
-        }
+        }*/
     }
 
     private int berekenDoelPositieMetOverslaan(Pion pion, int aantalStappen) {
@@ -1563,6 +1669,9 @@ public class SahkkuModel {
             if (doelPositie >= pad.length) {
                 doelPositie = 0;
             }
+        }
+        if(doelPositie > (getAantalKolommen()*3)-getAantalGestartePionnen(pion.getEigenaar())){
+            doelPositie += (getAantalKolommen()+1)-getAantalGestartePionnen(pion.getEigenaar());
         }
 
         while (isDoelvakBezetDoorEigenPion(pion, doelPositie)) {
