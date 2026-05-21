@@ -3,6 +3,7 @@ package com.kdg.sahkku.model;
 import com.kdg.sahkku.dao.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -445,7 +446,7 @@ public class SahkkuModel {
                 verwachteKolom = getLaatsteWorp();
             }
             else {
-                int mogelijkVak = getVolgendStartVak(speler1)[1]+1;
+                int mogelijkVak = getVolgendStartVak(speler2)[1]+1;
                 for (int i = 0; i < getLaatsteWorp(); i++) {
                     if(verwachteKolom > mogelijkVak){
                         verwachteKolom--;
@@ -677,9 +678,9 @@ public class SahkkuModel {
 
     private Pion getPionOpVak(int rij, int kolom, Pion huidigePion) {
         for (Pion pion : speler1.getPionnen()) {
-            if (pion == huidigePion) {
-                continue;
-            }
+//            if (pion == huidigePion) {
+//                continue;
+//            }
 
             if (!pion.isStatus() || pion.isUitSpel()) {
                 continue;
@@ -854,8 +855,8 @@ public class SahkkuModel {
             pad.add(new int[]{2, kolom});
         }
 
-        // onderste opnieuw: van links naar rechts
-        for (int kolom = 0; kolom < kolommen; kolom++) {
+        // onderste opnieuw: van links naar rechts maar start vanaf 1 (anders 0 vak dubbel in array)
+        for (int kolom = 1; kolom < kolommen; kolom++) {
             pad.add(new int[]{2, kolom});
         }
 
@@ -864,8 +865,8 @@ public class SahkkuModel {
             pad.add(new int[]{1, kolom});
         }
 
-        // bovenste rij opnieuw: van links naar rechts
-        for (int kolom = 0; kolom < kolommen; kolom++) {
+        // bovenste rij opnieuw: van links naar rechts, maar laatste vak niet (is eerste vak van array bij reset)
+        for (int kolom = 0; kolom < kolommen - 1; kolom++) {
             pad.add(new int[]{0, kolom});
         }
 
@@ -888,12 +889,16 @@ public class SahkkuModel {
         for (int kolom = 0; kolom < kolommen; kolom++) {
             pad.add(new int[]{0, kolom});
         }
-        //midden: rechts naar links
-        for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
+        //bovenste opnieuw: rechts naar links, extra -1 om vak niet dubbel te hebben
+        for (int kolom = kolommen - 2; kolom >= 0; kolom--) {
+            pad.add(new int[]{0, kolom});
+        }
+        //midden opnieuw: links naar rechts
+        for (int kolom = 0; kolom < kolommen; kolom++) {
             pad.add(new int[]{1, kolom});
         }
-        //onderste: links naar rechts
-        for (int kolom = 0; kolom < kolommen; kolom++) {
+        //onderste opnieuw: rechts naar links, maar laatste vak niet want is eerste vak bij reset array
+        for (int kolom = kolommen - 1; kolom >= 1; kolom--) {
             pad.add(new int[]{2, kolom});
         }
 
@@ -1643,6 +1648,10 @@ public class SahkkuModel {
         }*/
     }
 
+    private boolean isOnbeschikbarePlaats(List<int[]> onbeschikbarePlaatsen, int[] plaats) {
+        return onbeschikbarePlaatsen.stream().anyMatch(arr-> Arrays.equals(arr, plaats));
+    }
+
     private int berekenDoelPositieMetOverslaan(Pion pion, int aantalStappen) {
         if (pion == null || aantalStappen <= 0) {
             return -1;
@@ -1662,31 +1671,42 @@ public class SahkkuModel {
         }
 
         int doelPositie = huidigePositie;
-
+        List<int[]> onbeschikbarePlaatsen = berekenOnbeschikbarePlaatsen();
         for (int i = 0; i < aantalStappen; i++) {
             doelPositie++;
 
-            if (doelPositie >= pad.length) {
-                doelPositie = 0;
+            int[] doelvak = pad[doelPositie];
+            while(isOnbeschikbarePlaats(onbeschikbarePlaatsen, doelvak) || isDoelvakBezetDoorEigenPion(pion, doelPositie)) {
+                doelPositie++;
+
+                if (doelPositie >= pad.length) {
+                    doelPositie = 0;
+                }
+
+                doelvak = pad[doelPositie];
             }
         }
-        if(doelPositie > (getAantalKolommen()*3)-getAantalGestartePionnen(pion.getEigenaar())){
-            doelPositie += (getAantalKolommen()+1)-getAantalGestartePionnen(pion.getEigenaar());
-        }
 
-        while (isDoelvakBezetDoorEigenPion(pion, doelPositie)) {
-            doelPositie++;
-
-            if (doelPositie >= pad.length) {
-                doelPositie = 0;
-            }
-
-            if (doelPositie == huidigePositie) {
-                return -1;
-            }
+        if (doelPositie == huidigePositie) {
+            return -1;
         }
 
         return doelPositie;
+    }
+
+    private List<int[]> berekenOnbeschikbarePlaatsen() {
+        List<int[]> onbeschikbareKolommen = new ArrayList<>();
+        int aantalOnbeschikbaarOpRij0 = getAantalStartPionnen() - getAantalGestartePionnen(getSpeler1());
+        int aantalOnbeschikbaarOpRij2 = getAantalStartPionnen() - getAantalGestartePionnen(getSpeler2());
+
+        for(int kolom = getAantalKolommen() - aantalOnbeschikbaarOpRij0; kolom < getAantalKolommen(); kolom++) {
+            onbeschikbareKolommen.add(new int[]{0, kolom});
+        }
+        for(int kolom = 0; kolom <= getAantalKolommen() - aantalOnbeschikbaarOpRij2; kolom++) {
+            onbeschikbareKolommen.add(new int[] {2, kolom});
+        }
+
+        return onbeschikbareKolommen;
     }
 
     private boolean isZetGeldigVoorPion(Pion pion, int rij, int kolom) {
