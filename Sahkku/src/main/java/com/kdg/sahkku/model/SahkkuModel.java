@@ -1638,14 +1638,14 @@ public class SahkkuModel {
             return;
         }
 
-        /*int huidigeKolom = pad[positie][1];
+        int huidigeKolom = pad[positie][1];
         int volgendeKolom = pad[positie + 1][1];
 
         if (volgendeKolom > huidigeKolom) {
             pion.setLooprichting('R');
         } else if (volgendeKolom < huidigeKolom) {
             pion.setLooprichting('L');
-        }*/
+        }
     }
 
     private boolean isOnbeschikbarePlaats(List<int[]> onbeschikbarePlaatsen, int[] plaats) {
