@@ -75,6 +75,15 @@
     -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #b31b27, #72141f);
 }
 
+.dobbel-buttons:pressed {
+    -fx-background-color:
+            radial-gradient(center 50% 50%, radius 80%, rgba(255,255,255,0.45), transparent),
+            #b51d1d;
+
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
 .spelLaden:hover {
     -fx-background-color: #2ecc71;
     -fx-border-color: #3f51b5;
