@@ -580,49 +580,49 @@ public class SahkkuModel {
         //omdraaien pion
         if(doelRij == 0 && doelKolom > getVolgendStartVak(speler1)[1]-1){
             geselecteerdePion.wisselLooprichting();
-            if(getAantalGestartePionnen(speler1) == 0){
-                doelRij = 1;
-                doelKolom = getLaatsteWorp();
-            }
-            else {
-                int mogelijkvak = getVolgendStartVak(speler1)[1]-1;
-                for (int i = 0; i < getLaatsteWorp(); i++) {
-                    if(doelKolom < mogelijkvak){
-                        doelKolom++;
-                    }else{
-                        doelKolom--;
-                    }
-
-                    if(doelKolom == 0){
-                        doelKolom = getAantalKolommen()-1;
-                        doelRij = 1;
-                    }
-                }
-            }
-            doelPositie = doelRij*getAantalKolommen()+doelKolom;
+//            if(getAantalGestartePionnen(speler1) == 0){
+//                doelRij = 1;
+//                doelKolom = getLaatsteWorp() - 1;
+//            }
+//            else {
+//                int mogelijkvak = getVolgendStartVak(speler1)[1]-1;
+//                for (int i = 0; i < getLaatsteWorp(); i++) {
+//                    if(doelKolom < mogelijkvak){
+//                        doelKolom++;
+//                    }else{
+//                        doelKolom--;
+//                    }
+//
+//                    if(doelKolom == 0){
+//                        doelKolom = getAantalKolommen()-1;
+//                        doelRij = 1;
+//                    }
+//                }
+//            }
+//            doelPositie = berekenPositieVanVak(geselecteerdePion, doelRij, doelKolom);
         }
         if(doelRij == 2 && doelKolom < getVolgendStartVak(speler2)[1]+1){
             geselecteerdePion.wisselLooprichting();
-            if(getAantalGestartePionnen(speler2) == 0){
-                doelRij = 1;
-                doelKolom = getLaatsteWorp();
-            }
-            else {
-                int mogelijkVak = getVolgendStartVak(speler1)[1]+1;
-                for (int i = 0; i < getLaatsteWorp(); i++) {
-                    if(doelKolom > mogelijkVak){
-                        doelKolom--;
-                    }else{
-                        doelKolom++;
-                    }
-
-                    if(doelKolom == 0){
-                        doelKolom = getAantalKolommen()-1;
-                        doelRij = 1;
-                    }
-                }
-            }
-            doelPositie = doelRij*getAantalKolommen()+doelKolom;
+//            if(getAantalGestartePionnen(speler2) == 0){
+//                doelRij = 1;
+//                doelKolom = getLaatsteWorp();
+//            }
+//            else {
+//                int mogelijkVak = getVolgendStartVak(speler1)[1]+1;
+//                for (int i = 0; i < getLaatsteWorp(); i++) {
+//                    if(doelKolom > mogelijkVak){
+//                        doelKolom--;
+//                    }else{
+//                        doelKolom++;
+//                    }
+//
+//                    if(doelKolom == 0){
+//                        doelKolom = getAantalKolommen()-1;
+//                        doelRij = 1;
+//                    }
+//                }
+//            }
+//            doelPositie = berekenPositieVanVak(geselecteerdePion, doelRij, doelKolom);
         }
 
         Pion pionOpDoelvak = getPionOpVak(doelRij, doelKolom, geselecteerdePion);
@@ -678,9 +678,9 @@ public class SahkkuModel {
 
     private Pion getPionOpVak(int rij, int kolom, Pion huidigePion) {
         for (Pion pion : speler1.getPionnen()) {
-//            if (pion == huidigePion) {
-//                continue;
-//            }
+           if (pion == huidigePion) {
+                continue;
+            }
 
             if (!pion.isStatus() || pion.isUitSpel()) {
                 continue;
@@ -1702,7 +1702,7 @@ public class SahkkuModel {
         for(int kolom = getAantalKolommen() - aantalOnbeschikbaarOpRij0; kolom < getAantalKolommen(); kolom++) {
             onbeschikbareKolommen.add(new int[]{0, kolom});
         }
-        for(int kolom = 0; kolom <= getAantalKolommen() - aantalOnbeschikbaarOpRij2; kolom++) {
+        for(int kolom = 0; kolom < aantalOnbeschikbaarOpRij2; kolom++) {
             onbeschikbareKolommen.add(new int[] {2, kolom});
         }
 
