@@ -2311,7 +2311,7 @@ public class SahkkuModel {
     public int[] getVolgendStartVak(Speler speler) {
 
         int aantalGestartePionnen = getAantalGestartePionnen(speler);
-        if (aantalGestartePionnen >= getAantalStartPionnen()) {
+        if (aantalGestartePionnen > getAantalStartPionnen()) {
             return null;
         }
 
