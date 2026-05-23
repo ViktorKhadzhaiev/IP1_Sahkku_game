@@ -157,12 +157,6 @@ public class SahkkuModel {
             pion.setPositie(-1);
             pion.setUitSpel(false);
 
-            if (i % 2 == 0) {
-                pion.setLooprichting('R');
-            } else {
-                pion.setLooprichting('L');
-            }
-
             speler.voegPionToe(pion);
         }
     }
