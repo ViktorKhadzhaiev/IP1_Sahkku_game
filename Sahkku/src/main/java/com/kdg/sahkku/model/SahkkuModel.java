@@ -1672,18 +1672,24 @@ public class SahkkuModel {
 
         int doelPositie = huidigePositie;
         List<int[]> onbeschikbarePlaatsen = berekenOnbeschikbarePlaatsen();
+        boolean onbeschikbarePlaatsenGevonden = false;
         for (int i = 0; i < aantalStappen; i++) {
             doelPositie++;
 
             int[] doelvak = pad[doelPositie];
             while(isOnbeschikbarePlaats(onbeschikbarePlaatsen, doelvak) || isDoelvakBezetDoorEigenPion(pion, doelPositie)) {
                 doelPositie++;
-
+                onbeschikbarePlaatsenGevonden = true;
                 if (doelPositie >= pad.length) {
                     doelPositie = 0;
                 }
 
                 doelvak = pad[doelPositie];
+            }
+
+            if(onbeschikbarePlaatsenGevonden) {
+                doelPositie++; // we zitten nu terug op de oorspronkelijke positie maar moeten de stap van de worp nog bijtellen.
+                onbeschikbarePlaatsenGevonden = false;
             }
         }
 
