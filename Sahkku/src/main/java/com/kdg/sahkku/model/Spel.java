@@ -25,7 +25,7 @@ public class Spel {
         this.gestart = false;
     }
 
-    public Spel(Speler startSpeler, LocalDate datum, Modus modus, Grootte bordGrootte, Moeilijkheidsgraad moeilijkheidsgraad){
+    public Spel(Speler startSpeler, LocalDate datum, Modus modus, Grootte bordGrootte, Moeilijkheidsgraad moeilijkheidsgraad) {
         this.startSpeler = startSpeler;
         this.datum = datum;
         this.modus = modus;
@@ -34,34 +34,37 @@ public class Spel {
     }
 
 
-
-    public int getSpelId(){
+    public int getSpelId() {
         return spelId;
     }
 
-    public void setSpelId(int spelId){
+    public void setSpelId(int spelId) {
         this.spelId = spelId;
     }
 
-    public LocalDate getDatum(){
+    public LocalDate getDatum() {
         return datum;
     }
 
-    public void setDatum(LocalDate datum){
+    public void setDatum(LocalDate datum) {
         this.datum = datum;
     }
 
-    public Speler getStartSpeler(){
+    public Speler getStartSpeler() {
         return startSpeler;
     }
 
-    public void setStartSpeler(Speler startSpeler){this.startSpeler = startSpeler;}
+    public void setStartSpeler(Speler startSpeler) {
+        this.startSpeler = startSpeler;
+    }
 
-    public Speler getGewonnenSpeler(){
+    public Speler getGewonnenSpeler() {
         return gewonnenSpeler;
     }
 
-    public void setGewonnenSpeler(Speler gewonnenSpeler){this.gewonnenSpeler=gewonnenSpeler;}
+    public void setGewonnenSpeler(Speler gewonnenSpeler) {
+        this.gewonnenSpeler = gewonnenSpeler;
+    }
 
     public void setSpeler1(Speler speler1) {
         this.speler1 = speler1;
@@ -122,7 +125,7 @@ public class Spel {
         this.huidigeSpeler = this.startSpeler;
     }
 
-    public void beeindigSpel(){
+    public void beeindigSpel() {
         this.gestart = false;
     }
 

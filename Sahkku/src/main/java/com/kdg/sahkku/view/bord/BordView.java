@@ -132,7 +132,6 @@ public class BordView extends BorderPane {
         bordPane.setMaxHeight(imgSpelBord.getHeight());
     }
 
-    // Britt: tekenKlikbareVakjes eruit gehaald zodat deze apart kan worden opgeroepen (public)
     public void tekenPionnen(List<Pion> pionnenSpeler1,
                              List<Pion> pionnenSpeler2,
                              Pion geselecteerdePion) {
@@ -302,8 +301,6 @@ public class BordView extends BorderPane {
         }
     }
 
-    // Britt: pionnenInHetSpel: eerste int = mannen, tweede is vrouwen
-    // vakjes getekend per rij zodat inactieve vakken voor mannen en vrouwen kunnen worden doorgegeven
     public void tekenKlikbareVakjes(int[] pionnenInHetSpel) {
         bordPane.getChildren().clear();
 
@@ -348,18 +345,15 @@ public class BordView extends BorderPane {
         }
     }
 
-    //Britt: bepaal kleur van vakje (inactieve vakken krijgen een kleur, actieve vakken zijn transparant)
-    private Color getVakKleur(int rij, int kolom, int actieveKolommen)
-    {
+    private Color getVakKleur(int rij, int kolom, int actieveKolommen) {
         Color kleur = Color.TRANSPARENT;
 
-        switch (rij)
-        {
+        switch (rij) {
             case 0:
                 if (kolom >= actieveKolommen) kleur = Color.SKYBLUE.desaturate();
                 break;
             case 2:
-                if(aantalKolommen - kolom > actieveKolommen) kleur = Color.SALMON.desaturate();
+                if (aantalKolommen - kolom > actieveKolommen) kleur = Color.SALMON.desaturate();
                 break;
         }
         return kleur;

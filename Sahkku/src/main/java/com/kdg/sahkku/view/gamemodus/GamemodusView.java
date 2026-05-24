@@ -9,7 +9,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
-public class GamemodusView extends BorderPane{
+public class GamemodusView extends BorderPane {
     private Label lblSpelModussen;
     private Button btnTerug;
     private Label lblVerovering;
@@ -26,7 +26,7 @@ public class GamemodusView extends BorderPane{
 
     private void initialiseNodes() {
         lblSpelModussen = new Label("Spelmodussen");
-        btnTerug = new Button ("Terug");
+        btnTerug = new Button("Terug");
         lblVerovering = new Label("Verovering");
         lblVeroveringUitleg = new Label("In deze modus wint de persoon die het volledige leger van zijn tegenstander uitmoordt.");
         lblKing = new Label("King's quest");

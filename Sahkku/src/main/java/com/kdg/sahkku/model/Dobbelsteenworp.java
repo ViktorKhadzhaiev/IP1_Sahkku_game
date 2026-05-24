@@ -12,7 +12,7 @@ public class Dobbelsteenworp {
     }
 
     public void rolDobbelstenen() {
-        this.willekeurigeGetal = random.nextInt(4)+1;
+        this.willekeurigeGetal = random.nextInt(4) + 1;
     }
 
     public int getWillekeurigeGetal() {

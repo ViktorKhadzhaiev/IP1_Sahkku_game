@@ -128,15 +128,47 @@ public class LeaderbordView extends BorderPane {
         return "-";
     }
 
-    Button getBtnTerug() {return btnTerug;}
-    Button getBtnNaam() {return btnNaam;}
-    Button getBtnGespeeld() {return btnGespeeld;}
-    Button getBtnGewonnen() {return btnGewonnen;}
-    Button getBtnVerloren() {return btnVerloren;}
-    Button getBtnWinst() {return btnWinst;}
-    Button getBtnTotaleSpeelTijd() {return btnTotaleSpeelTijd;}
-    Button getBtnGemZetten() {return btnGemZetten;}
-    Button getBtnGemTijdZet() {return btnGemTijdZet;}
-    Button getBtnTotaalScore() {return btnTotaalScore;}
-    ListView<String> getListview() {return listView;}
+    Button getBtnTerug() {
+        return btnTerug;
+    }
+
+    Button getBtnNaam() {
+        return btnNaam;
+    }
+
+    Button getBtnGespeeld() {
+        return btnGespeeld;
+    }
+
+    Button getBtnGewonnen() {
+        return btnGewonnen;
+    }
+
+    Button getBtnVerloren() {
+        return btnVerloren;
+    }
+
+    Button getBtnWinst() {
+        return btnWinst;
+    }
+
+    Button getBtnTotaleSpeelTijd() {
+        return btnTotaleSpeelTijd;
+    }
+
+    Button getBtnGemZetten() {
+        return btnGemZetten;
+    }
+
+    Button getBtnGemTijdZet() {
+        return btnGemTijdZet;
+    }
+
+    Button getBtnTotaalScore() {
+        return btnTotaalScore;
+    }
+
+    ListView<String> getListview() {
+        return listView;
+    }
 }

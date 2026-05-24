@@ -50,7 +50,8 @@ public class GameInstellingenPresenter {
 
                 spelregelStage.setScene(scene);
                 spelregelStage.showAndWait();
-            }});
+            }
+        });
 
         view.getBtnStartSpel().setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -113,7 +114,7 @@ public class GameInstellingenPresenter {
                 }
             }
         });
-        }
+    }
 
     private void updateView() {
         if (!view.getCbTegenComputer().isSelected()) {

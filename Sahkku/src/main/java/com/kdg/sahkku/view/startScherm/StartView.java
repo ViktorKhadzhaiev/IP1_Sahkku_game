@@ -23,7 +23,7 @@ public class StartView extends BorderPane {
 
     private void initialiseNodes() {
         btnStart = new Button("Start");
-        btnSpelregels = new Button ("Spelregels");
+        btnSpelregels = new Button("Spelregels");
         btnRecentSpel = new Button("Recente spellen");
         btnStatistiek = new Button("Statistieken");
         btnAfsluiten = new Button("Afsluiten");
@@ -56,13 +56,27 @@ public class StartView extends BorderPane {
         btnAfsluiten.getStyleClass().add("buttons");
 
 
-        BorderPane.setMargin(start,new Insets(20));
+        BorderPane.setMargin(start, new Insets(20));
     }
 
-    Button getBtnStart(){return btnStart;}
-    Button getBtnSpelregels(){return btnSpelregels;}
-    Button getBtnRecentSpel(){return btnRecentSpel;}
-    Button getBtnStatistiek(){return btnStatistiek;}
-    Button getBtnAfsluiten(){return btnAfsluiten;}
+    Button getBtnStart() {
+        return btnStart;
+    }
+
+    Button getBtnSpelregels() {
+        return btnSpelregels;
+    }
+
+    Button getBtnRecentSpel() {
+        return btnRecentSpel;
+    }
+
+    Button getBtnStatistiek() {
+        return btnStatistiek;
+    }
+
+    Button getBtnAfsluiten() {
+        return btnAfsluiten;
+    }
 
 }

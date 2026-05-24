@@ -44,7 +44,7 @@ public class SpelDAO {
                 if (spel.getMoeilijkheid() != null) {
                     statement.setString(4, spel.getMoeilijkheid().name());
                 } else {
-                    // Bij een spel zonder tegen computer bewaren we "SPELER" als moeilijkheid.
+                    // Bij een spel zonder computer bewaren we "SPELER" als moeilijkheid.
                     statement.setString(4, Moeilijkheidsgraad.SPELER.name());
                 }
                 statement.setString(5, spel.getModus().name());

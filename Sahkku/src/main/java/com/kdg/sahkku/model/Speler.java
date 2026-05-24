@@ -48,7 +48,7 @@ public class Speler {
         return pionnen;
     }
 
-    public void voegPionToe(Pion pion){
+    public void voegPionToe(Pion pion) {
         pionnen.add(pion);
     }
 }

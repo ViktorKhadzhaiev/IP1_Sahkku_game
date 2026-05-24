@@ -3,8 +3,7 @@ package com.kdg.sahkku.model;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class GepauzeerdSpel  {
-
+public class GepauzeerdSpel {
     private int spel_id;
     private String speler1_naam;
     private String speler2_naam;
@@ -17,8 +16,7 @@ public class GepauzeerdSpel  {
     private LocalTime speeltijd;
     private LocalDate datum;
 
-    public GepauzeerdSpel(int spel_id, String speler1_naam, String speler2_naam, String startSpeler_naam, String bordGrootte, String modus, String moeilijkheidsgraad, int score1, int score2, LocalTime speel_tijd, LocalDate datum)
-    {
+    public GepauzeerdSpel(int spel_id, String speler1_naam, String speler2_naam, String startSpeler_naam, String bordGrootte, String modus, String moeilijkheidsgraad, int score1, int score2, LocalTime speel_tijd, LocalDate datum) {
         this.spel_id = spel_id;
         this.speler1_naam = speler1_naam;
         this.speler2_naam = speler2_naam;

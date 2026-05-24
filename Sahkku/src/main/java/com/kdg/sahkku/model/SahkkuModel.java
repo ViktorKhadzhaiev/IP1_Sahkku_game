@@ -75,11 +75,11 @@ public class SahkkuModel {
      *     <li>en start de eerste beurt van de gekozen startspeler.</li>
      * </ul>
      *
-     * @param speler1 de eerste speler
-     * @param speler2 de tweede speler
-     * @param startSpeler de speler die het spel mag beginnen
-     * @param bordGrootte de gekozen bordgrootte
-     * @param modus de gekozen spelmodus
+     * @param speler1            de eerste speler
+     * @param speler2            de tweede speler
+     * @param startSpeler        de speler die het spel mag beginnen
+     * @param bordGrootte        de gekozen bordgrootte
+     * @param modus              de gekozen spelmodus
      * @param moeilijkheidsgraad de gekozen moeilijkheidsgraad; kan {@code null} zijn bij een spel zonder computertegenstander
      */
     public void startNieuwSpel(Speler speler1,
@@ -132,7 +132,9 @@ public class SahkkuModel {
         startNieuweBeurt();
     }
 
-    public Spel getHuidigSpel(){return this.huidigSpel;}
+    public Spel getHuidigSpel() {
+        return this.huidigSpel;
+    }
 
     public boolean isDatabankBeschikbaar() {
         return databankBeschikbaar;
@@ -216,8 +218,6 @@ public class SahkkuModel {
         return modus;
     }
 
-
-    //methoden
     public void gooiDobbelsteen() {
         dobbelsteenworp.rolDobbelstenen();
         worpBeschikbaar = true;
@@ -417,45 +417,43 @@ public class SahkkuModel {
         int verwachteKolom = pad[doelPositie][1];
 
         //omdraaien pion
-        if(verwachteRij == 0 && verwachteKolom > getVolgendStartVak(speler1)[1]-1){
+        if (verwachteRij == 0 && verwachteKolom > getVolgendStartVak(speler1)[1] - 1) {
             geselecteerdePion.wisselLooprichting();
-            if(getAantalGestartePionnen(speler1) == 0){
+            if (getAantalGestartePionnen(speler1) == 0) {
                 verwachteRij = 1;
                 verwachteKolom = getLaatsteWorp();
-            }
-            else {
-                int mogelijkvak = getVolgendStartVak(speler1)[1]-1;
+            } else {
+                int mogelijkvak = getVolgendStartVak(speler1)[1] - 1;
                 for (int i = 0; i < getLaatsteWorp(); i++) {
-                    if(verwachteKolom < mogelijkvak){
+                    if (verwachteKolom < mogelijkvak) {
                         verwachteKolom++;
-                    }else{
+                    } else {
                         verwachteKolom--;
                     }
 
-                    if(verwachteKolom == 0){
-                        verwachteKolom = getAantalKolommen()-1;
+                    if (verwachteKolom == 0) {
+                        verwachteKolom = getAantalKolommen() - 1;
                         verwachteRij = 1;
                     }
                 }
             }
         }
-        if(verwachteRij == 2 && verwachteKolom < getVolgendStartVak(speler2)[1]+1){
+        if (verwachteRij == 2 && verwachteKolom < getVolgendStartVak(speler2)[1] + 1) {
             geselecteerdePion.wisselLooprichting();
-            if(getAantalGestartePionnen(speler2) == 0){
+            if (getAantalGestartePionnen(speler2) == 0) {
                 verwachteRij = 1;
                 verwachteKolom = getLaatsteWorp();
-            }
-            else {
-                int mogelijkVak = getVolgendStartVak(speler2)[1]+1;
+            } else {
+                int mogelijkVak = getVolgendStartVak(speler2)[1] + 1;
                 for (int i = 0; i < getLaatsteWorp(); i++) {
-                    if(verwachteKolom > mogelijkVak){
+                    if (verwachteKolom > mogelijkVak) {
                         verwachteKolom--;
-                    }else{
+                    } else {
                         verwachteKolom++;
                     }
 
-                    if(verwachteKolom == 0){
-                        verwachteKolom = getAantalKolommen()-1;
+                    if (verwachteKolom == 0) {
+                        verwachteKolom = getAantalKolommen() - 1;
                         verwachteRij = 1;
                     }
                 }
@@ -577,52 +575,12 @@ public class SahkkuModel {
         int doelRij = pad[doelPositie][0];
         int doelKolom = pad[doelPositie][1];
 
-        //omdraaien pion
-        if(doelRij == 0 && doelKolom > getVolgendStartVak(speler1)[1]-1){
+        if (doelRij == 0 && doelKolom > getVolgendStartVak(speler1)[1] - 1) {
             geselecteerdePion.wisselLooprichting();
-//            if(getAantalGestartePionnen(speler1) == 0){
-//                doelRij = 1;
-//                doelKolom = getLaatsteWorp() - 1;
-//            }
-//            else {
-//                int mogelijkvak = getVolgendStartVak(speler1)[1]-1;
-//                for (int i = 0; i < getLaatsteWorp(); i++) {
-//                    if(doelKolom < mogelijkvak){
-//                        doelKolom++;
-//                    }else{
-//                        doelKolom--;
-//                    }
-//
-//                    if(doelKolom == 0){
-//                        doelKolom = getAantalKolommen()-1;
-//                        doelRij = 1;
-//                    }
-//                }
-//            }
-//            doelPositie = berekenPositieVanVak(geselecteerdePion, doelRij, doelKolom);
         }
-        if(doelRij == 2 && doelKolom < getVolgendStartVak(speler2)[1]+1){
+
+        if (doelRij == 2 && doelKolom < getVolgendStartVak(speler2)[1] + 1) {
             geselecteerdePion.wisselLooprichting();
-//            if(getAantalGestartePionnen(speler2) == 0){
-//                doelRij = 1;
-//                doelKolom = getLaatsteWorp();
-//            }
-//            else {
-//                int mogelijkVak = getVolgendStartVak(speler1)[1]+1;
-//                for (int i = 0; i < getLaatsteWorp(); i++) {
-//                    if(doelKolom > mogelijkVak){
-//                        doelKolom--;
-//                    }else{
-//                        doelKolom++;
-//                    }
-//
-//                    if(doelKolom == 0){
-//                        doelKolom = getAantalKolommen()-1;
-//                        doelRij = 1;
-//                    }
-//                }
-//            }
-//            doelPositie = berekenPositieVanVak(geselecteerdePion, doelRij, doelKolom);
         }
 
         Pion pionOpDoelvak = getPionOpVak(doelRij, doelKolom, geselecteerdePion);
@@ -678,7 +636,7 @@ public class SahkkuModel {
 
     private Pion getPionOpVak(int rij, int kolom, Pion huidigePion) {
         for (Pion pion : speler1.getPionnen()) {
-           if (pion == huidigePion) {
+            if (pion == huidigePion) {
                 continue;
             }
 
@@ -840,32 +798,26 @@ public class SahkkuModel {
         int kolommen = getAantalKolommen();
         List<int[]> pad = new ArrayList<>();
 
-        // bovenste rij: van rechts naar links
         for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
             pad.add(new int[]{0, kolom});
         }
 
-        // middenrij: van links naar rechts
         for (int kolom = 0; kolom < kolommen; kolom++) {
             pad.add(new int[]{1, kolom});
         }
 
-        // onderste rij: van rechts naar links
         for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
             pad.add(new int[]{2, kolom});
         }
 
-        // onderste opnieuw: van links naar rechts maar start vanaf 1 (anders 0 vak dubbel in array)
         for (int kolom = 1; kolom < kolommen; kolom++) {
             pad.add(new int[]{2, kolom});
         }
 
-        // middenrij opnieuw: van rechts naar links
         for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
             pad.add(new int[]{1, kolom});
         }
 
-        // bovenste rij opnieuw: van links naar rechts, maar laatste vak niet (is eerste vak van array bij reset)
         for (int kolom = 0; kolom < kolommen - 1; kolom++) {
             pad.add(new int[]{0, kolom});
         }
@@ -877,27 +829,27 @@ public class SahkkuModel {
         int kolommen = getAantalKolommen();
         List<int[]> pad = new ArrayList<>();
 
-        //onderste: links naar rechts
+
         for (int kolom = 0; kolom < kolommen; kolom++) {
             pad.add(new int[]{2, kolom});
         }
-        //middenrij: rechts naar links
+
         for (int kolom = kolommen - 1; kolom >= 0; kolom--) {
             pad.add(new int[]{1, kolom});
         }
-        //bovenste: links naar rechts
+
         for (int kolom = 0; kolom < kolommen; kolom++) {
             pad.add(new int[]{0, kolom});
         }
-        //bovenste opnieuw: rechts naar links, extra -1 om vak niet dubbel te hebben
+
         for (int kolom = kolommen - 2; kolom >= 0; kolom--) {
             pad.add(new int[]{0, kolom});
         }
-        //midden opnieuw: links naar rechts
+
         for (int kolom = 0; kolom < kolommen; kolom++) {
             pad.add(new int[]{1, kolom});
         }
-        //onderste opnieuw: rechts naar links, maar laatste vak niet want is eerste vak bij reset array
+
         for (int kolom = kolommen - 1; kolom >= 1; kolom--) {
             pad.add(new int[]{2, kolom});
         }
@@ -1016,8 +968,6 @@ public class SahkkuModel {
         spelTijdActief = true;
     }
 
-
-    // implementatie na de feedback na sprint2
     public String valideerSpelStart(
             String naamSpeler1,
             String naamSpeler2,
@@ -1064,12 +1014,12 @@ public class SahkkuModel {
      * <p>Deze methode maakt of hergebruikt spelers, bepaalt de gekozen gameInstellingen,
      * start het nieuwe spel en slaat het indien mogelijk ook meteen op in de databank.
      *
-     * @param naamSpeler1 de ingevoerde naam van speler 1
-     * @param naamSpeler2 de ingevoerde naam van speler 2 of de computertegenstander
-     * @param tegenComputer geeft aan of speler 2 een computer is
-     * @param startSpelerIndex index van de gekozen startspeler
-     * @param bordGrootteIndex index van de gekozen bordgrootte
-     * @param gameModusIndex index van de gekozen spelmodus
+     * @param naamSpeler1       de ingevoerde naam van speler 1
+     * @param naamSpeler2       de ingevoerde naam van speler 2 of de computertegenstander
+     * @param tegenComputer     geeft aan of speler 2 een computer is
+     * @param startSpelerIndex  index van de gekozen startspeler
+     * @param bordGrootteIndex  index van de gekozen bordgrootte
+     * @param gameModusIndex    index van de gekozen spelmodus
      * @param moeilijkheidIndex index van de gekozen moeilijkheidsgraad
      */
     public void startNieuwSpelVanuitInstellingen(
@@ -1266,7 +1216,7 @@ public class SahkkuModel {
         return "Geen winnaar";
     }
 
-    // statistiek scherm
+    // statistiek
     public java.util.List<String> getAlleSpelerNamen() {
         SpelerDAO spelerDAO = new SpelerDAO();
         return spelerDAO.findAllSpelerNamen();
@@ -1388,28 +1338,21 @@ public class SahkkuModel {
     }
 
     private boolean verwerkMoeilijkeComputerBeurt() {
-        // als de computer meteen kan winnen, doet hij dat direct
         if (probeerWinnendeZet()) {
             beurtAfrondenNaComputerZet();
             return true;
         }
 
-        // als de computer een pion van de tegenstander kan slaan,
-        // kiest hij die zet
         if (probeerSlaZet()) {
             beurtAfrondenNaComputerZet();
             return true;
         }
 
-        // als de computer de koning kan claimen,
-        // doet hij dat vóór een gewone zet
         if (probeerKoningClaimZet()) {
             beurtAfrondenNaComputerZet();
             return true;
         }
 
-        // als de computer al de koning bestuurt,
-        // probeert hij de koning actief te gebruiken
         if (magComputerKoningGebruiken()) {
             if (probeerComputerKoningZet()) {
                 beurtAfrondenNaComputerZet();
@@ -1417,22 +1360,16 @@ public class SahkkuModel {
             }
         }
 
-        // bij een worp van 1 probeert de computer
-        // eerst een nieuwe pion in het spel te brengen
         if (getLaatsteWorp() == 1 && probeerActivatieZet()) {
             beurtAfrondenNaComputerZet();
             return true;
         }
 
-        // als geen sterkere strategie mogelijk is,
-        // kiest de computer een normale geldige zet
         if (probeerEersteGewoneGeldigeZet()) {
             beurtAfrondenNaComputerZet();
             return true;
         }
 
-        // als echt geen enkele zet mogelijk is,
-        // wordt de beurt overgeslagen
         beurtOverslaanComputer();
         return true;
     }
@@ -1557,8 +1494,6 @@ public class SahkkuModel {
             return false;
         }
 
-        // controleer voor elke actieve pion of de computer
-        // met deze zet de laatste vijandelijke pion kan slaan
         for (Pion pion : huidigSpel.getHuidigeSpeler().getPionnen()) {
             if (!pion.isStatus() || pion.isUitSpel()) {
                 continue;
@@ -1600,8 +1535,6 @@ public class SahkkuModel {
             }
         }
 
-        // als er nog maar 1 pion over is, dan is slaan van die pion
-        // meteen een winnende zet
         return aantal == 1;
     }
 
@@ -1649,7 +1582,7 @@ public class SahkkuModel {
     }
 
     private boolean isOnbeschikbarePlaats(List<int[]> onbeschikbarePlaatsen, int[] plaats) {
-        return onbeschikbarePlaatsen.stream().anyMatch(arr-> Arrays.equals(arr, plaats));
+        return onbeschikbarePlaatsen.stream().anyMatch(arr -> Arrays.equals(arr, plaats));
     }
 
     private int berekenDoelPositieMetOverslaan(Pion pion, int aantalStappen) {
@@ -1677,7 +1610,7 @@ public class SahkkuModel {
             doelPositie++;
 
             int[] doelvak = pad[doelPositie];
-            while(isOnbeschikbarePlaats(onbeschikbarePlaatsen, doelvak) || isDoelvakBezetDoorEigenPion(pion, doelPositie)) {
+            while (isOnbeschikbarePlaats(onbeschikbarePlaatsen, doelvak) || isDoelvakBezetDoorEigenPion(pion, doelPositie)) {
                 doelPositie++;
                 onbeschikbarePlaatsenGevonden = true;
                 if (doelPositie >= pad.length) {
@@ -1687,7 +1620,7 @@ public class SahkkuModel {
                 doelvak = pad[doelPositie];
             }
 
-            if(onbeschikbarePlaatsenGevonden) {
+            if (onbeschikbarePlaatsenGevonden) {
                 doelPositie++; // we zitten nu terug op de oorspronkelijke positie maar moeten de stap van de worp nog bijtellen.
                 onbeschikbarePlaatsenGevonden = false;
             }
@@ -1705,11 +1638,11 @@ public class SahkkuModel {
         int aantalOnbeschikbaarOpRij0 = getAantalStartPionnen() - getAantalGestartePionnen(getSpeler1());
         int aantalOnbeschikbaarOpRij2 = getAantalStartPionnen() - getAantalGestartePionnen(getSpeler2());
 
-        for(int kolom = getAantalKolommen() - aantalOnbeschikbaarOpRij0; kolom < getAantalKolommen(); kolom++) {
+        for (int kolom = getAantalKolommen() - aantalOnbeschikbaarOpRij0; kolom < getAantalKolommen(); kolom++) {
             onbeschikbareKolommen.add(new int[]{0, kolom});
         }
-        for(int kolom = 0; kolom < aantalOnbeschikbaarOpRij2; kolom++) {
-            onbeschikbareKolommen.add(new int[] {2, kolom});
+        for (int kolom = 0; kolom < aantalOnbeschikbaarOpRij2; kolom++) {
+            onbeschikbareKolommen.add(new int[]{2, kolom});
         }
 
         return onbeschikbareKolommen;
@@ -1765,7 +1698,7 @@ public class SahkkuModel {
     }
 
 
-    // DB koppeling met de code
+    // DB koppeling
     private void slaSpelerSpelInfoOpBijNieuweGame() {
         if (huidigSpel == null || huidigSpel.getSpelId() <= 0) {
             return;
@@ -1826,15 +1759,14 @@ public class SahkkuModel {
             koningSpelerId = koningEigenaar.getSpelerId();
         }
 
-        // de koning opslagen in game state
         pionStates.add(new Object[]{
-                koningSpelerId,              // speler_id
+                koningSpelerId,
                 -1,                          // pion_index
-                PionType.KONING.name(),      // pion_type
+                PionType.KONING.name(),
                 null,                        // looprichting_pion
                 null,                        // gender_pion
-                koning.getRij(),             // bord_rij
-                koning.getKolom(),           // bord_kolom
+                koning.getRij(),
+                koning.getKolom(),
                 null,                        // positie_op_pad
                 true,                        // is_actief
                 false,                       // is_uit_spel
@@ -2122,7 +2054,7 @@ public class SahkkuModel {
             } else {
                 pion.deactiveerPion();
             }
-            if(isVerslagen){
+            if (isVerslagen) {
                 pion.verslaagPion();
             }
 
@@ -2143,6 +2075,7 @@ public class SahkkuModel {
             }
         }
     }
+
     /**
      * Slaat het huidige spel op met status {@code GEPAUZEERD}.
      *
@@ -2223,7 +2156,6 @@ public class SahkkuModel {
         return startVakken;
     }
 
-    // koning logica
     public String getKoningAfbeeldingPad() {
         if (koningEigenaar == null) {
             return "/pionnen/wit-koning.png";
@@ -2296,15 +2228,13 @@ public class SahkkuModel {
         return pseudo;
     }
 
-    //Britt: tellen van gestarte pionnen (ook gebruikt om view de juiste kleur aan vakken te laten geven)
-    public int getAantalGestartePionnen(Speler speler)
-    {
-        int aantalGestartePionnen =0;
+    public int getAantalGestartePionnen(Speler speler) {
+        int aantalGestartePionnen = 0;
         for (Pion pion : speler.getPionnen()) {
             if (pion.isStatus() && !pion.isUitSpel()) {
                 aantalGestartePionnen++;
             }
-            if(pion.getVerslagen()){
+            if (pion.getVerslagen()) {
                 aantalGestartePionnen++;
             }
         }
@@ -2312,8 +2242,6 @@ public class SahkkuModel {
         return aantalGestartePionnen;
     }
 
-    //Britt: tellen van gestarte pionnen apart getrokken zodat deze ook elders kan aangeroepen worden
-    // reserveer pionnen start plaats
     public int[] getVolgendStartVak(Speler speler) {
 
         int aantalGestartePionnen = getAantalGestartePionnen(speler);

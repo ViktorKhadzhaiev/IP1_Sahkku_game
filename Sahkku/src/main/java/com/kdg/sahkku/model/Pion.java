@@ -39,13 +39,15 @@ public class Pion {
     public void setLooprichting(char looprichting) {
         this.looprichting = looprichting;
     }
-    public void wisselLooprichting(){
-        if(this.looprichting == 'L'){
+
+    public void wisselLooprichting() {
+        if (this.looprichting == 'L') {
             this.looprichting = 'R';
-        }else {
+        } else {
             this.looprichting = 'L';
         }
     }
+
     public boolean isStatus() {
         return status;
     }
@@ -98,10 +100,12 @@ public class Pion {
         this.status = false;
         this.positie = -1;
     }
-    public void verslaagPion(){
+
+    public void verslaagPion() {
         this.verslagen = true;
     }
-    public boolean getVerslagen(){
+
+    public boolean getVerslagen() {
         return verslagen;
     }
 

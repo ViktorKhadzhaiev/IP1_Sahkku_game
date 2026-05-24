@@ -24,11 +24,12 @@ public class RecentSpelView extends VBox {
     private Button datum;
     private ListView<String> lijst;
 
-    public RecentSpelView(){
+    public RecentSpelView() {
         initialiseNodes();
         layoutNodes();
     }
-    private void initialiseNodes(){
+
+    private void initialiseNodes() {
         lblTitel = new Label("Recente Spellen");
         btnTerug = new Button("Terug");
 
@@ -45,8 +46,8 @@ public class RecentSpelView extends VBox {
         lijst = new ListView<>();
     }
 
-    private void layoutNodes(){
-        StackPane titelBalk = new StackPane(lblTitel,btnTerug);
+    private void layoutNodes() {
+        StackPane titelBalk = new StackPane(lblTitel, btnTerug);
         titelBalk.setPadding(new Insets(10));
         StackPane.setAlignment(lblTitel, Pos.CENTER);
         StackPane.setAlignment(btnTerug, Pos.TOP_RIGHT);
@@ -60,10 +61,10 @@ public class RecentSpelView extends VBox {
         spelmodus.setMinWidth(100);
         datum.setMinWidth(110);
 
-        HBox hbKnoppen  = new HBox(naamP1,scoreP1,naamP2,scoreP2,bordgrootte,startspeler,winnaar,spelmodus,datum);
+        HBox hbKnoppen = new HBox(naamP1, scoreP1, naamP2, scoreP2, bordgrootte, startspeler, winnaar, spelmodus, datum);
 
         titelBalk.getStyleClass().add("header");
-        this.getChildren().addAll(titelBalk,hbKnoppen,lijst);
+        this.getChildren().addAll(titelBalk, hbKnoppen, lijst);
 
         lijst.setCellFactory(lv -> new ListCell<>() {
             @Override
@@ -108,6 +109,7 @@ public class RecentSpelView extends VBox {
             }
         });
     }
+
     private Label maakKolomLabel(String tekst, double breedte) {
         Label label = new Label(tekst);
         label.setMinWidth(breedte);
@@ -120,16 +122,48 @@ public class RecentSpelView extends VBox {
         }
         return "-";
     }
-    
-    Button getBtnTerug(){return btnTerug; }
-    Button getNaamP1(){return naamP1;}
-    Button getScoreP1(){return scoreP1; }
-    Button getNaamP2(){return naamP2;}
-    Button getScoreP2(){return scoreP2;}
-    Button getBordgrootte(){return bordgrootte;}
-    Button getStartspeler(){return startspeler;}
-    Button getWinnaar(){return winnaar;}
-    Button getSpelmodus(){return spelmodus;}
-    Button getDatum(){return datum;}
-    ListView<String> getLijst(){return lijst;}
+
+    Button getBtnTerug() {
+        return btnTerug;
+    }
+
+    Button getNaamP1() {
+        return naamP1;
+    }
+
+    Button getScoreP1() {
+        return scoreP1;
+    }
+
+    Button getNaamP2() {
+        return naamP2;
+    }
+
+    Button getScoreP2() {
+        return scoreP2;
+    }
+
+    Button getBordgrootte() {
+        return bordgrootte;
+    }
+
+    Button getStartspeler() {
+        return startspeler;
+    }
+
+    Button getWinnaar() {
+        return winnaar;
+    }
+
+    Button getSpelmodus() {
+        return spelmodus;
+    }
+
+    Button getDatum() {
+        return datum;
+    }
+
+    ListView<String> getLijst() {
+        return lijst;
+    }
 }

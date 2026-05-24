@@ -9,6 +9,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Alert;
+
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +31,6 @@ public class RecentSpelPresenter {
     private boolean datumAsc = false;
 
 
-
     public RecentSpelPresenter(SahkkuModel model, RecentSpelView view) {
         this.model = model;
         this.view = view;
@@ -40,7 +40,7 @@ public class RecentSpelPresenter {
 
     }
 
-    private void addEventHandlers(){
+    private void addEventHandlers() {
         view.getBtnTerug().setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -56,7 +56,7 @@ public class RecentSpelPresenter {
             public void handle(ActionEvent actionEvent) {
                 naamP1Asc = !naamP1Asc;
                 toonALert(Alert.AlertType.INFORMATION, "Data zonder naam of score worden verborgen");
-                sortSpellen("naamP1",naamP1Asc);
+                sortSpellen("naamP1", naamP1Asc);
             }
         });
         view.getNaamP2().setOnAction(new EventHandler<ActionEvent>() {
@@ -64,7 +64,7 @@ public class RecentSpelPresenter {
             public void handle(ActionEvent actionEvent) {
                 toonALert(Alert.AlertType.INFORMATION, "Data zonder naam of score worden verborgen");
                 naamP2Asc = !naamP2Asc;
-                sortSpellen("naamP2",naamP2Asc);
+                sortSpellen("naamP2", naamP2Asc);
             }
         });
         view.getScoreP1().setOnAction(new EventHandler<ActionEvent>() {
@@ -119,34 +119,36 @@ public class RecentSpelPresenter {
             }
         });
     }
-    private void updateView(){
-        if(model.isDatabankBeschikbaar()){
+
+    private void updateView() {
+        if (model.isDatabankBeschikbaar()) {
             getSpellen();
 
-        }else{
+        } else {
             toonALert(Alert.AlertType.ERROR, "Er ging iets mis met de databank");
         }
     }
 
-    private void toonALert(Alert.AlertType type,String bericht){
+    private void toonALert(Alert.AlertType type, String bericht) {
         Alert a = new Alert(type);
         a.setTitle(type.name());
         a.setHeaderText(bericht);
 
     }
+
     private void getSpellen() {
         SpelDAO dao = new SpelDAO();
 
-        try{
-            if(!spellen.isEmpty()){
+        try {
+            if (!spellen.isEmpty()) {
                 spellen.clear();
             }
             spellen = dao.retrieveAll();
             ObservableList<String> observableList = FXCollections.observableArrayList(spellen);
             view.getLijst().setItems(observableList);
 
-        }catch (SQLException e){
-            toonALert(Alert.AlertType.ERROR,e.getMessage());
+        } catch (SQLException e) {
+            toonALert(Alert.AlertType.ERROR, e.getMessage());
         }
 
 
@@ -155,14 +157,14 @@ public class RecentSpelPresenter {
     private void sortSpellen(String sorteren, boolean asc) {
         SpelDAO dao = new SpelDAO();
         try {
-            if(!spellen.isEmpty()){
+            if (!spellen.isEmpty()) {
                 spellen.clear();
             }
             spellen = dao.retrieveAllSorted(sorteren, asc);
             ObservableList<String> observableList = FXCollections.observableArrayList(spellen);
             view.getLijst().setItems(observableList);
-        }catch (SQLException e){
-            toonALert(Alert.AlertType.ERROR,e.getMessage());
+        } catch (SQLException e) {
+            toonALert(Alert.AlertType.ERROR, e.getMessage());
         }
     }
 }

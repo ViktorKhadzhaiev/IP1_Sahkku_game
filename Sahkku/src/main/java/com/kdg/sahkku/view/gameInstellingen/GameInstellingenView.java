@@ -199,7 +199,11 @@ public class GameInstellingenView extends BorderPane {
         return tfSpeler2;
     }
 
-    Label getLblValidatieMelding() {return lblValidatieMelding;}
+    Label getLblValidatieMelding() {
+        return lblValidatieMelding;
+    }
 
-    CheckBox getCbTegenComputer() {return cbTegenComputer;}
+    CheckBox getCbTegenComputer() {
+        return cbTegenComputer;
+    }
 }

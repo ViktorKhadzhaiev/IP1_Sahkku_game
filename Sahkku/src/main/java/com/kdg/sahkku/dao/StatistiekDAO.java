@@ -16,31 +16,31 @@ public class StatistiekDAO {
         String[] statistiek = new String[8];
 
         String sql = """
-        SELECT
-            COUNT(DISTINCT ssi.spel_id) AS totaal_spellen,
-            SUM(CASE WHEN s.gewonnen_speler_id = sp.speler_id THEN 1 ELSE 0 END) AS gewonnen,
-            SUM(CASE WHEN s.gewonnen_speler_id IS NOT NULL AND s.gewonnen_speler_id <> sp.speler_id THEN 1 ELSE 0 END) AS verloren,
-            AVG(ssi.totale_score) AS gemiddelde_score,
-            SUM(ssi.totale_score) AS totaal_score,
-            AVG(EXTRACT(EPOCH FROM ssi.totaal_tijd)) AS gemiddelde_zet_tijd,
-            (
-                SELECT AVG(aantal_beurten)
-                FROM (
-                    SELECT COUNT(*) AS aantal_beurten
-                    FROM beurt b
-                    JOIN spel s2 ON b.spel_id = s2.spel_id
-                    JOIN speler sp2 ON b.speler_id = sp2.speler_id
-                    WHERE sp2.speler_naam = ?
-                      AND s2.modus_naam = ?
-                    GROUP BY b.spel_id
-                ) AS beurt_per_spel
-            ) AS gemiddelde_aantal_zetten
-        FROM speler sp
-        JOIN speler_spel_info ssi ON sp.speler_id = ssi.speler_id
-        JOIN spel s ON ssi.spel_id = s.spel_id
-        WHERE sp.speler_naam = ?
-          AND s.modus_naam = ?
-        """;
+                SELECT
+                    COUNT(DISTINCT ssi.spel_id) AS totaal_spellen,
+                    SUM(CASE WHEN s.gewonnen_speler_id = sp.speler_id THEN 1 ELSE 0 END) AS gewonnen,
+                    SUM(CASE WHEN s.gewonnen_speler_id IS NOT NULL AND s.gewonnen_speler_id <> sp.speler_id THEN 1 ELSE 0 END) AS verloren,
+                    AVG(ssi.totale_score) AS gemiddelde_score,
+                    SUM(ssi.totale_score) AS totaal_score,
+                    AVG(EXTRACT(EPOCH FROM ssi.totaal_tijd)) AS gemiddelde_zet_tijd,
+                    (
+                        SELECT AVG(aantal_beurten)
+                        FROM (
+                            SELECT COUNT(*) AS aantal_beurten
+                            FROM beurt b
+                            JOIN spel s2 ON b.spel_id = s2.spel_id
+                            JOIN speler sp2 ON b.speler_id = sp2.speler_id
+                            WHERE sp2.speler_naam = ?
+                              AND s2.modus_naam = ?
+                            GROUP BY b.spel_id
+                        ) AS beurt_per_spel
+                    ) AS gemiddelde_aantal_zetten
+                FROM speler sp
+                JOIN speler_spel_info ssi ON sp.speler_id = ssi.speler_id
+                JOIN spel s ON ssi.spel_id = s.spel_id
+                WHERE sp.speler_naam = ?
+                  AND s.modus_naam = ?
+                """;
 
         try (
                 Connection connection = databaseConnection.getConnection();

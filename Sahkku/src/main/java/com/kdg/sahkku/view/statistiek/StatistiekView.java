@@ -27,7 +27,6 @@ public class StatistiekView extends BorderPane {
     private Label lblTotalSpellen3, lblGewonnen3, lblVerloren3, lblWinVerlies3, lblGemZetTijd3, lblGemAantalZetten3, lblGemScore3, lblTotaalScore3;
 
 
-
     public StatistiekView() {
         initialiseNodes();
         layoutNodes();
@@ -92,11 +91,11 @@ public class StatistiekView extends BorderPane {
         verovering.setSpacing(5);
 
         VBox kingsQuest = new VBox();
-        kingsQuest.getChildren().addAll(lblKingsQuest,  lblTotalSpellen2, lblGewonnen2, lblVerloren2, lblWinVerlies2, lblGemZetTijd2, lblGemAantalZetten2, lblGemScore2, lblTotaalScore2);
+        kingsQuest.getChildren().addAll(lblKingsQuest, lblTotalSpellen2, lblGewonnen2, lblVerloren2, lblWinVerlies2, lblGemZetTijd2, lblGemAantalZetten2, lblGemScore2, lblTotaalScore2);
         kingsQuest.setPadding(new Insets(20));
         kingsQuest.setSpacing(5);
         VBox timeRun = new VBox();
-        timeRun.getChildren().addAll(lblTimeRun,  lblTotalSpellen3, lblGewonnen3, lblVerloren3, lblWinVerlies3, lblGemZetTijd3, lblGemAantalZetten3, lblGemScore3, lblTotaalScore3);
+        timeRun.getChildren().addAll(lblTimeRun, lblTotalSpellen3, lblGewonnen3, lblVerloren3, lblWinVerlies3, lblGemZetTijd3, lblGemAantalZetten3, lblGemScore3, lblTotaalScore3);
         timeRun.setPadding(new Insets(20));
         timeRun.setSpacing(5);
 
@@ -191,6 +190,11 @@ public class StatistiekView extends BorderPane {
         lblTotaalScore3.setText(totaalScore);
     }
 
-    Button getBtnTerug() {return btnTerug;}
-    Button getBtnLeaderbord() {return btnLeaderbord;}
+    Button getBtnTerug() {
+        return btnTerug;
+    }
+
+    Button getBtnLeaderbord() {
+        return btnLeaderbord;
+    }
 }
