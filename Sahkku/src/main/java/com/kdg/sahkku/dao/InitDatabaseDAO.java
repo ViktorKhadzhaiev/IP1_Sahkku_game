@@ -71,7 +71,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(0));
         spel.setHuidigeSpeler(spelers.get(2));
         spelDAO.create(spel, 4, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(2).getSpelerId(), 4, 0, spelers.get(0).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(2).getSpelerId(), 4, 0, spelers.get(0).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(1), LocalDate.of(2026, 3, 25), Modus.VEROVERING, Grootte.NORMAAL, Moeilijkheidsgraad.SPELER);
@@ -79,7 +79,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(3));
         spel.setHuidigeSpeler(spelers.get(3));
         spelDAO.create(spel, 3, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(3).getSpelerId(), 3, 0, spelers.get(3).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(3).getSpelerId(), 3, 0, spelers.get(3).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(0), LocalDate.of(2026, 3, 22), Modus.VEROVERING, Grootte.KLEIN, Moeilijkheidsgraad.SPELER);
@@ -87,7 +87,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(2));
         spel.setHuidigeSpeler(spelers.get(2));
         spelDAO.create(spel, 2, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(2).getSpelerId(), 2, 0, spelers.get(2).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(2).getSpelerId(), 2, 0, spelers.get(2).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(3), LocalDate.of(2026, 3, 20), Modus.VEROVERING, Grootte.KLEIN, Moeilijkheidsgraad.SPELER);
@@ -95,7 +95,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(2));
         spel.setHuidigeSpeler(spelers.get(2));
         spelDAO.create(spel, 5, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(2).getSpelerId(), 5, 0, spelers.get(2).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(2).getSpelerId(), 5, 0, spelers.get(2).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(2), LocalDate.of(2026, 3, 31), Modus.VEROVERING, Grootte.GROOT, Moeilijkheidsgraad.SPELER);
@@ -103,7 +103,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(0));
         spel.setHuidigeSpeler(spelers.get(0));
         spelDAO.create(spel, 6, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(0).getSpelerId(), 6, 0, spelers.get(0).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(0).getSpelerId(), 6, 0, spelers.get(0).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(3), LocalDate.of(2026, 3, 21), Modus.VEROVERING, Grootte.GROOT, Moeilijkheidsgraad.SPELER);
@@ -111,7 +111,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(1));
         spel.setHuidigeSpeler(spelers.get(1));
         spelDAO.create(spel, 1, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(1).getSpelerId(), 1, 0, spelers.get(1).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(1).getSpelerId(), 1, 0, spelers.get(1).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(4), LocalDate.of(2026, 3, 23), Modus.KINGS_QUEST, Grootte.NORMAAL, Moeilijkheidsgraad.MAKKELIJK);
@@ -119,7 +119,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(1));
         spel.setHuidigeSpeler(spelers.get(1));
         spelDAO.create(spel, 2, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(1).getSpelerId(), 2, 0, spelers.get(1).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(1).getSpelerId(), 2, 0, spelers.get(1).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(0), LocalDate.of(2026, 3, 26), Modus.KINGS_QUEST, Grootte.GROOT, Moeilijkheidsgraad.NORMAAL);
@@ -127,7 +127,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(4));
         spel.setHuidigeSpeler(spelers.get(4));
         spelDAO.create(spel, 4, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(4).getSpelerId(), 4, 0, spelers.get(4).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(4).getSpelerId(), 4, 0, spelers.get(4).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(3), LocalDate.of(2026, 3, 25), Modus.KINGS_QUEST, Grootte.NORMAAL, Moeilijkheidsgraad.MOEILIJK);
@@ -135,7 +135,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(4));
         spel.setHuidigeSpeler(spelers.get(4));
         spelDAO.create(spel, 3, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(4).getSpelerId(), 3, 0, spelers.get(4).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(4).getSpelerId(), 3, 0, spelers.get(4).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(4), LocalDate.of(2026, 3, 23), Modus.KINGS_QUEST, Grootte.NORMAAL, Moeilijkheidsgraad.NORMAAL);
@@ -143,7 +143,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(1));
         spel.setHuidigeSpeler(spelers.get(1));
         spelDAO.create(spel, 1, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(1).getSpelerId(), 1, 0, spelers.get(1).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(1).getSpelerId(), 1, 0, spelers.get(1).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(4), LocalDate.of(2026, 3, 30), Modus.KINGS_QUEST, Grootte.KLEIN, Moeilijkheidsgraad.MOEILIJK);
@@ -151,7 +151,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(2));
         spel.setHuidigeSpeler(spelers.get(2));
         spelDAO.create(spel, 6, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(2).getSpelerId(), 6, 0, spelers.get(2).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(2).getSpelerId(), 6, 0, spelers.get(2).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(1), LocalDate.of(2026, 3, 21), Modus.TIME_RUN, Grootte.NORMAAL, Moeilijkheidsgraad.SPELER);
@@ -159,7 +159,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(3));
         spel.setHuidigeSpeler(spelers.get(3));
         spelDAO.create(spel, 5, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(3).getSpelerId(), 5, 0, spelers.get(3).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(3).getSpelerId(), 5, 0, spelers.get(3).getSpelerId(), true);
         spellen.add(spel);
 
         spel = new Spel(spelers.get(2), LocalDate.of(2026, 3, 21), Modus.TIME_RUN, Grootte.GROOT, Moeilijkheidsgraad.SPELER);
@@ -167,7 +167,7 @@ public class InitDatabaseDAO {
         spel.setGewonnenSpeler(spelers.get(0));
         spel.setHuidigeSpeler(spelers.get(0));
         spelDAO.create(spel, 4, 0);
-        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(0).getSpelerId(), 4, 0, spelers.get(0).getSpelerId());
+        spelDAO.updateSpelStatus(spel.getSpelId(), "VOLTOOID", spelers.get(0).getSpelerId(), 4, 0, spelers.get(0).getSpelerId(), true);
         spellen.add(spel);
     }
 

@@ -31,6 +31,9 @@ public class SahkkuModel {
     private boolean heeftGedobbeldDezeBeurt;
     private int geselecteerdDoelRij = -1;
     private int geselecteerdDoelKolom = -1;
+    private int tipRij = -1;
+    private int tipKolom = -1;
+    private boolean tipsTijdensSpelActief;
     private Pion geselecteerdePion;
     private Pion koning;
     private Speler koningEigenaar;
@@ -113,6 +116,7 @@ public class SahkkuModel {
         this.huidigSpel.setBordGrootte(bordGrootte);
         this.huidigSpel.setModus(modus);
         this.huidigSpel.setMoeilijkheid(moeilijkheidsgraad);
+        this.huidigSpel.setTipsTijdensSpelActief(this.tipsTijdensSpelActief);
         this.huidigSpel.startSpel();
 
         this.dobbelsteenworp = new Dobbelsteenworp();
@@ -616,6 +620,7 @@ public class SahkkuModel {
     public void resetSelectieNaZet() {
         geselecteerdePion = null;
         resetGeselecteerdDoelvak();
+        resetTipVak();
     }
 
     private int[][] getPadVoorPion(Pion pion) {
@@ -1827,7 +1832,8 @@ public class SahkkuModel {
                 huidigeSpelerId,
                 getLaatsteWorp(),
                 getResterendeTimerSeconden(),
-                gewonnenSpelerId
+                gewonnenSpelerId,
+                huidigSpel.isTipsTijdensSpelActief()
         );
 
         slaSpelPionnenOp();
@@ -1942,6 +1948,7 @@ public class SahkkuModel {
         this.bordGrootte = opgeslagenSpel.getBordGrootte();
         this.modus = opgeslagenSpel.getModus();
         this.moeilijkheidsgraad = opgeslagenSpel.getMoeilijkheid();
+        this.tipsTijdensSpelActief = opgeslagenSpel.isTipsTijdensSpelActief();
 
         Speler echteStartSpeler;
         if (geladenSpeler1.getSpelerId() == startSpelerId) {
@@ -2254,5 +2261,66 @@ public class SahkkuModel {
         } else {
             return new int[]{2, getAantalKolommen() - 1 - aantalGestartePionnen};
         }
+    }
+
+    public boolean isTipsTijdensSpelActief() {
+        return tipsTijdensSpelActief;
+    }
+
+    public void setTipsTijdensSpelActief(boolean tipsTijdensSpelActief) {
+        this.tipsTijdensSpelActief = tipsTijdensSpelActief;
+    }
+
+    public int getTipRij() {
+        return tipRij;
+    }
+
+    public int getTipKolom() {
+        return tipKolom;
+    }
+
+    public void resetTipVak() {
+        tipRij = -1;
+        tipKolom = -1;
+    }
+
+    public void berekenTipVoorGeselecteerdePion() {
+        resetTipVak();
+
+        if (!tipsTijdensSpelActief) {
+            return;
+        }
+
+        if (geselecteerdePion == null) {
+            return;
+        }
+
+        if (!worpBeschikbaar) {
+            return;
+        }
+
+        if (geselecteerdePion == koning) {
+            return;
+        }
+
+        if (!geselecteerdePion.isStatus()) {
+            if (getLaatsteWorp() == 1) {
+                int[] startVak = getVolgendStartVak(geselecteerdePion.getEigenaar());
+                if (startVak != null) {
+                    tipRij = startVak[0];
+                    tipKolom = startVak[1];
+                }
+            }
+            return;
+        }
+
+        int doelPositie = berekenDoelPositieMetOverslaan(geselecteerdePion, getLaatsteWorp());
+        if (doelPositie == -1) {
+            return;
+        }
+
+        int[][] pad = getPadVoorPion(geselecteerdePion);
+        tipRij = pad[doelPositie][0];
+        tipKolom = pad[doelPositie][1];
     }
 }

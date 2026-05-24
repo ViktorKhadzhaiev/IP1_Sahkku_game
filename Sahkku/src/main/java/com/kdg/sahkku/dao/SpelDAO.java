@@ -27,8 +27,9 @@ public class SpelDAO {
                 spel_status,
                 huidige_speler_id,
                 laatste_worp,
-                resterende_timer_seconden
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                resterende_timer_seconden,
+                tips_tijdens_spel
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
         try (Connection connection = databaseConnection.getConnection()) {
@@ -64,6 +65,7 @@ public class SpelDAO {
                 } else {
                     statement.setNull(11, Types.INTEGER);
                 }
+                statement.setBoolean(12, spel.isTipsTijdensSpelActief());
                 statement.executeUpdate();
 
                 try (ResultSet resultSet = statement.getGeneratedKeys()) {
@@ -243,7 +245,8 @@ public class SpelDAO {
                                  Integer huidigeSpelerId,
                                  int laatsteWorp,
                                  int resterendeTimerSeconden,
-                                 Integer gewonnenSpelerId) {
+                                 Integer gewonnenSpelerId,
+                                 boolean tipsTijdensSpel) {
 
         String sql = """
             UPDATE spel
@@ -251,7 +254,8 @@ public class SpelDAO {
                 huidige_speler_id = ?,
                 laatste_worp = ?,
                 resterende_timer_seconden = ?,
-                gewonnen_speler_id = ?
+                gewonnen_speler_id = ?,
+                tips_tijdens_spel = ?
             WHERE spel_id = ?
             """;
 
@@ -280,8 +284,8 @@ public class SpelDAO {
                 } else {
                     statement.setInt(5, gewonnenSpelerId);
                 }
-
-                statement.setInt(6, spelId);
+                statement.setBoolean(6, tipsTijdensSpel);
+                statement.setInt(7, spelId);
                 statement.executeUpdate();
             }
 
@@ -379,7 +383,8 @@ public class SpelDAO {
                    huidige_speler_id,
                    laatste_worp,
                    resterende_timer_seconden,
-                   spel_status
+                   spel_status,
+                   tips_tijdens_spel
             FROM spel
             WHERE spel_id = ?
             """;
@@ -406,6 +411,7 @@ public class SpelDAO {
                             spel.setMoeilijkheid(null);
                         }
                         spel.setModus(Modus.valueOf(rs.getString("modus_naam")));
+                        spel.setTipsTijdensSpelActief(rs.getBoolean("tips_tijdens_spel"));
                         return spel;
                     }
                 }

@@ -134,7 +134,13 @@ public class BordView extends BorderPane {
 
     public void tekenPionnen(List<Pion> pionnenSpeler1,
                              List<Pion> pionnenSpeler2,
-                             Pion geselecteerdePion) {
+                             Pion geselecteerdePion,
+                             int tipRij,
+                             int tipKolom) {
+
+        if (tipRij >= 0 && tipKolom >= 0) {
+            tekenTipVak(tipRij, tipKolom);
+        }
 
         if (geselecteerdVakRij >= 0 && geselecteerdVakKolom >= 0) {
             tekenDoelvakSelectie(geselecteerdVakRij, geselecteerdVakKolom);
@@ -261,6 +267,7 @@ public class BordView extends BorderPane {
             selectieKader.setStrokeWidth(3);
             selectieKader.setLayoutX(centerX - 23);
             selectieKader.setLayoutY(centerY - 23);
+            selectieKader.setMouseTransparent(true);
             bordPane.getChildren().add(selectieKader);
         }
 
@@ -278,6 +285,28 @@ public class BordView extends BorderPane {
         });
 
         bordPane.getChildren().add(imageView);
+    }
+
+    private void tekenTipVak(int rij, int kolom) {
+        if (imgViewSpelBord.getImage() == null || rij < 0  || kolom < 0) {
+            return;
+        }
+
+        double bordBreedte = imgViewSpelBord.getImage().getWidth();
+        double bordHoogte = imgViewSpelBord.getImage().getHeight();
+
+        double vakBreedte = bordBreedte / aantalKolommen;
+        double vakHoogte = bordHoogte / aantalRijen;
+
+        Rectangle tipKader = new Rectangle(vakBreedte, vakHoogte);
+        tipKader.setFill(Color.TRANSPARENT);
+        tipKader.setStroke(Color.RED);
+        tipKader.setStrokeWidth(3);
+        tipKader.setLayoutX(kolom * vakBreedte);
+        tipKader.setLayoutY(rij * vakHoogte);
+        tipKader.setMouseTransparent(true);
+
+        bordPane.getChildren().add(tipKader);
     }
 
     private String bepaalAfbeeldingPad(Pion pion, boolean isSpeler1) {
@@ -376,6 +405,7 @@ public class BordView extends BorderPane {
         doelKader.setStrokeWidth(3);
         doelKader.setLayoutX(kolom * vakBreedte);
         doelKader.setLayoutY(rij * vakHoogte);
+        doelKader.setMouseTransparent(true);
 
         bordPane.getChildren().add(doelKader);
     }

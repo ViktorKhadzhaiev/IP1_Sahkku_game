@@ -90,6 +90,7 @@ public class BordPresenter {
 
                 model.setGeselecteerdePion(null);
                 model.resetGeselecteerdDoelvak();
+                model.resetTipVak();
                 view.setGeselecteerdVakRij(-1);
                 view.setGeselecteerdVakKolom(-1);
 
@@ -125,6 +126,7 @@ public class BordPresenter {
 
                 model.setGeselecteerdePion(null);
                 model.resetGeselecteerdDoelvak();
+                model.resetTipVak();
                 view.setGeselecteerdVakRij(-1);
                 view.setGeselecteerdVakKolom(-1);
 
@@ -149,6 +151,7 @@ public class BordPresenter {
             boolean geselecteerd = model.selecteerPionVanHuidigeSpeler(pion);
             if (geselecteerd) {
                 model.resetGeselecteerdDoelvak();
+                model.berekenTipVoorGeselecteerdePion();
                 view.setGeselecteerdVakRij(-1);
                 view.setGeselecteerdVakKolom(-1);
                 updateView();
@@ -219,7 +222,9 @@ public class BordPresenter {
         view.tekenPionnen(
                 model.getSpeler1().getPionnen(),
                 model.getSpeler2().getPionnen(),
-                model.getGeselecteerdePion()
+                model.getGeselecteerdePion(),
+                model.getTipRij(),
+                model.getTipKolom()
         );
 
         view.tekenKoning(

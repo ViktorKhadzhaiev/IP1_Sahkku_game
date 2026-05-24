@@ -206,4 +206,6 @@ public class GameInstellingenView extends BorderPane {
     CheckBox getCbTegenComputer() {
         return cbTegenComputer;
     }
+
+    CheckBox getCbTipsSpel() {return cbTipsSpel;}
 }

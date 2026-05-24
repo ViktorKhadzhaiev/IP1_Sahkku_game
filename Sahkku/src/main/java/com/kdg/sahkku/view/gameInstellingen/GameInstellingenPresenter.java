@@ -77,6 +77,8 @@ public class GameInstellingenPresenter {
                     return;
                 }
 
+                model.setTipsTijdensSpelActief(view.getCbTipsSpel().isSelected());
+
                 model.startNieuwSpelVanuitInstellingen(
                         naamSpeler1,
                         naamSpeler2,

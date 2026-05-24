@@ -13,6 +13,7 @@ public class Spel {
     private Modus modus;
     private Grootte bordGrootte;
     private Moeilijkheidsgraad moeilijkheid;
+    private boolean tipsTijdensSpelActief;
     private boolean gestart;
 
     private Speler speler1;
@@ -116,6 +117,14 @@ public class Spel {
 
     public boolean isGestart() {
         return gestart;
+    }
+
+    public boolean isTipsTijdensSpelActief() {
+        return tipsTijdensSpelActief;
+    }
+
+    public void setTipsTijdensSpelActief(boolean tipsTijdensSpelActief) {
+        this.tipsTijdensSpelActief = tipsTijdensSpelActief;
     }
 
     public void startSpel() {
