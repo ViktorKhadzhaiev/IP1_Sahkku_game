@@ -1,6 +1,5 @@
 package com.kdg.sahkku.view.bord;
 
-import com.kdg.sahkku.model.Gender;
 import com.kdg.sahkku.model.Pion;
 import com.kdg.sahkku.model.PionType;
 import javafx.geometry.Insets;
@@ -506,14 +505,6 @@ public class BordView extends BorderPane {
 
     void setKoningStatus(String tekst) {
         lblKoningStatus.setText(tekst);
-    }
-
-    Button getBtnSpelRegels() {
-        return btnSpelregels;
-    }
-
-    Button getBtnOpslaanEnStop() {
-        return btnStoppen;
     }
 
     Button getBtnDobbelSpeler1() {

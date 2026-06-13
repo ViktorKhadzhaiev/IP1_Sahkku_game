@@ -2263,10 +2263,6 @@ public class SahkkuModel {
         }
     }
 
-    public boolean isTipsTijdensSpelActief() {
-        return tipsTijdensSpelActief;
-    }
-
     public void setTipsTijdensSpelActief(boolean tipsTijdensSpelActief) {
         this.tipsTijdensSpelActief = tipsTijdensSpelActief;
     }

@@ -108,13 +108,4 @@ public class Pion {
     public boolean getVerslagen() {
         return verslagen;
     }
-
-    public void claimKoning() {
-        this.bestuurtKoning = true;
-    }
-
-    public void verliesKoning() {
-        this.bestuurtKoning = false;
-    }
-
 }
